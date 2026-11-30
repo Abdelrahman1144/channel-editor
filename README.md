@@ -42,7 +42,7 @@ https://github.com/Abdelrahman1144/channel-editor/releases/latest
 export ANDROID_HOME=/path/to/android-sdk
 export KEYSTORE=/path/to/release-key.jks
 export KEYSTORE_PASSWORD='your-keystore-password'
-./build.sh 49
+./build.sh 51
 ```
 
 لا تضع ملف التوقيع أو كلمة مروره داخل GitHub أبداً.

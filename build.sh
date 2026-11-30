@@ -4,7 +4,7 @@ set -euo pipefail
 ANDROID_HOME="${ANDROID_HOME:-$HOME/sdk}"
 BT="${BUILD_TOOLS_DIR:-$ANDROID_HOME/build-tools/36.1.0}"
 AJ="${ANDROID_JAR:-$ANDROID_HOME/platforms/android-36/android.jar}"
-OUT_VERSION="${1:-49}"
+OUT_VERSION="${1:-51}"
 KEYSTORE="${KEYSTORE:-$HOME/release-key.jks}"
 KEY_ALIAS="${KEY_ALIAS:-k}"
 KEYSTORE_PASSWORD="${KEYSTORE_PASSWORD:?Set KEYSTORE_PASSWORD to your private keystore password}"
