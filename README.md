@@ -1,12 +1,29 @@
-# محرر القنوات
+<div align="center">
+
+![channel-editor](docs/banner.png)
+
+An Android app with a simple Arabic interface to edit receiver and TV channel files. Every save creates a new file, the original is never changed.
+
+تطبيق Android مجاني بواجهة عربية بسيطة لتعديل ملفات القنوات.
+
+![release](https://img.shields.io/github/v/release/Abdelrahman1144/channel-editor?color=2563eb&label=release) ![downloads](https://img.shields.io/github/downloads/Abdelrahman1144/channel-editor/total?color=16a34a&label=downloads) ![platform](https://img.shields.io/badge/platform-Android-3ddc84?logo=android&logoColor=white) ![stars](https://img.shields.io/github/stars/Abdelrahman1144/channel-editor?style=flat&color=eab308) ![min Android](https://img.shields.io/badge/min%20Android-6.0%2B-0d9488) ![file types](https://img.shields.io/badge/file%20types-6-7c3aed) ![ready files](https://img.shields.io/badge/ready%20files-98%20%2B%2039-e11d48)
+
+[📥 Download](#-التحميل--download) · [✨ Features](#-المزايا-الكاملة-بالعربية) · [🇬🇧 English](#-full-features-in-english) · [🧩 Build](#-البناء-من-المصدر--build-from-source)
+
+</div>
+
+## 📊 Overview / نظرة عامة
+
+![overview](docs/overview.png)
+
 
 تطبيق Android مجاني بواجهة عربية بسيطة لتعديل ملفات القنوات. الإصدار الحالي تجريبي (Beta).
 
-## التحميل
+## 📥 التحميل / Download
 
 https://github.com/Abdelrahman1144/channel-editor/releases/latest
 
-## المزايا الكاملة بالعربية
+## ✨ المزايا الكاملة بالعربية
 
 ### الأدوات الصغيرة والعامة
 
@@ -119,7 +136,7 @@ Device software
 
 - بطاقة سوفتوير الأجهزة موجودة كقريباً.
 
-## Full features in English
+## ✨ Full features in English
 
 ### Small and general editing tools
 
@@ -232,13 +249,13 @@ Device software
 
 - Device software home card shown as coming soon.
 
-## التوافق والخصوصية
+## 🔒 التوافق والخصوصية / Compatibility and privacy
 
 - الحد الأدنى Android 6.0 (API 23)، والإصدار المستهدف Android 16 (API 36).
 - ملفات «ملفاتي» تبقى في التخزين الخاص بالتطبيق على الهاتف.
 - التطبيق لا يرفع ملفات القنوات إلى خادم.
 
-## البناء من المصدر
+## 🧩 البناء من المصدر / Build from source
 
 ```bash
 export ANDROID_HOME=/path/to/android-sdk
@@ -249,7 +266,7 @@ export KEYSTORE_PASSWORD='your-keystore-password'
 
 لا تضع ملف التوقيع أو كلمة مروره داخل GitHub أبداً.
 
-## المطور
+## 👨‍💻 المطور / Developer
 
 عبدالرحمن عبدالونيس
 
