@@ -10,7 +10,7 @@ An Android app with a simple Arabic interface to edit receiver and TV channel fi
 
 ![release](https://img.shields.io/github/v/release/Abdelrahman1144/channel-editor?color=2563eb&label=release) ![downloads](https://img.shields.io/github/downloads/Abdelrahman1144/channel-editor/total?color=16a34a&label=downloads) ![platform](https://img.shields.io/badge/platform-Android-3ddc84?logo=android&logoColor=white) ![stars](https://img.shields.io/github/stars/Abdelrahman1144/channel-editor?style=flat&color=eab308) ![min Android](https://img.shields.io/badge/min%20Android-6.0%2B-0d9488) ![file types](https://img.shields.io/badge/file%20types-6-7c3aed) ![ready files](https://img.shields.io/badge/ready%20files-98%20%2B%2039-e11d48)
 
-[📥 Download](#-التحميل--download) · [📸 Screenshots](#-لقطات-الشاشة--screenshots) · [✨ Features](#-المزايا-الكاملة-بالعربية) · [🇬🇧 English](#-full-features-in-english) · [🧩 Build](#-البناء-من-المصدر--build-from-source)
+[📥 Download](#-التحميل--download) · [📸 Screenshots](#-لقطات-الشاشة--screenshots) · [✨ Features](#-المزايا-الكاملة-بالعربية) · [🇬🇧 English](#-full-features-in-english) · [💻 Windows](#-نسخة-ويندوز-beta--windows-version-beta) · [🧩 Build](#-البناء-من-المصدر--build-from-source)
 
 </div>
 
@@ -198,12 +198,28 @@ https://github.com/Abdelrahman1144/channel-editor/releases/latest
 
 ### 💻 نسخة ويندوز (Beta) / Windows version (Beta)
 
+<p align="center"><img src="docs/windows/win-banner.png" alt="Channel Editor for Windows"></p>
+
 نسخة ويندوز 64-bit بواجهة عربية، تدعم ملفات Sunplus وCHMax وLG (.TLL) وSamsung، والحفظ دائماً كملف جديد.
 
 Windows 64-bit app with an Arabic interface. Supports Sunplus, CHMax, LG (.TLL) and Samsung files, and always saves to a new file.
 
+<p align="center"><a href="https://github.com/Abdelrahman1144/channel-editor/releases/download/windows-v3-beta/ChannelEditor-windows-beta.exe"><img src="docs/windows/win-download.png" alt="Download for Windows"></a></p>
+
 - 📥 تحميل مباشر / Direct download: https://github.com/Abdelrahman1144/channel-editor/releases/download/windows-v3-beta/ChannelEditor-windows-beta.exe
 - 📝 ملاحظات النسخة / Release notes: https://github.com/Abdelrahman1144/channel-editor/releases/tag/windows-v3-beta
+
+<p align="center"><img src="docs/windows/win-features.png" alt="Windows version at a glance"></p>
+
+<p align="center"><img src="docs/windows/win-howto.png" alt="How to use on Windows"></p>
+
+#### 🖼️ واجهة البرنامج / App interface
+
+واجهة البرنامج كما تظهر عند التشغيل، مأخوذة من ملف الواجهة الموجود داخل ملف exe وعرضها في المتصفح. لم يتم تشغيل البرنامج نفسه على ويندوز لأخذ هذه الصور، ورقم الهاتف مغمّش.
+
+The program's own interface, taken from the interface file embedded in the .exe and rendered in a browser. The program itself was not run on Windows for these images, and the phone number is blurred.
+
+<p align="center"><img src="docs/windows/win-ui-home.png" width="560" alt="Windows home screen"> <img src="docs/windows/win-ui-about.png" width="560" alt="Windows support and about cards"></p>
 
 ## ✨ المزايا الكاملة بالعربية
 
