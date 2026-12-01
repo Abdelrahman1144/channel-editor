@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/icon.png" width="96" height="96" alt="Channel Editor icon">
+
 ![channel-editor](docs/banner.png)
 
 An Android app with a simple Arabic interface to edit receiver and TV channel files. Every save creates a new file, the original is never changed.
@@ -8,7 +10,7 @@ An Android app with a simple Arabic interface to edit receiver and TV channel fi
 
 ![release](https://img.shields.io/github/v/release/Abdelrahman1144/channel-editor?color=2563eb&label=release) ![downloads](https://img.shields.io/github/downloads/Abdelrahman1144/channel-editor/total?color=16a34a&label=downloads) ![platform](https://img.shields.io/badge/platform-Android-3ddc84?logo=android&logoColor=white) ![stars](https://img.shields.io/github/stars/Abdelrahman1144/channel-editor?style=flat&color=eab308) ![min Android](https://img.shields.io/badge/min%20Android-6.0%2B-0d9488) ![file types](https://img.shields.io/badge/file%20types-6-7c3aed) ![ready files](https://img.shields.io/badge/ready%20files-98%20%2B%2039-e11d48)
 
-[📥 Download](#-التحميل--download) · [✨ Features](#-المزايا-الكاملة-بالعربية) · [🇬🇧 English](#-full-features-in-english) · [🧩 Build](#-البناء-من-المصدر--build-from-source)
+[📥 Download](#-التحميل--download) · [📸 Screenshots](#-لقطات-الشاشة--screenshots) · [✨ Features](#-المزايا-الكاملة-بالعربية) · [🇬🇧 English](#-full-features-in-english) · [🧩 Build](#-البناء-من-المصدر--build-from-source)
 
 </div>
 
@@ -18,6 +20,177 @@ An Android app with a simple Arabic interface to edit receiver and TV channel fi
 
 
 تطبيق Android مجاني بواجهة عربية بسيطة لتعديل ملفات القنوات. الإصدار الحالي تجريبي (Beta).
+
+## 📸 لقطات الشاشة / Screenshots
+
+لقطات من التطبيق كما يظهر على الهاتف، مجمعة حسب الشاشة. اضغط أي صورة لعرضها بالحجم الكامل.
+
+Screenshots of the app as it appears on a phone, grouped by screen. Tap any image to open it full size.
+
+### 📱 الشاشة الرئيسية / Main screens
+
+<table>
+  <tr>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/main-channels.jpg"><img src="docs/screenshots/main-channels.jpg" width="200" alt="Main channel list"></a><br>
+      <sub><b>قائمة القنوات الرئيسية</b><br>Main channel list</sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/main-actions.jpg"><img src="docs/screenshots/main-actions.jpg" width="200" alt="Actions menu"></a><br>
+      <sub><b>قائمة الإجراءات</b><br>Actions menu</sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/main-stats.jpg"><img src="docs/screenshots/main-stats.jpg" width="200" alt="Library stats and channel tools"></a><br>
+      <sub><b>إحصائيات المكتبة وإدارة القنوات</b><br>Library stats and channel tools</sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/channel-list.jpg"><img src="docs/screenshots/channel-list.jpg" width="200" alt="Channel list of an open file"></a><br>
+      <sub><b>قائمة القنوات لملف مفتوح</b><br>Channel list of an open file</sub>
+    </td>
+  </tr>
+</table>
+
+### 📡 أنواع الريسيفرات / Receiver types
+
+<table>
+  <tr>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/receiver-types.jpg"><img src="docs/screenshots/receiver-types.jpg" width="200" alt="Choose the receiver type"></a><br>
+      <sub><b>اختيار نوع الريسيفر</b><br>Choose the receiver type</sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/device-cards.jpg"><img src="docs/screenshots/device-cards.jpg" width="200" alt="Supported device cards"></a><br>
+      <sub><b>بطاقات الأجهزة المدعومة</b><br>Supported device cards</sub>
+    </td>
+  </tr>
+</table>
+
+### 🗂️ الملفات الجاهزة / Ready files
+
+<table>
+  <tr>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/ready-files-chmax.jpg"><img src="docs/screenshots/ready-files-chmax.jpg" width="200" alt="CHMax ready files"></a><br>
+      <sub><b>ملفات CHMax الجاهزة</b><br>CHMax ready files</sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/ready-files-twin.jpg"><img src="docs/screenshots/ready-files-twin.jpg" width="200" alt="Twin ready files (.db)"></a><br>
+      <sub><b>ملفات Twin بامتداد db</b><br>Twin ready files (.db)</sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/ready-files-multistream.jpg"><img src="docs/screenshots/ready-files-multistream.jpg" width="200" alt="Multistream ready files"></a><br>
+      <sub><b>ملفات Multistream</b><br>Multistream ready files</sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/ready-files-combo.jpg"><img src="docs/screenshots/ready-files-combo.jpg" width="200" alt="Combo ready files"></a><br>
+      <sub><b>ملفات Combo</b><br>Combo ready files</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/ready-files-hsp.jpg"><img src="docs/screenshots/ready-files-hsp.jpg" width="200" alt="Vanilla HSP ready files"></a><br>
+      <sub><b>ملفات Vanilla HSP</b><br>Vanilla HSP ready files</sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/ready-files-daki.jpg"><img src="docs/screenshots/ready-files-daki.jpg" width="200" alt="DAKI and CHMax ALFA files"></a><br>
+      <sub><b>ملفات داكي وCHMax ALFA</b><br>DAKI and CHMax ALFA files</sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/ready-files-nilesat.jpg"><img src="docs/screenshots/ready-files-nilesat.jpg" width="200" alt="Nilesat and H6 files"></a><br>
+      <sub><b>ملفات نايل سات وH6</b><br>Nilesat and H6 files</sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/lg-internal-files.jpg"><img src="docs/screenshots/lg-internal-files.jpg" width="200" alt="LG internal files"></a><br>
+      <sub><b>ملفات شاشات LG الداخلية</b><br>LG internal files</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/samsung-internal-files.jpg"><img src="docs/screenshots/samsung-internal-files.jpg" width="200" alt="Samsung internal files"></a><br>
+      <sub><b>ملفات شاشات Samsung الداخلية</b><br>Samsung internal files</sub>
+    </td>
+  </tr>
+</table>
+
+### 🛠️ أدوات التعديل / Editing tools
+
+<table>
+  <tr>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/delete-test-channels.jpg"><img src="docs/screenshots/delete-test-channels.jpg" width="200" alt="Delete test channels"></a><br>
+      <sub><b>حذف قنوات التجربة</b><br>Delete test channels</sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/arabic-elongation.jpg"><img src="docs/screenshots/arabic-elongation.jpg" width="200" alt="Arabic elongation and name lengths"></a><br>
+      <sub><b>التطويل العربي وتوحيد الأطوال</b><br>Arabic elongation and name lengths</sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/settings.jpg"><img src="docs/screenshots/settings.jpg" width="200" alt="Settings"></a><br>
+      <sub><b>الإعدادات</b><br>Settings</sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/monthly-update-options.jpg"><img src="docs/screenshots/monthly-update-options.jpg" width="200" alt="Monthly update options"></a><br>
+      <sub><b>خيارات التحديث الشهري</b><br>Monthly update options</sub>
+    </td>
+  </tr>
+</table>
+
+### ⬇️ التحديثات / Updates
+
+<table>
+  <tr>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/updates-image-download.jpg"><img src="docs/screenshots/updates-image-download.jpg" width="200" alt="Channel update and logo download"></a><br>
+      <sub><b>تحديث القنوات وتحميل الصور</b><br>Channel update and logo download</sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/download-finished.jpg"><img src="docs/screenshots/download-finished.jpg" width="200" alt="Conversion finished"></a><br>
+      <sub><b>انتهاء تحويل القنوات</b><br>Conversion finished</sub>
+    </td>
+  </tr>
+</table>
+
+### 🛰️ الأقمار / Satellites
+
+<table>
+  <tr>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/satellites-1.jpg"><img src="docs/screenshots/satellites-1.jpg" width="200" alt="Satellite picker"></a><br>
+      <sub><b>اختيار القمر</b><br>Satellite picker</sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/satellites-2.jpg"><img src="docs/screenshots/satellites-2.jpg" width="200" alt="Satellite list"></a><br>
+      <sub><b>قائمة الأقمار</b><br>Satellite list</sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/satellites-3.jpg"><img src="docs/screenshots/satellites-3.jpg" width="200" alt="Satellite list (continued)"></a><br>
+      <sub><b>قائمة الأقمار (تكملة)</b><br>Satellite list (continued)</sub>
+    </td>
+  </tr>
+</table>
+
+### 💬 الدعم والسياسات / Support and policies
+
+<table>
+  <tr>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/support.jpg"><img src="docs/screenshots/support.jpg" width="200" alt="Supporting the app"></a><br>
+      <sub><b>دعم التطبيق</b><br>Supporting the app</sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/report-form.jpg"><img src="docs/screenshots/report-form.jpg" width="200" alt="Send a report to the developer"></a><br>
+      <sub><b>إرسال تقرير للمطور</b><br>Send a report to the developer</sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/about.jpg"><img src="docs/screenshots/about.jpg" width="200" alt="About the app"></a><br>
+      <sub><b>عن البرنامج</b><br>About the app</sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/screenshots/privacy-policy.jpg"><img src="docs/screenshots/privacy-policy.jpg" width="200" alt="Usage policy"></a><br>
+      <sub><b>سياسة الاستخدام</b><br>Usage policy</sub>
+    </td>
+  </tr>
+</table>
 
 ## 📥 التحميل / Download
 
