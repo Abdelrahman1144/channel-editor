@@ -832,9 +832,9 @@
   ],
   "updated": "2026-12-02",
   "min_version": 60,
-  "apk_version": 62,
-  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v62/SunplusEditor-v62.apk",
-  "apk_sha256": "facdc924c4d4e9556e54f68e9f073a290a23d4761c3bb83f8604a29e4fc8f241",
+  "apk_version": 68,
+  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v68/SunplusEditor-v68.apk",
+  "apk_sha256": "2f83165da4f04533894dfe7c68d81a3c015af156a9a3daf5b12683d95b4f310e",
   "firmware": [
     {
       "group": "معالج 1506tv / 1506 hv",
@@ -1134,5 +1134,6 @@
       "sha256": "3461291fd33c653019011cd92a1b0d742888e10587276e53961e7432a3bbf6d8",
       "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/191_TIGER_T5_-PRO_V2.47.bin"
     }
-  ]
+  ],
+  "whats_new": "صور مصغّرة للريسيفرات، بطاقة ملفات الريسيفرات مع تنبيه قبل التنزيل، زر تحديث الملفات، وإزالة كلمتي تجريبي وغير مفحوص"
 }
