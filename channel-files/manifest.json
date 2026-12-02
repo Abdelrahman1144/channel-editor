@@ -832,9 +832,9 @@
   ],
   "updated": "2026-12-02",
   "min_version": 60,
-  "apk_version": 69,
-  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v69/SunplusEditor-v69.apk",
-  "apk_sha256": "06686f31722af3578aa20b80476f8129a00c4e8de7aa8961d50580d499577421",
+  "apk_version": 70,
+  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v70/SunplusEditor-v70.apk",
+  "apk_sha256": "02b908ba011aa1184fec4237d2734dbe98a024b6f2c533d6d6e2bbf9fa47eb44",
   "firmware": [
     {
       "group": "معالج 1506tv / 1506 hv",
@@ -1135,5 +1135,5 @@
       "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/191_TIGER_T5_-PRO_V2.47.bin"
     }
   ],
-  "whats_new": "صور مصغّرة للريسيفرات، بطاقة ملفات الريسيفرات مع تنبيه قبل التنزيل، زر تحديث الملفات، بطاقة هاي سيليكون ظاهرة مع \"قريباً\"، وإزالة كلمتي تجريبي وغير مفحوص"
+  "whats_new": "الملفات اللي بتنزّلها بتتحفظ تلقائياً في مجلد SunplusEditor في الذاكرة الداخلية من غير ما تختار مكان كل مرة"
 }
