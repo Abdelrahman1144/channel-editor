@@ -833,5 +833,305 @@
   "updated": "2026-12-02",
   "min_version": 60,
   "apk_version": 61,
-  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v61/SunplusEditor-v61.apk"
+  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v61/SunplusEditor-v61.apk",
+  "firmware": [
+    {
+      "group": "معالج 1506tv / 1506 hv",
+      "name": "faergpashe_1506_HV_Local_KU.bin",
+      "size": 3743744,
+      "date": "2026-10-07",
+      "sha256": "d6d44f1327d24f3a3fbee91625bde0ce33a6ddb1fe2a7c2bdcc392e56592747f",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/69_faergpashe_1506_HV_Local_KU.bin"
+    },
+    {
+      "group": "معالج 1506tv / 1506 hv",
+      "name": "faergpashe_1506_TV_Local_KU.bin",
+      "size": 3743744,
+      "date": "2026-10-07",
+      "sha256": "9c06711def8adcda27b87f06e0567c35d32cf687f64f058ebae0e34ff3b6e962",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/70_faergpashe_1506_TV_Local_KU.bin"
+    },
+    {
+      "group": "H8 / H8 MINI XR / H9 MINI XR / H10 MINI XR / H10 New / SALIK H7",
+      "name": "H10_mini_XR_V174_22092026.bin",
+      "size": 6357248,
+      "date": "2026-10-08",
+      "sha256": "cd892a2ce75284f647786fc1bad2ad56bf6bdaa36bd911f881396878482bd5e1",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/134_H10_mini_XR_V174_22092026.bin"
+    },
+    {
+      "group": "H8 / H8 MINI XR / H9 MINI XR / H10 MINI XR / H10 New / SALIK H7",
+      "name": "H10_new_V119_22092026.bin",
+      "size": 6415616,
+      "date": "2026-10-08",
+      "sha256": "3432e7d9d7f547145522324e06aed81f8edee525b8a1a70c54b1e7be5266128a",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/135_H10_new_V119_22092026.bin"
+    },
+    {
+      "group": "H8 / H8 MINI XR / H9 MINI XR / H10 MINI XR / H10 New / SALIK H7",
+      "name": "H8_mini_XR_V200_22092026.bin",
+      "size": 6353152,
+      "date": "2026-10-08",
+      "sha256": "ad9296f15af8f1b49735a9bf6f3dbbaeeb534e2d1248accd0f6ff69af5b348a2",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/136_H8_mini_XR_V200_22092026.bin"
+    },
+    {
+      "group": "H8 / H8 MINI XR / H9 MINI XR / H10 MINI XR / H10 New / SALIK H7",
+      "name": "H9_mini_XR_V195_22092026.bin",
+      "size": 6353152,
+      "date": "2026-10-08",
+      "sha256": "3f2e251f97635d8e82cfeb82211cacdb090eed680329c2a730a030691486ad9f",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/133_H9_mini_XR_V195_22092026.bin"
+    },
+    {
+      "group": "سوفتات LKU",
+      "name": "LKU_Senator_111_max_1506HV_512_8M_SVS10_internal_66683_rls6_20260921_160238.bin",
+      "size": 6758400,
+      "date": "2026-10-15",
+      "sha256": "474fa59cd0aad551ebc0e733aabeba3043b6fb31c07734c674d778d9b02040a5",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/724_LKU_Senator_111_max_1506HV_512_8M_SVS10_internal_66683_rls6_20260921_160238.bin",
+      "sub": "1506HV_8M_WIFI"
+    },
+    {
+      "group": "سوفتات LKU",
+      "name": "1506HV_4M_NO-WIFI_Local_KU.bin",
+      "size": 3743744,
+      "date": "2026-10-15",
+      "sha256": "269913d7589330ccc48a0e84a0992e71a97bd4d84278b5807eabfccc6f93e459",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/725_1506HV_4M_NO-WIFI_Local_KU.bin",
+      "sub": "1506TV-HV_4M/1506HV"
+    },
+    {
+      "group": "سوفتات LKU",
+      "name": "1506TV_4M_NO-WIFI_Local_KU.bin",
+      "size": 3743744,
+      "date": "2026-10-15",
+      "sha256": "6bb337866d59a614d89803c9ca79bd77c1eeeec99d8dbf63012b30a5493a818c",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/726_1506TV_4M_NO-WIFI_Local_KU.bin",
+      "sub": "1506TV-HV_4M/1506TV"
+    },
+    {
+      "group": "سوفتات LKU",
+      "name": "LKU-Senator_999_blutooth_internal_2507L_SenatorLogo_1G_8M_SLS21_66699_rls6_20260922_150147.bin",
+      "size": 7413760,
+      "date": "2026-10-15",
+      "sha256": "1f75532643b09e52c0f603b4ea2651c2af0a720bc54e2e52c6f17ba3aa68ffd9",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/727_LKU-Senator_999_blutooth_internal_2507L_SenatorLogo_1G_8M_SLS21_66699_rls6_20260922_150147.bin",
+      "sub": "2507_8M_WIFI"
+    },
+    {
+      "group": "سوفتات LKU",
+      "name": "LocalKu_SENATOR_9900_GOLD_2517D_2G_16M_LSN1_Internal_66632_rls6_20260920_032225.bin",
+      "size": 9510912,
+      "date": "2026-10-15",
+      "sha256": "d8a7a6adda6a5272ed559a81f9d42e2605582de415f84eccf9f8d44909b192a6",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/728_LocalKu_SENATOR_9900_GOLD_2517D_2G_16M_LSN1_Internal_66632_rls6_20260920_032225.bin",
+      "sub": "2517_16M_WIFI"
+    },
+    {
+      "group": "سوفتات LKU",
+      "name": "LKU-Senator_9900_Magic_2517L_1G_16M_SLS16_LCD_5G_66674_rls6_20260921_070441.bin",
+      "size": 9510912,
+      "date": "2026-10-15",
+      "sha256": "826cc6454d51533389304569213b0ced902abbda0300e8bb7c0ec42923572f87",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/729_LKU-Senator_9900_Magic_2517L_1G_16M_SLS16_LCD_5G_66674_rls6_20260921_070441.bin",
+      "sub": "2517_1G_16M_NO-WIFI"
+    },
+    {
+      "group": "سوفتات LKU",
+      "name": "Goldstar_F12_LKU.bin",
+      "size": 7413760,
+      "date": "2026-10-15",
+      "sha256": "a75e1ec84b45312ec4e494a8458490a2b92771eff16a656c70de972c910dd022",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/445_Goldstar_F12_LKU.bin",
+      "sub": "جولدستار"
+    },
+    {
+      "group": "سوفتات LKU",
+      "name": "Goldstar_F16_LKU.bin",
+      "size": 9510912,
+      "date": "2026-10-15",
+      "sha256": "b97997e30d36c885232f6253ebffefaa23f0d6be5079933abbbac73d61da127a",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/446_Goldstar_F16_LKU.bin",
+      "sub": "جولدستار"
+    },
+    {
+      "group": "سوفتات LKU",
+      "name": "Goldstar_F22_LKU.bin",
+      "size": 9510912,
+      "date": "2026-10-15",
+      "sha256": "d8da7d3b8419f1ac5e466b1f9fc0ce669652106e8407ec9b4be6c363e5d29a4e",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/447_Goldstar_F22_LKU.bin",
+      "sub": "جولدستار"
+    },
+    {
+      "group": "سوفتات LKU",
+      "name": "Goldstar_F8_LKU.bin",
+      "size": 6758400,
+      "date": "2026-10-15",
+      "sha256": "f9bd3324c6b84e2257c926d8b8f41df7d97093960c46bef4e4fa134267a1468c",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/448_Goldstar_F8_LKU.bin",
+      "sub": "جولدستار"
+    },
+    {
+      "group": "MST-999-H2-MINI1 (متوافق مع Daki)",
+      "name": "MST-999-H2-MINI_V3.502_04_2026.bin",
+      "size": 3277056,
+      "date": "2026-10-07",
+      "sha256": "959e874d308c834e5ccce9dde68887ede03dc482ef4caa47cc09dc79b51ceaae",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/84_MST-999-H2-MINI_V3.502_04_2026.bin"
+    },
+    {
+      "group": "QMAX H1 / H2 mini / H3 Mini",
+      "name": "MST-999-H1-MINI_V3.53_14092026.bin",
+      "size": 3277056,
+      "date": "2026-10-10",
+      "sha256": "d9e9da61cb0a32fccb635c1518e99c53fb71a1c7b33eac1e2df06ccb4157e1be",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/192_MST-999-H1-MINI_V3.53_14092026.bin"
+    },
+    {
+      "group": "سيناتور",
+      "name": "1506T_512_4M_SCB1_14-07-21_20240822.bin",
+      "size": 3743744,
+      "date": "2026-10-10",
+      "sha256": "8e38971cc66a2049e2d482043bd92221d6347efe8860a376a0810b8a7745c1b2",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/188_1506T_512_4M_SCB1_14-07-21_20240822.bin"
+    },
+    {
+      "group": "سيناتور",
+      "name": "LocalKu_SENATOR_9900_GOLD_2517D_2G_16M_LSN1_Internal_66632_rls6_20260920_032225.bin",
+      "size": 9510912,
+      "date": "2026-10-10",
+      "sha256": "681572fca8483f5955e29f94eebd338002a8a7904b370c8b71a1fea340742d8f",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/204_LocalKu_SENATOR_9900_GOLD_2517D_2G_16M_LSN1_Internal_66632_rls6_20260920_032225.bin"
+    },
+    {
+      "group": "سيناتور",
+      "name": "Platinum_V242_01092026.bin",
+      "size": 7274752,
+      "date": "2026-10-08",
+      "sha256": "2a1ec3c607a72a030d7aa5880543e914ed9373aee174a092e3d357a7f29446c4",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/129_Platinum_V242_01092026.bin"
+    },
+    {
+      "group": "سيناتور",
+      "name": "Prime_Z1_V158_01092026.bin",
+      "size": 5861632,
+      "date": "2026-10-08",
+      "sha256": "7b641b43e88185b47936baafadf51fece0aacac949935d82f0e7c5a470b32272",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/130_Prime_Z1_V158_01092026.bin"
+    },
+    {
+      "group": "سيناتور",
+      "name": "S3030_plus_V136_01092026.bin",
+      "size": 5969152,
+      "date": "2026-10-08",
+      "sha256": "6d9ec7b9aa5cb2d6dc5bfe502a48a6243146778dd2fe906c1985f32dd8ba71bc",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/131_S3030_plus_V136_01092026.bin"
+    },
+    {
+      "group": "سيناتور",
+      "name": "S4040_V270_01092026.bin",
+      "size": 5722368,
+      "date": "2026-10-08",
+      "sha256": "55f5a7495ed9663b6b89786f260fb4cf4a74bb6aa3e4d7ee2c3da56491b8dd06",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/132_S4040_V270_01092026.bin"
+    },
+    {
+      "group": "سيناتور",
+      "name": "S5050_V157_01092026.bin",
+      "size": 5582080,
+      "date": "2026-10-08",
+      "sha256": "046391477a010334f389a98ee93f810130bbb5af0557c4107565725a998c82b8",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/128_S5050_V157_01092026.bin"
+    },
+    {
+      "group": "سيناتور",
+      "name": "S6060_V131_01092026.bin",
+      "size": 5582080,
+      "date": "2026-10-08",
+      "sha256": "2334c839ba7737f725feb9b2e92a29fa89505a193d274a07dc8e87a38af9eb67",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/127_S6060_V131_01092026.bin"
+    },
+    {
+      "group": "سيناتور",
+      "name": "Senator_A10_V3.02_10092026.bin",
+      "size": 3277056,
+      "date": "2026-10-10",
+      "sha256": "eccdde969f7100018ce999afa5f5b6a33bd382cf60c81620216b580c09029945",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/201_Senator_A10_V3.02_10092026.bin"
+    },
+    {
+      "group": "سيناتور",
+      "name": "Senator_A20_V3.02_10092026.bin",
+      "size": 3277056,
+      "date": "2026-10-10",
+      "sha256": "c348812a5b8ffd4d4f0c3c63ed72d18ed3fce36878e6d7d972db1d7ef8bc42db",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/198_Senator_A20_V3.02_10092026.bin"
+    },
+    {
+      "group": "سيناتور",
+      "name": "Senator_B200_V3.02_10092026.bin",
+      "size": 3277056,
+      "date": "2026-10-10",
+      "sha256": "c01985e25194d83a2f21bf2d14c75c37709cf794edb4134d13533cc1bca1b8b0",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/199_Senator_B200_V3.02_10092026.bin"
+    },
+    {
+      "group": "TRUMAN",
+      "name": "TRUMAN_TM_1K_1506HV_512M_4M_SVT10_60620_rls6_20250704_135510.bin",
+      "size": 3743744,
+      "date": "2026-10-10",
+      "sha256": "880e866257c583e5d0a06bca698e0a332d8b6a92b0338d55b38b0d37e31d29d7",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/195_TRUMAN_TM_1K_1506HV_512M_4M_SVT10_60620_rls6_20250704_135510.bin"
+    },
+    {
+      "group": "TRUMAN",
+      "name": "TRUMAN_TM_1K_1506tV_512M_4M_SVT10_60620_rls6_20250704_135510.bin",
+      "size": 3743744,
+      "date": "2026-10-10",
+      "sha256": "af897cc6c36d14326368fdb82efc8a816c3fca7a1e4453b92b7e956f4f33754e",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/196_TRUMAN_TM_1K_1506tV_512M_4M_SVT10_60620_rls6_20250704_135510.bin"
+    },
+    {
+      "group": "TRUMAN",
+      "name": "TRUMAN_TM_8K_1506HV_512M_4M_SVT12_60934_rls6_20250711_091252.bin",
+      "size": 3743744,
+      "date": "2026-10-10",
+      "sha256": "563af9c4c87cb18b9cc6d0c0cd9dbc3582736088e5116eda9920a3ff3e3d93b6",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/193_TRUMAN_TM_8K_1506HV_512M_4M_SVT12_60934_rls6_20250711_091252.bin"
+    },
+    {
+      "group": "TRUMAN",
+      "name": "TRUMAN_TM_8K_1506TV_512M_4M_SVT12_60934_rls6_20250711_091252.bin",
+      "size": 3743744,
+      "date": "2026-10-10",
+      "sha256": "70b5412ad0d3614aaafad5c47adf56cbe22bfc2a0dc7555b5315f9b43327bef6",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/194_TRUMAN_TM_8K_1506TV_512M_4M_SVT12_60934_rls6_20250711_091252.bin"
+    },
+    {
+      "group": "تايجر AG",
+      "name": "1506HV_512_4M_SVC1_TIGER_AG_1000_MINI_X2.bin",
+      "size": 3743744,
+      "date": "2026-10-10",
+      "sha256": "e38c0f1b099574eb9fc054d62cf2a064b1425ecd7b63c9540a3f6e749ea99331",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/189_1506HV_512_4M_SVC1_TIGER_AG_1000_MINI_X2.bin"
+    },
+    {
+      "group": "تايجر AG",
+      "name": "1506TV_512_4M_SVC1_TIGER_AG_1000_MINI_X2.bin",
+      "size": 3743744,
+      "date": "2026-10-10",
+      "sha256": "7f91a366606190ade0ebc3429b160fb67224929a9841752eabc57eb05c95a1a0",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/190_1506TV_512_4M_SVC1_TIGER_AG_1000_MINI_X2.bin"
+    },
+    {
+      "group": "تايجر AG",
+      "name": "TIGER T5 -PRO_V2.47.bin",
+      "size": 3277056,
+      "date": "2026-10-10",
+      "sha256": "3461291fd33c653019011cd92a1b0d742888e10587276e53961e7432a3bbf6d8",
+      "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/191_TIGER_T5_-PRO_V2.47.bin"
+    }
+  ]
 }
