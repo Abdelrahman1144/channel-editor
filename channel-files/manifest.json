@@ -832,8 +832,6 @@
   ],
   "updated": "2026-12-02",
   "min_version": 60,
-  "apk_version": 62,
-  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v62/SunplusEditor-v62.apk",
-  "whats_new": "إشعارات التحديث بقت بتقول محتوى كل تحديث قبل ما تنزّله، وشارة «جديد» الحمرا مع التاريخ جنب الملفات المحدّثة في القوائم.",
-  "files_whats_new": "ملفات داكي ٢/١٢/٢٠٢٦: نايل سات عربي وإنجليزي ومتحرك عربي وإنجليزي، والملفين المسيحيين المحدّثين."
+  "apk_version": 61,
+  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v61/SunplusEditor-v61.apk"
 }
