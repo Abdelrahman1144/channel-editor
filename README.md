@@ -314,7 +314,7 @@ Sunplus db15
 
 - فتح وتحرير ملفات db15 بامتداد .bin، وحفظ نسخة جديدة دون تغيير الملف الأصلي.
 - إدارة الأقمار والترددات، واستيراد الترددات ومطابقة ملفات القنوات.
-- العائلات المدعومة: Vanilla HSP V1، Vanilla HSP V2، Vanilla HSP V3 (2517 EG / JD)، DK/OTP V1، DK/OTP Multistream V1/V2/V3، ملفات Multistream V4 الجاهزة، Combo 4M، Combo 8M، PUB/EVB Blue Menu V1/V2، PUB V2، DK V2، DAKI db15، NET_1TN_LED_128 + H6MINI، NET_1TN_LED_256، صن بلص معكوس القطبية، وملفات أحمد شومان HSP V1/V2 وداكي.
+- العائلات المدعومة: Vanilla HSP V1، Vanilla HSP V2، Vanilla HSP V3 (2517 EG / JD)، DK/OTP V1، DK/OTP Multistream V1/V2/V3، ملفات Multistream V4 الجاهزة، Combo 4M، Combo 8M، PUB/EVB Blue Menu V1/V2، PUB V2، DK V2، DAKI db15، NET_1TN_LED_128 + H6MINI، NET_1TN_LED_256، صن بلص معكوس القطبية.
 - بطاقة مستقلة في الشاشة الرئيسية.
 
 ### مكتبة الملفات الجاهزة
@@ -322,7 +322,7 @@ Sunplus db15
 - 98 ملفاً جاهزاً للريسيفرات، مجمعة حسب الجهاز أو العائلة.
 - 39 ملف شاشات داخلية: 16 LG و23 Samsung.
 - نسخ عربية وإنجليزية، ونسخ مسلم ومسيحي حيث توفر النوعان.
-- تشمل: 90% عربي إصدار 702، NET_1TN_LED_128 + H6MINI، NET_1TN_LED_256، فانيلا COMBO_Vanilla_HSP07L، فانيلا عربي، فانيلا إنجليزي، Vanilla HSP V3 2517 EG/JD، كومبو 4M و8M، Multistream V1/V2/V3/V4، ستار نت سيجا، صن بلص داكي، توين، أحمد شومان HSP V1/V2 وداكي، CHMax ALFA، أوميجا كلاسيك وباور ستار، رويال 999 وستارنت X5 والأشباه، صن بلص معكوس القطبية، PUB V2، DK V2، ستارنت X5، ونسخاً إسلامية ومسيحية إضافية.
+- تشمل: 90% عربي إصدار 702، NET_1TN_LED_128 + H6MINI، NET_1TN_LED_256، فانيلا COMBO_Vanilla_HSP07L، فانيلا عربي، فانيلا إنجليزي، Vanilla HSP V3 2517 EG/JD، كومبو 4M و8M، Multistream V1/V2/V3/V4، ستار نت سيجا، صن بلص داكي، توين، CHMax ALFA، أوميجا كلاسيك وباور ستار، رويال 999 وستارنت X5 والأشباه، صن بلص معكوس القطبية، PUB V2، DK V2، ستارنت X5، ونسخاً إسلامية ومسيحية إضافية.
 
 ### قريباً
 

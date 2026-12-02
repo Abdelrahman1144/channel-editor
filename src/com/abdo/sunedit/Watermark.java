@@ -30,13 +30,13 @@ public class Watermark extends View {
         boolean dark = Theme.dark(context);
         int color = light ? 0xFFFFFFFF : (dark ? 0xFFC4B5FD : 0xFF7C4DDB);
         namePaint.setColor(color);
-        namePaint.setAlpha(light ? 22 : (dark ? 28 : 16));
+        namePaint.setAlpha(light ? 22 : (dark ? 28 : 34));
         namePaint.setTextAlign(Paint.Align.CENTER);
         namePaint.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         namePaint.setTextSize(14 * getResources().getDisplayMetrics().scaledDensity);
         namePaint.setTextLocale(new Locale("ar"));
         phonePaint.setColor(color);
-        phonePaint.setAlpha(light ? 18 : (dark ? 23 : 13));
+        phonePaint.setAlpha(light ? 18 : (dark ? 23 : 28));
         phonePaint.setTextAlign(Paint.Align.CENTER);
         phonePaint.setTextSize(12 * getResources().getDisplayMetrics().scaledDensity);
         name = Brand.name(namePaint);
@@ -74,8 +74,74 @@ public class Watermark extends View {
         public Builder(Context context) { super(context); }
         @Override public AlertDialog show() {
             AlertDialog dialog = super.show();
+            styleDialog(dialog);
             addToDialog(dialog);
             return dialog;
+        }
+    }
+
+    /** App-look for every dialog: dark violet rounded card, app text colors, purple buttons. */
+    static void styleDialog(AlertDialog dialog) {
+        Context c = dialog.getContext();
+        Theme.apply(c);
+        float density = c.getResources().getDisplayMetrics().density;
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setColor(Theme.CARD);
+        bg.setCornerRadius(20 * density);
+        bg.setStroke((int) Math.max(1, density), Theme.dark(c) ? 0x2EFFFFFF : 0x59FFFFFF);
+        android.graphics.drawable.GradientDrawable sheen = new android.graphics.drawable.GradientDrawable(
+                android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{Theme.dark(c) ? 0x17FFFFFF : 0x40FFFFFF, 0x00FFFFFF});
+        sheen.setCornerRadius(20 * density);
+        Window window = dialog.getWindow();
+        if (window != null) window.setBackgroundDrawable(new android.graphics.drawable.LayerDrawable(
+                new android.graphics.drawable.Drawable[]{bg, sheen}));
+        android.widget.TextView title = dialog.findViewById(android.R.id.title);
+        if (title != null) {
+            title.setTextColor(Theme.TXT);
+            title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+            title.setTextSize(18);
+        }
+        android.widget.TextView message = dialog.findViewById(android.R.id.message);
+        if (message != null) {
+            message.setTextColor(Theme.MUT);
+            message.setTextSize(14);
+        }
+        int dividerId = c.getResources().getIdentifier("titleDivider", "id", "android");
+        if (dividerId != 0) {
+            View divider = dialog.findViewById(dividerId);
+            if (divider != null) divider.setVisibility(View.GONE);
+        }
+        styleButton(dialog.getButton(AlertDialog.BUTTON_POSITIVE), true, density);
+        styleButton(dialog.getButton(AlertDialog.BUTTON_NEGATIVE), false, density);
+        styleButton(dialog.getButton(AlertDialog.BUTTON_NEUTRAL), false, density);
+    }
+
+    static void styleButton(android.widget.Button b, boolean primary, float density) {
+        if (b == null || b.getVisibility() != View.VISIBLE) return;
+        b.setAllCaps(false);
+        b.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        if (primary) {
+            android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+            g.setColor(Theme.PUR);
+            g.setCornerRadius(14 * density);
+            android.graphics.drawable.GradientDrawable psheen = new android.graphics.drawable.GradientDrawable(
+                    android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
+                    new int[]{0x38FFFFFF, 0x00FFFFFF});
+            psheen.setCornerRadius(14 * density);
+            b.setBackground(new android.graphics.drawable.LayerDrawable(
+                    new android.graphics.drawable.Drawable[]{g, psheen}));
+            b.setTextColor(0xFFFFFFFF);
+            int hp = (int) (14 * density), vp = (int) (8 * density);
+            b.setPadding(hp, vp, hp, vp);
+        } else {
+            b.setBackgroundColor(0x00000000);
+            b.setTextColor(Theme.PUR);
+        }
+        android.view.ViewGroup.LayoutParams lp = b.getLayoutParams();
+        if (lp instanceof android.view.ViewGroup.MarginLayoutParams) {
+            ((android.view.ViewGroup.MarginLayoutParams) lp).setMargins((int) (8 * density), 0, 0, 0);
+            b.setLayoutParams(lp);
         }
     }
 

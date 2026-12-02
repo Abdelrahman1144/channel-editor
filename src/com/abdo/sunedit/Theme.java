@@ -27,15 +27,15 @@ public class Theme {
     public static void apply(Context c) {
         if (dark(c)) {
             BG = 0xFF17132A; BG_MID = 0xFF101B32; BG_END = 0xFF13251F;
-            CARD = 0xFF24213A; CARD_ALT = 0xFF2A2744; FIELD = 0xFF2D2948;
-            PUR = 0xFF8B5CF6; PUR_L = 0xFF382D5B;
+            CARD = 0xB32E2A4D; CARD_ALT = 0xB3353157; FIELD = 0x9938335A;
+            PUR = 0xFF8B5CF6; PUR_L = 0x804C3F7E;
             TXT = 0xFFF5F3FF; MUT = 0xFFBDB8D6; LINE = 0xFF49436A;
             RED = 0xFFFF7B7B; GRN = 0xFF43C98A; GRN_L = 0xFF173B31;
             WARN_BG = 0xFF4A3518; WARN_TXT = 0xFFFFD98A; ERROR_BG = 0xFF4A242A;
         } else {
             BG = 0xFFF6F1FF; BG_MID = 0xFFEAF5FF; BG_END = 0xFFEFFBF4;
-            CARD = 0xFFFFFFFF; CARD_ALT = 0xFFFAF9FE; FIELD = 0xFFF7F5FC;
-            PUR = 0xFF7C4DDB; PUR_L = 0xFFEDE7FB;
+            CARD = 0xD9FFFFFF; CARD_ALT = 0xD9FAF9FE; FIELD = 0xB3FFFFFF;
+            PUR = 0xFF7C4DDB; PUR_L = 0xB3E3D9FA;
             TXT = 0xFF1E1B2E; MUT = 0xFF7C7893; LINE = 0xFFE6E1F2;
             RED = 0xFFD64545; GRN = 0xFF1E9E6A; GRN_L = 0xFFE3F6EE;
             WARN_BG = 0xFFFFF4D6; WARN_TXT = 0xFF805800; ERROR_BG = 0xFFFCE8E8;
