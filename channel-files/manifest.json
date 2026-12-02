@@ -834,6 +834,7 @@
   "min_version": 60,
   "apk_version": 62,
   "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v62/SunplusEditor-v62.apk",
+  "apk_sha256": "facdc924c4d4e9556e54f68e9f073a290a23d4761c3bb83f8604a29e4fc8f241",
   "firmware": [
     {
       "group": "معالج 1506tv / 1506 hv",

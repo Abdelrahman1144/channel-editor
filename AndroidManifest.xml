@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.abdo.sunedit" android:versionCode="51" android:versionName="51">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.abdo.sunedit" android:versionCode="62" android:versionName="62">
+    <!-- version comes from VERSION; do not edit by hand -->
+    <!-- النسخة من ملف VERSION؛ لا تعدلها يدوياً -->
     <queries>
         <package android:name="com.whatsapp"/>
         <package android:name="com.whatsapp.w4b"/>

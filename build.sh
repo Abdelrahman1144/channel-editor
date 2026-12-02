@@ -4,13 +4,17 @@ set -euo pipefail
 ANDROID_HOME="${ANDROID_HOME:-$HOME/sdk}"
 BT="${BUILD_TOOLS_DIR:-$ANDROID_HOME/build-tools/36.1.0}"
 AJ="${ANDROID_JAR:-$ANDROID_HOME/platforms/android-36/android.jar}"
-OUT_VERSION="${1:-51}"
+OUT_VERSION="${1:-$(cat "$(dirname "$0")/VERSION")}"
 KEYSTORE="${KEYSTORE:-$HOME/release-key.jks}"
 KEY_ALIAS="${KEY_ALIAS:-k}"
 KEYSTORE_PASSWORD="${KEYSTORE_PASSWORD:?Set KEYSTORE_PASSWORD to your private keystore password}"
 KEY_PASSWORD="${KEY_PASSWORD:-$KEYSTORE_PASSWORD}"
 
 cd "$(dirname "$0")"
+if ! grep -q "android:versionCode=\"$OUT_VERSION\"" AndroidManifest.xml; then
+  echo "AndroidManifest.xml versionCode does not match $OUT_VERSION (VERSION file). Align them first." >&2
+  exit 1
+fi
 rm -rf build
 mkdir -p build/cls build/dex
 javac --release 8 -encoding UTF-8 -Xlint:-options -cp "$AJ" -d build/cls src/com/abdo/sunedit/*.java

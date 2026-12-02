@@ -459,15 +459,39 @@ Device software
 export ANDROID_HOME=/path/to/android-sdk
 export KEYSTORE=/path/to/release-key.jks
 export KEYSTORE_PASSWORD='your-keystore-password'
-./build.sh 56
+./build.sh
 ```
 
+ابنِ بالأمر `./build.sh` — النسخة تأتي من ملف `VERSION`.
+Build with `./build.sh` — the version comes from the `VERSION` file.
+
 لا تضع ملف التوقيع أو كلمة مروره داخل GitHub أبداً.
+
+### قائمة تحقق قبل النشر / Pre-publish checklist
+
+1. حدّث ملف `VERSION` فقط، وخلّي `android:versionCode` و`versionName` في `AndroidManifest.xml` بنفس الرقم.
+2. ابنِ بالأمر `./build.sh` بدون وسيط.
+3. تأكد أن الـ APK المبني يحمل نفس نسخة `VERSION` و`apk_version` في `manifest.json`.
+4. انشر إصدار GitHub وأرفق `SunplusEditor-v<version>.apk`.
+5. حدّث `manifest.json` (`apk_version` و`apk_url` و`apk_sha256`) في نفس الالتزام، وبصمة الـ APK تُحسب من الملف المنشور فعلاً.
+6. ضع وسم `v<version>` على الالتزام الصحيح.
+7. لا تضع `min_version` أبداً على نسخة تم التراجع عنها أو إلغاؤها.
+
+1. Bump `VERSION` only, and keep `android:versionCode`/`versionName` in `AndroidManifest.xml` at the same number (`build.sh` refuses to build if they differ).
+2. Build with `./build.sh` (no version argument).
+3. Check the built APK reports the same version as `VERSION` and `manifest.json` `apk_version`.
+4. Publish the GitHub Release and attach `SunplusEditor-v<version>.apk`.
+5. Update `manifest.json` (`apk_version`, `apk_url`, `apk_sha256`) in the same commit; hash the APK you actually published (download the release asset and hash it).
+6. Tag `v<version>` on the right commit.
+7. Never set `min_version` to a version that was just reverted or cancelled.
+
+Note: `apk_sha256` is recorded for reference; the app does not verify it yet.
 
 ## 👨‍💻 المطور / Developer
 
 عبدالرحمن عبدالونيس
 
-01029045206
+للإبلاغ عن مشكلة أو طلب ميزة، استخدم زر «إرسال تقرير للمطور» داخل التطبيق.
+To report a problem or request a feature, use the “Send report to developer” button inside the app.
 
 © جميع الحقوق محفوظة.

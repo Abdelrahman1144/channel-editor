@@ -5,3 +5,4 @@
 *.idsig
 local.properties
 .DS_Store
+*.apk
