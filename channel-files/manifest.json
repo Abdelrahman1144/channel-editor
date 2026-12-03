@@ -832,12 +832,12 @@
     }
   ],
   "updated": "2026-12-03",
-  "min_version": 82,
+  "min_version": 83,
   "licensing_enabled": true,
   "trial_days": 0,
-  "apk_version": 82,
-  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v82/SunplusEditor-v82.apk",
-  "apk_sha256": "c44b09a844db682494ee6cfb2d136b66c9193fadc84031bbbf04457412f9ae8b",
+  "apk_version": 83,
+  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v83/SunplusEditor-v83.apk",
+  "apk_sha256": "5d6bebb6650b13c97ba0415b64f2cfefc65d24f10360ea3545424288446b30ed",
   "firmware": [
     {
       "group": "معالج 1506tv / 1506 hv",
@@ -1138,7 +1138,7 @@
       "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/191_TIGER_T5_-PRO_V2.47.bin"
     }
   ],
-  "whats_new": "✅ إصلاح زرار التواصل واتساب",
+  "whats_new": "🔧 تحسينات في نظام التفعيل",
   "donation": {
     "title": "سمير رشوان",
     "subtitle": "دعمك يساعدنا",
@@ -1149,5 +1149,6 @@
     "name": "سمير رشوان",
     "phone": "01060299837"
   },
-  "revoked_devices": []
+  "revoked_devices": [],
+  "revoke_all_at": 0
 }
