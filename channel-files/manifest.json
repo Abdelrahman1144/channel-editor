@@ -832,12 +832,12 @@
     }
   ],
   "updated": "2026-12-03",
-  "min_version": 83,
+  "min_version": 84,
   "licensing_enabled": true,
   "trial_days": 0,
-  "apk_version": 83,
-  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v83/SunplusEditor-v83.apk",
-  "apk_sha256": "5d6bebb6650b13c97ba0415b64f2cfefc65d24f10360ea3545424288446b30ed",
+  "apk_version": 84,
+  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v84/SunplusEditor-v84.apk",
+  "apk_sha256": "cd92c379856f1e30f8f72b043f5178a63d345c6abee75bd3235a072bb6b3e838",
   "firmware": [
     {
       "group": "معالج 1506tv / 1506 hv",
@@ -1149,6 +1149,11 @@
     "name": "سمير رشوان",
     "phone": "01060299837"
   },
-  "revoked_devices": [{"id": "K3ZABZPW", "at": 1796318275197}],
+  "revoked_devices": [
+    {
+      "id": "K3ZABZPW",
+      "at": 1796318275197
+    }
+  ],
   "revoke_all_at": 0
 }
