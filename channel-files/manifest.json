@@ -832,12 +832,12 @@
     }
   ],
   "updated": "2026-12-03",
-  "min_version": 77,
+  "min_version": 78,
   "licensing_enabled": true,
   "trial_days": 0,
-  "apk_version": 77,
-  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v77/SunplusEditor-v77.apk",
-  "apk_sha256": "f63c708b46e0bf0bc8b978466f99a8a801f0ed917cc7fbaeecd27e09c786ae52",
+  "apk_version": 78,
+  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v78/SunplusEditor-v78.apk",
+  "apk_sha256": "e0237b0a5cd81dfc2984e35222a76b17864de9c48ae400c03de758ddb50b6247",
   "firmware": [
     {
       "group": "معالج 1506tv / 1506 hv",
@@ -1138,5 +1138,11 @@
       "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/191_TIGER_T5_-PRO_V2.47.bin"
     }
   ],
-  "whats_new": "🚀 ما الجديد في التحديث V.77؟\n\n🔐 تفعيل النسخة إجباري: انسخ رقم جهازك وابعته للمطور لتحصل على كود التفعيل\n🆔 رقم جهازك يظهر لك في أول تشغيل\n💬 زرار تواصل مع المطور يفتح واتساب برقم جهازك جاهز\n🛡️ حماية النسخة من الاستخدام غير المرخص\n━━━━━━━━━━━━━━━━\n🎉 حدّث الآن وفعّل نسختك!\n💙 نعمل دائمًا على تقديم الأفضل لكم."
+  "whats_new": "🚀 ما الجديد في التحديث V.78؟\n\n🔔 إشعار على الموبايل أول ما ينزل تحديث جديد\n💳 كارت الدعم باسم سمير رشوان ورقم جديد\n🤲 سطر الصدقة الجارية تحت حقوق البرنامج\n━━━━━━━━━━━━━━━━\n🎉 حدّث الآن!\n💙 نعمل دائمًا على تقديم الأفضل لكم.",
+  "donation": {
+    "title": "سمير رشوان",
+    "subtitle": "دعمك يساعدنا",
+    "note": "صدقة جارية على والداي، الله يعطيهم الصحة والعافية",
+    "number": "01060299837"
+  }
 }
