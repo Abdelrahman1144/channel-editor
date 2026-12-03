@@ -832,12 +832,12 @@
     }
   ],
   "updated": "2026-12-03",
-  "min_version": 78,
+  "min_version": 79,
   "licensing_enabled": true,
   "trial_days": 0,
-  "apk_version": 78,
-  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v78/SunplusEditor-v78.apk",
-  "apk_sha256": "e0237b0a5cd81dfc2984e35222a76b17864de9c48ae400c03de758ddb50b6247",
+  "apk_version": 79,
+  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v79/SunplusEditor-v79.apk",
+  "apk_sha256": "3e4036b23cb990a8c7e3cf6a7001045add257e553ca6ec3acbd7eabd102f3b8c",
   "firmware": [
     {
       "group": "معالج 1506tv / 1506 hv",
@@ -1138,11 +1138,15 @@
       "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/191_TIGER_T5_-PRO_V2.47.bin"
     }
   ],
-  "whats_new": "🚀 ما الجديد في التحديث V.78؟\n\n🔔 إشعار على الموبايل أول ما ينزل تحديث جديد\n💳 كارت الدعم باسم سمير رشوان ورقم جديد\n🤲 سطر الصدقة الجارية تحت حقوق البرنامج\n━━━━━━━━━━━━━━━━\n🎉 حدّث الآن!\n💙 نعمل دائمًا على تقديم الأفضل لكم.",
+  "whats_new": "🚀 ما الجديد في التحديث V.79؟\n\n📞 شاشة التفعيل بتطلب التواصل مع سمير رشوان وإرسال رقم الجهاز\n💬 زرار التواصل يفتح واتساب برقم جهازك جاهز\n━━━━━━━━━━━━━━━━\n🎉 حدّث الآن!\n💙 نعمل دائمًا على تقديم الأفضل لكم.",
   "donation": {
     "title": "سمير رشوان",
     "subtitle": "دعمك يساعدنا",
     "note": "صدقة جارية على والداي، الله يعطيهم الصحة والعافية",
     "number": "01060299837"
+  },
+  "contact": {
+    "name": "سمير رشوان",
+    "phone": "01060299837"
   }
 }
