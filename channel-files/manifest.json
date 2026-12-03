@@ -832,10 +832,12 @@
     }
   ],
   "updated": "2026-12-03",
-  "min_version": 60,
-  "apk_version": 72,
-  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v72/SunplusEditor-v72.apk",
-  "apk_sha256": "5bef651854478c5508191482ec8bbba4c59e3f45a775a73138f67f1d57704c32",
+  "min_version": 77,
+  "licensing_enabled": true,
+  "trial_days": 0,
+  "apk_version": 77,
+  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v77/SunplusEditor-v77.apk",
+  "apk_sha256": "f63c708b46e0bf0bc8b978466f99a8a801f0ed917cc7fbaeecd27e09c786ae52",
   "firmware": [
     {
       "group": "معالج 1506tv / 1506 hv",
@@ -1136,5 +1138,5 @@
       "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/191_TIGER_T5_-PRO_V2.47.bin"
     }
   ],
-  "whats_new": "🚀 ما الجديد في التحديث V.72؟\n\n🔄 المحوّل الشامل: حوّل ملف القنوات بين صن بلص وCHMax وهاي سيليكون\n💎 تفعيل قسم الهاي سيليكون بالكامل\n✏️ تعديل ملفات الهاي سيليكون: تسمية وترتيب وحذف ومفضلة ونقل بين الأقمار\n🛰️ نقل القنوات بين الأقمار بالتردد والاستقطاب الصحيح\n🪟 مربع التحويل في منتصف الشاشة بخيارات واضحة\n📂 اسم مستودع الملفات الجديد receiver-channel-files\n━━━━━━━━━━━━━━━━\n🎉 حدّث الآن واستمتع بجميع المميزات والتحسينات الجديدة!\n💙 نعمل دائمًا على تقديم الأفضل لكم."
+  "whats_new": "🚀 ما الجديد في التحديث V.77؟\n\n🔐 تفعيل النسخة إجباري: انسخ رقم جهازك وابعته للمطور لتحصل على كود التفعيل\n🆔 رقم جهازك يظهر لك في أول تشغيل\n💬 زرار تواصل مع المطور يفتح واتساب برقم جهازك جاهز\n🛡️ حماية النسخة من الاستخدام غير المرخص\n━━━━━━━━━━━━━━━━\n🎉 حدّث الآن وفعّل نسختك!\n💙 نعمل دائمًا على تقديم الأفضل لكم."
 }
