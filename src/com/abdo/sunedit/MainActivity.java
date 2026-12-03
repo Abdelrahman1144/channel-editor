@@ -34,7 +34,8 @@ import java.text.SimpleDateFormat;
 import java.util.*;
 
 public class MainActivity extends Activity {
-    static final int REQ_OPEN = 1, REQ_SAVE = 2, REQ_IMPORT = 3, REQ_MATCH = 4, REQ_INSPECT = 5, REQ_GX_SAVE = 6, REQ_LIBRARY_EXPORT = 8, REQ_REPORT_ATTACHMENTS = 12, REQ_FW_SAVE = 20;
+    static final int REQ_OPEN = 1, REQ_SAVE = 2, REQ_IMPORT = 3, REQ_MATCH = 4, REQ_INSPECT = 5, REQ_GX_SAVE = 6, REQ_LIBRARY_EXPORT = 8, REQ_REPORT_ATTACHMENTS = 12, REQ_FW_SAVE = 20, REQ_CONV_PICK = 21, REQ_CONV_SAVE = 22;
+    byte[] convPending; String convReport;
     static final String VODAFONE_PACKAGE = "com.emeint.android.myservices";
     static final String INSTAPAY_PACKAGE = "com.egyptianbanks.instapay";
 
@@ -402,11 +403,14 @@ public class MainActivity extends Activity {
         new TllChipset(),
         new SamsungTvChipset(),
         new GxChipset(),
-        new PlaceholderChipset("hisi", "HiSilicon (هاي سليكون)", "تنزيل ملفات ريسيفرات HiSilicon (التعديل داخل التطبيق غير متاح بعد)"),
+        new HisiChipset(),
         new PlaceholderChipset("rcvfiles", "ملفات الريسيفرات", "تنزيل أحدث ملف قنوات لريسيفرك (تنزيل فقط)"),
         new SoftwareChipset()
     };
     Chipset chipset = TYPES[0];
+    int gxIndex() { for (int i = 0; i < TYPES.length; i++) if (TYPES[i] instanceof GxChipset) return i; return 0; }
+    int chmaxIndex() { for (int i = 0; i < TYPES.length; i++) if (TYPES[i] instanceof ChmaxChipset) return i; return 0; }
+    int hisiIndex() { for (int i = 0; i < TYPES.length; i++) if (TYPES[i] instanceof HisiChipset) return i; return 0; }
 
     void showHome() {
         homeShown = true;
@@ -463,8 +467,7 @@ public class MainActivity extends Activity {
             TextView tt = tv(cs.title(), 18, Theme.TXT, true);
             txt.addView(tt);
             boolean fileCard = "rcvfiles".equals(cs.id());
-            boolean hisiOff = "hisi".equals(cs.id()); // visible but disabled until HiSilicon files exist (user 51150211)
-            TextView st = tv(hisiOff ? "قريباً" : fileCard ? "تنزيل ملفات" : cs.subtitle(), 13, (cs.active() || fileCard) && !hisiOff ? Theme.GRN : Theme.WARN_TXT, true);
+            TextView st = tv(fileCard ? "تنزيل ملفات" : cs.subtitle(), 13, (cs.active() || fileCard) ? Theme.GRN : Theme.WARN_TXT, true);
             st.setPadding(0, dp(2), 0, dp(4));
             txt.addView(st);
             txt.addView(tv(cs.example(), 12, Theme.MUT, false));
@@ -472,10 +475,10 @@ public class MainActivity extends Activity {
             View icon = "lgtv".equals(cs.id()) ? new TvView(this, "LG", Theme.PUR) : "samsungtv".equals(cs.id()) ? new TvView(this, "Samsung", Theme.PUR) : "rcvfiles".equals(cs.id()) ? new ReceiverView(this, Theme.PUR) : new RemoteView(this, i, (cs.active() || fileCard) ? Theme.PUR : Theme.MUT);
             row.addView(icon, new LinearLayout.LayoutParams(dp(78), dp(150)));
             View cd = card(row);
-            if (hisiOff || (!cs.active() && !fileCard)) cd.setAlpha(0.6f);
+            if (!cs.active() && !fileCard) cd.setAlpha(0.6f);
             cd.setOnClickListener(v -> {
                 if ("software".equals(cs.id())) showSoftware();
-                else if ("hisi".equals(cs.id())) new Watermark.Builder(this).setMessage("قريباً إن شاء الله").setPositiveButton("حسناً", null).show();
+                else if ("hisi".equals(cs.id())) showHisi();
                 else if ("rcvfiles".equals(cs.id())) showReceivers(false);
                 else if ("lgtv".equals(cs.id())) smartTvSheet("lg");
                 else if ("samsungtv".equals(cs.id())) smartTvSheet("samsung");
@@ -484,6 +487,20 @@ public class MainActivity extends Activity {
             });
             l.addView(cd);
         }
+        LinearLayout crow = hbox();
+        crow.setPadding(dp(12), dp(12), dp(12), dp(12));
+        LinearLayout ctxt = vbox();
+        TextView ctt = tv("المحول", 18, Theme.TXT, true);
+        ctxt.addView(ctt);
+        TextView cst = tv("حوّل أي صيغة لأي صيغة", 13, Theme.GRN, true);
+        cst.setPadding(0, dp(2), 0, dp(4));
+        ctxt.addView(cst);
+        ctxt.addView(tv("صن بلص / CHMax / HiSilicon / GX", 12, Theme.MUT, false));
+        crow.addView(ctxt, lp(0, -2, 1));
+        crow.addView(new TvView(this, "ALL", Theme.PUR), new LinearLayout.LayoutParams(dp(78), dp(150)));
+        View ccard = card(crow);
+        ccard.setOnClickListener(v -> pickFile(REQ_CONV_PICK));
+        l.addView(ccard);
         l.addView(donationCard());
         l.addView(homeFooter());
         sv.addView(l);
@@ -695,9 +712,13 @@ public class MainActivity extends Activity {
                 it.putExtra("path", f.getPath());
                 it.putExtra("name", e.name);
                 startActivity(it);
-            } else if ("gx".equals(e.type)) {
-                gxFileName = e.name;
-                showGxNames(GxNames.parse(raw));
+            } else if ("gx".equals(e.type) || "chmax".equals(e.type)) {
+                chipset = "gx".equals(e.type) ? TYPES[gxIndex()] : TYPES[chmaxIndex()];
+                db = "gx".equals(e.type) ? GxDb.parse(raw) : ChmaxDb.from(Chmax.parse(raw));
+                fileName = e.name;
+                sel.clear(); undo.clear(); dirty = false; mode = 0; satFilter = -1; query = "";
+                fScr = 0; fHd = 0; fFav = -1;
+                showEditor();
             } else {
                 toast("هذا النوع غير مدعوم للفتح");
             }
@@ -1413,8 +1434,8 @@ public class MainActivity extends Activity {
         t.setPadding(0, dp(14), 0, dp(6));
         c.addView(t);
         String openDesc = "إدارة ملفات قنوات ريسيفرات صن بلص بسهولة: تعريب، ترتيب، تنظيف، وتعديل الأقمار والترددات.\nالملف الأصلي لا يتغيّر أبداً، الحفظ يكون بملف جديد.";
-        if (chipset instanceof GxChipset) openDesc = "جي إكس: عرض وبحث وتعديل الاسم بنفس طوله فقط. ست عينات نايل من ثلاث نسخ محددة مدعومة. الحفظ لملف جديد، وقبول الريسيفر غير مجرّب.";
-        else if (chipset instanceof ChmaxChipset) openDesc = "CHMax: فتح ملفات .chl، بحث وتعديل الأسماء والحذف والمفضلة. الحفظ لملف جديد، والدعم غير مجرّب على جهاز.";
+        if (chipset instanceof GxChipset) openDesc = "جي إكس: نفس محرر صن بلص الكامل. تعديل الأسماء والحذف والترتيب والمعاينة؛ أدوات الأقمار والترددات والمفضلة غير متاحة لهذه الصيغة بعد. الحفظ لملف جديد، وقبول الريسيفر غير مجرّب.";
+        else if (chipset instanceof ChmaxChipset) openDesc = "CHMax: نفس محرر صن بلص الكامل بكل الأدوات. الحفظ لملف جديد، وقبول الريسيفر غير مجرّب على جهاز.";
         else if (chipset instanceof TllChipset) openDesc = "LG: فتح ملف TLL، بحث وتعديل الأسماء والترتيب والإخفاء والحذف. الحفظ لملف جديد، والقبول على الشاشة غير مجرّب.";
         else if (chipset instanceof SamsungTvChipset) openDesc = "Samsung: فتح ملفات Channel_list_T، بحث وتعديل الأسماء والترتيب والإخفاء والحذف. الحفظ لملف جديد، والقبول على الشاشة غير مجرّب.";
         else if (chipset instanceof TwinChipset) openDesc = "توين: فتح قاعدة القنوات، بحث وتعديل الأسماء والحذف. الحفظ لملف جديد.";
@@ -1441,6 +1462,63 @@ public class MainActivity extends Activity {
         i.addCategory(Intent.CATEGORY_OPENABLE);
         i.setType("*/*");
         startActivityForResult(i, req);
+    }
+
+    void startConvert(byte[] raw, String name) {
+        final Uni uni; final String inFmt;
+        try {
+            if (Chmax.looksLike(raw)) { inFmt = "CHMax"; uni = Uni.fromChmax(Chmax.parse(raw)); }
+            else if (raw.length >= 4 && raw[0] == 'd' && raw[1] == 'b') { uni = Uni.fromSunplus(Db.parse(raw)); inFmt = "صن بلص"; }
+            else if (Detect.prefix(raw, "CDX\0")) { inFmt = "GX"; uni = Uni.fromGx(GxDb.parse(raw)); }
+            else if (HisXml.looksLike(raw)) { Uni p = HisXml.parse(raw); if (p == null) throw new Exception("xml"); uni = p; inFmt = "HiSilicon"; }
+            else { uni = Uni.fromSunplus(Db.parse(raw)); inFmt = "صن بلص"; }
+        } catch (Exception e) {
+            new Watermark.Builder(this).setTitle("تحويل الصيغة").setMessage("الملف غير مدعوم للتحويل. الصيغ المدعومة: صن بلص وCHMax وHiSilicon وGX (أسماء فقط).").setPositiveButton("حسناً", null).show();
+            return;
+        }
+        final java.util.List<String> opts = new java.util.ArrayList<>();
+        final java.util.List<Integer> kinds = new java.util.ArrayList<>();
+        if (!"صن بلص".equals(inFmt)) { opts.add("صن بلص (db15)"); kinds.add(0); }
+        if (!"CHMax".equals(inFmt)) { opts.add("CHMax (chl)"); kinds.add(1); }
+        if (!"HiSilicon".equals(inFmt)) { opts.add("HiSilicon (xml)"); kinds.add(2); }
+        LinearLayout body = vbox();
+        body.setPadding(dp(20), dp(8), dp(20), dp(4));
+        TextView info = tv("الملف: " + name + "\nالصيغة الحالية: " + inFmt + "\n" + uni.summary(), 14, Theme.TXT, false);
+        info.setPadding(0, 0, 0, dp(10));
+        body.addView(info);
+        TextView pick = tv("اختر الصيغة المطلوبة:", 14, Theme.MUT, false);
+        pick.setPadding(0, 0, 0, dp(6));
+        body.addView(pick);
+        final AlertDialog[] dh = new AlertDialog[1];
+        for (int i = 0; i < opts.size(); i++) {
+            final int idx = i;
+            TextView o = pill(opts.get(i), false);
+            LinearLayout.LayoutParams op = new LinearLayout.LayoutParams(-1, -2);
+            op.setMargins(0, dp(4), 0, dp(4));
+            o.setOnClickListener(v -> { dh[0].dismiss(); doConvert(uni, inFmt, name, opts.get(idx), kinds.get(idx)); });
+            body.addView(o, op);
+        }
+        // system AlertDialog: centered by default, no window-attribute patching
+        dh[0] = new Watermark.Builder(this).setTitle("تحويل الصيغة").setView(body).setNegativeButton("إلغاء", null).show();
+    }
+
+    void doConvert(Uni uni, String inFmt, String name, String outLabel, int kind) {
+        byte[] out; String ext, label;
+        if (kind == 0) { out = uni.toSunplus(); ext = "bin"; label = "sunplus"; }
+        else if (kind == 1) { out = uni.toChmax(); ext = "chl"; label = "chmax"; }
+        else { out = HisXml.write(uni); ext = "xml"; label = "hisilicon"; }
+        convPending = out;
+        StringBuilder rep = new StringBuilder();
+        rep.append("من ").append(inFmt).append(" إلى ").append(outLabel).append("\n").append(uni.summary());
+        for (String n : uni.notes) rep.append("\n- ").append(n);
+        rep.append("\n\nالناتج محفوظ في ملف جديد ولم يُجرَّب على ريسيفر حقيقي بعد.");
+        convReport = rep.toString();
+        String base = name.replaceAll("\\.[^.]+$", "");
+        Intent it = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+        it.addCategory(Intent.CATEGORY_OPENABLE);
+        it.setType("*/*");
+        it.putExtra(Intent.EXTRA_TITLE, base + "-" + label + "." + ext);
+        startActivityForResult(it, REQ_CONV_SAVE);
     }
 
     String nameOf(Uri u) {
@@ -1505,17 +1583,27 @@ public class MainActivity extends Activity {
                 new Watermark.Builder(this).setTitle("فحص الملف").setMessage(inspectReport(raw,nameOf(u))).setPositiveButton("إغلاق",null).show();
                 return;
             }
+            if (req == REQ_CONV_PICK) {
+                byte[] raw = readAll(u, 30_000_000);
+                startConvert(raw, nameOf(u));
+                return;
+            }
+            if (req == REQ_CONV_SAVE) {
+                if (convPending == null) return;
+                byte[] out = convPending; convPending = null;
+                try (OutputStream stream = getContentResolver().openOutputStream(u, "wt")) { stream.write(out); }
+                new Watermark.Builder(this).setTitle("تم التحويل").setMessage(convReport).setPositiveButton("حسناً", null).show();
+                return;
+            }
             if (req == REQ_OPEN) {
                 byte[] raw = readAll(u, 30_000_000);
-                if(chipset instanceof GxChipset){gxFileName=nameOf(u);showGxNames(GxNames.parse(raw));return;}
-                if (chipset instanceof ChmaxChipset && chipset.detect(raw)) {
-                    java.io.File f = new java.io.File(getCacheDir(), "chmax_work.chl");
-                    java.io.FileOutputStream fo = new java.io.FileOutputStream(f);
-                    fo.write(raw); fo.close();
-                    Intent it = new Intent(this, TwinActivity.class);
-                    it.putExtra("path", f.getPath());
-                    it.putExtra("name", nameOf(u));
-                    startActivity(it);
+                if (Chmax.looksLike(raw) || Detect.prefix(raw, "CDX\0")) {
+                    Db cd = Chmax.looksLike(raw) ? ChmaxDb.from(Chmax.parse(raw)) : GxDb.parse(raw);
+                    db = cd;
+                    fileName = nameOf(u);
+                    sel.clear(); undo.clear(); dirty = false; mode = 0; satFilter = -1; query = "";
+                    fScr = 0; fHd = 0; fFav = -1;
+                    showEditor();
                     return;
                 }
                 if (chipset instanceof TllChipset && Tll.looksLike(raw)) {
@@ -1540,6 +1628,16 @@ public class MainActivity extends Activity {
                 }
                 if (chipset instanceof TwinChipset && chipset.detect(raw)) {
                     java.io.File f = new java.io.File(getCacheDir(), "twin_work.db");
+                    java.io.FileOutputStream fo = new java.io.FileOutputStream(f);
+                    fo.write(raw); fo.close();
+                    Intent it = new Intent(this, TwinActivity.class);
+                    it.putExtra("path", f.getPath());
+                    it.putExtra("name", nameOf(u));
+                    startActivity(it);
+                    return;
+                }
+                if (Montage.looksLike(raw)) {
+                    java.io.File f = new java.io.File(getCacheDir(), "montage_work.bin");
                     java.io.FileOutputStream fo = new java.io.FileOutputStream(f);
                     fo.write(raw); fo.close();
                     Intent it = new Intent(this, TwinActivity.class);
@@ -1875,7 +1973,11 @@ public class MainActivity extends Activity {
                 "حذف القنوات المشفّرة", "حذف المكرّر", "ترتيب بالاسم", "تنظيف الأسماء (حذف التطويل)", "عن البرنامج", "معاينة مثل شاشة الريسيفر"};
             String[] icons = {"\u21C4", "\u0639", "\u2606", "\u2630", "\uD83E\uDDEA", "\uD83D\uDEE1", "\u2728", "\u21C5",
                 "\u2194", "\uD83D\uDEF0", "\uD83D\uDCE1", "+", "\uD83D\uDD12", "\u29C9", "A\u2193", "\u2715", "i", "\uD83D\uDCFA"};
+            // GX mapping covers names/order/deletion only; tools needing TP, sat-link, favorites or CA data are hidden for it.
+            final java.util.Set<Integer> gxGated = new java.util.HashSet<>(java.util.Arrays.asList(0, 2, 7, 9, 10, 11, 12));
+            boolean gxLimit = db instanceof GxDb;
             for (int i = 0; i < names.length; i++) {
+                if (gxLimit && gxGated.contains(i)) continue;
                 final int k = i;
                 LinearLayout r = hbox();
                 r.setBackground(rr(Theme.FIELD, 12, 0));
@@ -2105,7 +2207,9 @@ public class MainActivity extends Activity {
         s2.setOnClickListener(x -> { rd.run(); saveProfile(v); dlg[0].dismiss(); searchNew(); });
         TextView s3 = pill("3) احفظ كملف جديد", true);
         s3.setOnClickListener(x -> { rd.run(); saveProfile(v); monthly = true; dlg[0].dismiss(); exportSheet(); });
-        for (TextView t : new TextView[]{s1, s2, s3}) { LinearLayout.LayoutParams q = lp(-1, -2, 0); q.topMargin = dp(8); b.addView(t, q); }
+        { LinearLayout.LayoutParams q = lp(-1, -2, 0); q.topMargin = dp(8); b.addView(s1, q); }
+        if (!(db instanceof GxDb)) { LinearLayout.LayoutParams q = lp(-1, -2, 0); q.topMargin = dp(8); b.addView(s2, q); }
+        { LinearLayout.LayoutParams q = lp(-1, -2, 0); q.topMargin = dp(8); b.addView(s3, q); }
         b.addView(tv("الإعدادات تُحفظ تلقائياً عند الضغط على أي خطوة. الشهر القادم: افتح الملف الجديد، ثم الخطوات 1 و2 و3.", 12, Theme.MUT, false));
         ScrollView sc = new ScrollView(this);
         sc.addView(b);
@@ -3735,7 +3839,7 @@ public class MainActivity extends Activity {
     }
 
     // ================= receiver files (download only, from GitHub) =================
-    static final String RCV_BASE = "https://raw.githubusercontent.com/Abdelrahman1144/masrawysat-channel-files/main/";
+    static final String RCV_BASE = "https://raw.githubusercontent.com/Abdelrahman1144/receiver-channel-files/main/";
 
     org.json.JSONObject loadReceivers() {
         java.io.File cache = new java.io.File(getFilesDir(), "rcv-index.json");
@@ -3783,6 +3887,34 @@ public class MainActivity extends Activity {
         });
     }
 
+
+    void showHisi() {
+        homeShown = false;
+        root.removeAllViews();
+        ScrollView sv = new ScrollView(this);
+        LinearLayout l = vbox();
+        l.setPadding(dp(14), dp(18), dp(14), dp(24));
+        TextView t = tv("HiSilicon (هاي سليكون)", 22, Theme.TXT, true);
+        t.setGravity(Gravity.CENTER);
+        l.addView(t, new LinearLayout.LayoutParams(-1, -2));
+        TextView sub = tv("تحويل وتعديل ملفات قنوات هاي سليكون", 14, Theme.MUT, false);
+        sub.setGravity(Gravity.CENTER);
+        sub.setPadding(0, dp(4), 0, dp(10));
+        l.addView(sub);
+        TextView edit = pill("تعديل ملف HiSilicon", true);
+        edit.setOnClickListener(v -> { chipset = TYPES[hisiIndex()]; pickFile(REQ_OPEN); });
+        LinearLayout.LayoutParams ep = new LinearLayout.LayoutParams(-1, -2);
+        ep.setMargins(dp(10), 0, dp(10), dp(12));
+        l.addView(edit, ep);
+        TextView files = pill("ملفات HiSilicon جاهزة", false);
+        files.setOnClickListener(v -> showReceivers(true));
+        LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(-1, -2);
+        fp.setMargins(dp(10), 0, dp(10), dp(12));
+        l.addView(files, fp);
+        sv.addView(l);
+        root.addView(sv, new FrameLayout.LayoutParams(-1, -1));
+        scrollTopButton(root, sv);
+    }
 
     void showReceivers(final boolean hisiOnly) {
         homeShown = false;

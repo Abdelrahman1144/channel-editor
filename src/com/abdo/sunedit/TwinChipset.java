@@ -5,7 +5,7 @@ import java.util.List;
 public class TwinChipset implements Chipset {
     public String id() { return "twin"; }
     public String title() { return "توين (Twin)"; }
-    public String subtitle() { return "يعمل الآن (تجريبي)"; }
+    public String subtitle() { return "يعمل الآن"; }
     public String example() { return "أمثلة: ريسيفر توين 4000، ملفات DB (قاعدة SQLite) ثابت ومتحرك"; }
     public boolean active() { return true; }
     public boolean detect(byte[] d) { return d.length > 16 && d[0] == 'S' && d[1] == 'Q' && d[2] == 'L' && d[3] == 'i'; }

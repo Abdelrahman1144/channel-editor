@@ -14,6 +14,7 @@ public class Detect {
             try {Db.parse(d);return "هذا ملف قنوات صن بلص، والتطبيق يستطيع فتحه.";}
             catch(Exception e){return "هذا ملف صن بلص، لكن التطبيق لا يستطيع فتح هذه النسخة الآن.";}
         }
+        if(Chmax.looksLike(d))return "هذا ملف CHMax (.chl)، والتطبيق يستطيع فتحه.";
         if(prefix(d,"CDX\0")) {
             String h=new String(d,0,Math.min(d.length,64),Charset.forName("ISO-8859-1"));
             if(h.contains("GXDatabase"))return "هذا ملف GX (جي إكس). التطبيق لا يستطيع تعديله الآن.";

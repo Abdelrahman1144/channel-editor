@@ -8,6 +8,7 @@ import android.database.sqlite.SQLiteDatabase;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -15,6 +16,8 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.*;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 
 import java.io.*;
 import java.util.*;
@@ -24,6 +27,17 @@ public class TwinActivity extends Activity {
     static final int REQ_SAVE = 7;
     SQLiteDatabase sq;
     File work;
+    Chmax chmax;
+    Montage montage;
+    byte[] montageRaw;
+    boolean montageBackupDone;
+    byte[] chmaxRaw;
+    boolean chmaxBackupDone;
+    Tll tll;
+    byte[] samsungZip;
+    List<Chmax.Obj> chRows = new ArrayList<>();
+    List<Montage.Ch> mRows = new ArrayList<>();
+    List<Tll.Channel> tllRows = new ArrayList<>();
     boolean radio = false, dirty = false;
     String query = "";
     List<long[]> rows = new ArrayList<>(); // id
@@ -52,14 +66,38 @@ public class TwinActivity extends Activity {
         super.onCreate(b);
         setTheme(Theme.dark(this) ? android.R.style.Theme_Material_NoActionBar : android.R.style.Theme_Material_Light_NoActionBar);
         Theme.apply(this);
+        if (Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, new OnBackInvokedCallback() {
+                @Override public void onBackInvoked() { leaveTwinScreen(); }
+            });
+        }
         String path = getIntent().getStringExtra("path");
         fileName = getIntent().getStringExtra("name");
         work = new File(path);
         try {
-            sq = SQLiteDatabase.openDatabase(work.getPath(), null, SQLiteDatabase.OPEN_READWRITE);
-            sq.rawQuery("select count(*) from program_table", null).close();
+            byte[] probe = Library.readFile(work);
+            if (Tll.looksLike(probe)) {
+                tll = Tll.parse(probe);
+            } else if (SamsungZip.looksLike(probe)) {
+                samsungZip = probe;
+                File dbFile = new File(getCacheDir(), "samsung_work.db");
+                FileOutputStream fo = new FileOutputStream(dbFile);
+                fo.write(SamsungZip.dvbs(probe)); fo.close();
+                work = dbFile;
+                sq = SQLiteDatabase.openDatabase(work.getPath(), null, SQLiteDatabase.OPEN_READWRITE);
+                sq.rawQuery("select count(*) from SRV", null).close();
+            } else if (Chmax.looksLike(probe)) {
+                chmax = Chmax.parse(probe);
+                chmaxRaw = probe;
+            } else if (Montage.looksLike(probe)) {
+                montage = Montage.parse(probe);
+                montageRaw = probe;
+            } else {
+                sq = SQLiteDatabase.openDatabase(work.getPath(), null, SQLiteDatabase.OPEN_READWRITE);
+                sq.rawQuery("select count(*) from program_table", null).close();
+            }
         } catch (Exception e) {
-            Toast.makeText(this, "تعذر فتح قاعدة البيانات: " + e.getMessage(), Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "تعذر فتح الملف: " + e.getMessage(), Toast.LENGTH_LONG).show();
             finish();
             return;
         }
@@ -70,11 +108,11 @@ public class TwinActivity extends Activity {
         root.setFitsSystemWindows(true);
         root.setPadding(dp(10), dp(14), dp(10), dp(10));
         TextView ttl = new TextView(this);
-        ttl.setText("توين: " + fileName);
+        ttl.setText((tll != null ? "LG: " : samsungZip != null ? "Samsung: " : chmax != null ? "CHMax: " : montage != null ? "مونتاج: " : "توين: ") + fileName);
         ttl.setTextSize(18); ttl.setTypeface(Typeface.DEFAULT_BOLD); ttl.setTextColor(Theme.TXT);
         root.addView(ttl);
         TextView warn = new TextView(this);
-        warn.setText("الملف الأصلي لا يتغيّر، والحفظ بملف جديد.");
+        warn.setText(tll != null ? "دعم LG TLL غير مجرّب على شاشة. الملف الأصلي لا يتغيّر، والحفظ بملف جديد." : samsungZip != null ? "دعم Samsung غير مجرّب على شاشة. الملف الأصلي لا يتغيّر، والحفظ بملف جديد." : chmax != null ? "دعم CHMax غير مجرّب على جهاز. الملف الأصلي لا يتغيّر، والحفظ بملف جديد." : montage != null ? "مونتاج: تعديل الاسم والنقل والحذف. الملف الأصلي لا يتغيّر، والحفظ بملف جديد، وقبول الريسيفر غير مجرّب بعد." : "الملف الأصلي لا يتغيّر، والحفظ بملف جديد.");
         warn.setTextSize(12); warn.setTextColor(Theme.MUT);
         root.addView(warn);
         LinearLayout tabs = new LinearLayout(this);
@@ -109,38 +147,48 @@ public class TwinActivity extends Activity {
             public Object getItem(int i) { return null; }
             public long getItemId(int i) { return i; }
             public View getView(int i, View cv, ViewGroup pr) {
-                LinearLayout r = new LinearLayout(TwinActivity.this);
-                r.setGravity(Gravity.CENTER_VERTICAL);
-                r.setBackground(rr(Theme.CARD, 12));
-                r.setPadding(dp(12), dp(10), dp(8), dp(10));
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-                AbsListView.LayoutParams ap = new AbsListView.LayoutParams(-1, -2);
-                FrameLayout w = new FrameLayout(TwinActivity.this);
-                w.setPadding(0, dp(3), 0, dp(3));
-                LinearLayout col = new LinearLayout(TwinActivity.this);
-                col.setOrientation(LinearLayout.VERTICAL);
-                TextView n = new TextView(TwinActivity.this);
-                n.setText(names.get(i)); n.setTextSize(16); n.setTextColor(Theme.TXT);
-                TextView sb = new TextView(TwinActivity.this);
-                sb.setText(sats.get(i)); sb.setTextSize(12); sb.setTextColor(Theme.MUT);
-                col.addView(n); col.addView(sb);
-                ImageView lg = new ImageView(TwinActivity.this);
-                Logos.into(TwinActivity.this, lg, names.get(i));
-                LinearLayout.LayoutParams lgp = new LinearLayout.LayoutParams(dp(44), dp(44));
-                lgp.setMargins(0, 0, dp(10), 0);
-                r.addView(lg, lgp);
-                r.addView(col, new LinearLayout.LayoutParams(0, -2, 1));
-                TextView del = btn("حذف", false);
+                FrameLayout w;
+                Object[] h;
+                if (cv == null) {
+                    LinearLayout r = new LinearLayout(TwinActivity.this);
+                    r.setGravity(Gravity.CENTER_VERTICAL);
+                    r.setBackground(rr(Theme.CARD, 12));
+                    r.setPadding(dp(12), dp(10), dp(8), dp(10));
+                    AbsListView.LayoutParams ap = new AbsListView.LayoutParams(-1, -2);
+                    w = new FrameLayout(TwinActivity.this);
+                    w.setPadding(0, dp(3), 0, dp(3));
+                    LinearLayout col = new LinearLayout(TwinActivity.this);
+                    col.setOrientation(LinearLayout.VERTICAL);
+                    TextView n = new TextView(TwinActivity.this);
+                    n.setTextSize(16); n.setTextColor(Theme.TXT);
+                    TextView sb = new TextView(TwinActivity.this);
+                    sb.setTextSize(12); sb.setTextColor(Theme.MUT);
+                    col.addView(n); col.addView(sb);
+                    ImageView lg = new ImageView(TwinActivity.this);
+                    LinearLayout.LayoutParams lgp = new LinearLayout.LayoutParams(dp(44), dp(44));
+                    lgp.setMargins(0, 0, dp(10), 0);
+                    r.addView(lg, lgp);
+                    r.addView(col, new LinearLayout.LayoutParams(0, -2, 1));
+                    TextView del = btn("حذف", false);
+                    r.addView(del);
+                    w.addView(r);
+                    w.setLayoutParams(ap);
+                    h = new Object[]{n, sb, lg, del};
+                    w.setTag(h);
+                } else {
+                    w = (FrameLayout) cv;
+                    h = (Object[]) w.getTag();
+                }
+                ((TextView) h[0]).setText(names.get(i));
+                ((TextView) h[1]).setText(sats.get(i));
+                Logos.into(TwinActivity.this, (ImageView) h[2], names.get(i));
                 final int idx = i;
-                del.setOnClickListener(v -> confirmDelete(idx));
-                r.addView(del);
-                w.addView(r);
-                w.setLayoutParams(ap);
+                ((TextView) h[3]).setOnClickListener(v -> confirmDelete(idx));
                 return w;
             }
         };
         lv.setAdapter(ad);
-        lv.setOnItemClickListener((p, v, i, id) -> rename(i));
+        lv.setOnItemClickListener((p, v, i, id) -> { if (tll != null) tllSheet(i); else if (samsungZip != null) samsungSheet(i); else if (chmax != null) chmaxSheet(i); else if (montage != null) montageSheet(i); else rename(i); });
         root.addView(lv, new LinearLayout.LayoutParams(-1, 0, 1));
         LinearLayout bar = new LinearLayout(this);
         bar.setOrientation(LinearLayout.VERTICAL);
@@ -178,8 +226,77 @@ public class TwinActivity extends Activity {
 
     String satNameForTp(Map<Long, String> m, long tp) { String x = m.get(tp); return x == null ? "" : x; }
 
+    String samsungName(Cursor c, int column) {
+        String n = Tll.swapDecode(c.isNull(column) ? null : c.getString(column));
+        return n.isEmpty() ? "قناة بدون اسم" : n;
+    }
+
     void load() {
-        rows.clear(); names.clear(); sats.clear();
+        rows.clear(); names.clear(); sats.clear(); chRows.clear(); tllRows.clear(); mRows.clear();
+        if (tll != null) {
+            List<Tll.Channel> all = tll.group(radio);
+            for (int i = 0; i < all.size(); i++) {
+                Tll.Channel ch = all.get(i);
+                String n = Tll.name(ch);
+                if (!query.isEmpty() && !n.toLowerCase().contains(query.toLowerCase())) continue;
+                rows.add(new long[]{i}); tllRows.add(ch); names.add(n);
+                sats.add("رقم " + (ch.number & 0x3fff) + (Tll.hidden(ch) ? "  •  مخفي" : ""));
+            }
+            String shownModel = tll.model;
+            int folderEnd = fileName == null ? -1 : fileName.indexOf('|');
+            if (folderEnd > 0) shownModel = fileName.substring(0, folderEnd).trim();
+            info.setText(shownModel + "  •  " + (radio ? "راديو: " : "تلفزيون: ") + all.size() + " قناة، المعروض " + rows.size() + (dirty ? "  (تعديلات غير محفوظة)" : ""));
+            ad.notifyDataSetChanged();
+            return;
+        }
+        if (montage != null) {
+            List<Montage.Ch> all = radio ? montage.radio : montage.tv;
+            for (int i = 0; i < all.size(); i++) {
+                Montage.Ch ch = all.get(i);
+                String n = ch.name;
+                if (!query.isEmpty() && !n.toLowerCase().contains(query.toLowerCase())) continue;
+                rows.add(new long[]{i}); mRows.add(ch); names.add(n);
+                sats.add("");
+            }
+            info.setText((radio ? "راديو: " : "تلفزيون: ") + all.size() + " قناة، المعروض " + rows.size() + (dirty ? "  (تعديلات غير محفوظة)" : ""));
+            ad.notifyDataSetChanged();
+            return;
+        }
+        if (chmax != null) {
+            List<Chmax.Obj> all = radio ? chmax.radio : chmax.tv;
+            for (int i = 0; i < all.size(); i++) {
+                Chmax.Obj ch = all.get(i);
+                String n = Chmax.name(ch);
+                if (!query.isEmpty() && !n.toLowerCase().contains(query.toLowerCase())) continue;
+                rows.add(new long[]{i});
+                chRows.add(ch);
+                names.add(n);
+                String fav = chmax.favName(ch);
+                sats.add(chmax.satOf(ch) + "  " + chmax.tpText(ch) + (fav.equals("بدون") ? "" : "  " + fav));
+            }
+            info.setText((radio ? "راديو: " : "تلفزيون: ") + all.size() + " قناة، المعروض " + rows.size() + (dirty ? "  (تعديلات غير محفوظة)" : ""));
+            ad.notifyDataSetChanged();
+            return;
+        }
+        if (samsungZip != null) {
+            String typeFilter = radio ? "s.srvType in (2,10)" : "s.srvType not in (2,10)";
+            Cursor c = sq.rawQuery("select s.srvId,s.srvName,s.hidden,c.freq,c.pol,c.sr from SRV s left join CHNL c on c.chId=s.chId where " + typeFilter + " order by s.major, s.srvId", null);
+            int tot = 0;
+            while (c.moveToNext()) {
+                tot++;
+                String n = samsungName(c, 1);
+                if (!query.isEmpty() && !n.toLowerCase().contains(query.toLowerCase())) continue;
+                rows.add(new long[]{c.getLong(0)}); names.add(n);
+                String fr = c.isNull(3) ? "" : String.valueOf(c.getLong(3) / 1000);
+                String pol = c.isNull(4) ? "" : (c.getInt(4) == 1 ? " H " : c.getInt(4) == 0 ? " V " : " ");
+                String sr = c.isNull(5) || c.getInt(5) == 65535 ? "" : String.valueOf(c.getInt(5));
+                sats.add(fr + pol + sr + (c.getInt(2) != 0 ? "  •  مخفي" : ""));
+            }
+            c.close();
+            info.setText((radio ? "راديو: " : "تلفزيون: ") + tot + " قناة، المعروض " + rows.size() + (dirty ? "  (تعديلات غير محفوظة)" : ""));
+            ad.notifyDataSetChanged();
+            return;
+        }
         Map<Long, String> tpSat = new HashMap<>();
         Cursor c = sq.rawQuery("select t.id, s.name, t.freq, t.sym_rate, t.pol from satellite_transponder_table t left join satellite_table s on s.id=t.sat_id", null);
         while (c.moveToNext()) tpSat.put(c.getLong(0), c.getString(1) + "  " + c.getInt(2) + (c.getInt(4) == 1 ? " H " : " V ") + c.getInt(3));
@@ -203,6 +320,41 @@ public class TwinActivity extends Activity {
         final EditText e = new EditText(this);
         e.setText(names.get(i));
         e.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        if (montage != null) {
+            final Montage.Ch ch = mRows.get(i);
+            new Watermark.Builder(this).setTitle("تعديل الاسم (حتى 21 حرفاً)").setView(e)
+                .setPositiveButton("حفظ", (d, w) -> {
+                    String nn = Arab.clean(e.getText().toString());
+                    if (nn.length() > 21) nn = nn.substring(0, 21);
+                    Montage.setName(montage, ch, nn);
+                    ch.name = nn;
+                    dirty = true; load();
+                }).setNegativeButton("إلغاء", null).show();
+            return;
+        }
+        if (tll != null) {
+            final Tll.Channel ch = tllRows.get(i);
+            new Watermark.Builder(this).setTitle("تعديل الاسم").setView(e)
+                .setPositiveButton("حفظ", (d, w) -> { Tll.setName(ch, Arab.clean(e.getText().toString())); dirty = true; load(); })
+                .setNegativeButton("إلغاء", null).show();
+            return;
+        }
+        if (samsungZip != null) {
+            final long id = rows.get(i)[0];
+            new Watermark.Builder(this).setTitle("تعديل الاسم").setView(e)
+                .setPositiveButton("حفظ", (d, w) -> { sq.execSQL("update SRV set srvName=? where srvId=?", new Object[]{Tll.swapEncode(Arab.clean(e.getText().toString())), id}); dirty = true; load(); })
+                .setNegativeButton("إلغاء", null).show();
+            return;
+        }
+        if (chmax != null) {
+            final Chmax.Obj ch = chRows.get(i);
+            new Watermark.Builder(this).setTitle("تعديل الاسم").setView(e)
+                .setPositiveButton("حفظ", (d, w) -> {
+                    chmax.setName(ch, Arab.clean(e.getText().toString()));
+                    dirty = true; load();
+                }).setNegativeButton("إلغاء", null).show();
+            return;
+        }
         final long id = rows.get(i)[0];
         new Watermark.Builder(this).setTitle("تعديل الاسم").setView(e)
             .setPositiveButton("حفظ", (d, w) -> {
@@ -211,7 +363,137 @@ public class TwinActivity extends Activity {
             }).setNegativeButton("إلغاء", null).show();
     }
 
+    void montageSheet(int i) {
+        final int row = i;
+        String[] actions = {"تعديل الاسم", "نقل", "حذف"};
+        new Watermark.Builder(this).setTitle(names.get(i)).setItems(actions, (d, which) -> {
+            if (which == 0) rename(row);
+            else if (which == 1) montageMoveSheet(row);
+            else confirmDelete(row);
+        }).show();
+    }
+
+    void montageMoveSheet(int i) {
+        final Montage.Ch ch = mRows.get(i); final EditText e = new EditText(this);
+        e.setInputType(android.text.InputType.TYPE_CLASS_NUMBER); e.setHint("الرقم الجديد");
+        new Watermark.Builder(this).setTitle("نقل القناة").setView(e).setPositiveButton("نقل", (d, w) -> {
+            try { int p = Integer.parseInt(e.getText().toString().trim()) - 1; montage.move(ch, p); dirty = true; load(); }
+            catch (Exception error) { Toast.makeText(this, "اكتب رقماً صحيحاً", Toast.LENGTH_SHORT).show(); }
+        }).setNegativeButton("إلغاء", null).show();
+    }
+
+    /** mandatory one-time backup of the untouched original into the in-app library before any save. */
+    void chmaxBackup() {
+        if (chmaxBackupDone || chmaxRaw == null) return;
+        try {
+            Library.save(this, (fileName == null ? "ملف CHMax" : fileName) + " - نسخة أصلية", chmaxRaw);
+            chmaxBackupDone = true;
+        } catch (Exception ignored) { }
+    }
+    void montageBackup() {
+        if (montageBackupDone || montageRaw == null) return;
+        try {
+            Library.save(this, (fileName == null ? "ملف مونتاج" : fileName) + " - نسخة أصلية", montageRaw);
+            montageBackupDone = true;
+        } catch (Exception ignored) { }
+    }
+
+    void chmaxSheet(int i) {
+        final int row = i;
+        String[] actions = {"تعديل الاسم", "وضع في مفضلة", "نقل", "حذف"};
+        new Watermark.Builder(this).setTitle(names.get(i)).setItems(actions, (d, which) -> {
+            if (which == 0) rename(row);
+            else if (which == 1) favSheet(row);
+            else if (which == 2) moveSheet(row);
+            else confirmDelete(row);
+        }).show();
+    }
+
+    void tllSheet(int i) {
+        final int row = i; String hide = Tll.hidden(tllRows.get(i)) ? "إظهار" : "إخفاء";
+        String[] actions = {"تعديل الاسم", "نقل", hide, "حذف"};
+        new Watermark.Builder(this).setTitle(names.get(i)).setItems(actions, (d, which) -> {
+            if (which == 0) rename(row); else if (which == 1) tllMoveSheet(row);
+            else if (which == 2) { Tll.setHidden(tllRows.get(row), !Tll.hidden(tllRows.get(row))); dirty = true; load(); }
+            else confirmDelete(row);
+        }).show();
+    }
+    void tllMoveSheet(int i) {
+        final Tll.Channel ch = tllRows.get(i); final EditText e = new EditText(this);
+        e.setInputType(android.text.InputType.TYPE_CLASS_NUMBER); e.setHint("الرقم الجديد");
+        new Watermark.Builder(this).setTitle("نقل القناة").setView(e).setPositiveButton("نقل", (d, w) -> {
+            try { int p = Integer.parseInt(e.getText().toString().trim()) - 1; tll.move(ch, p); dirty = true; load(); }
+            catch (Exception error) { Toast.makeText(this, "اكتب رقماً صحيحاً", Toast.LENGTH_SHORT).show(); }
+        }).setNegativeButton("إلغاء", null).show();
+    }
+    void samsungSheet(int i) {
+        final int row = i; final long id = rows.get(i)[0]; final boolean hidden = sats.get(i).contains("مخفي");
+        String[] actions = {"تعديل الاسم", "نقل", hidden ? "إظهار" : "إخفاء", "حذف"};
+        new Watermark.Builder(this).setTitle(names.get(i)).setItems(actions, (d, which) -> {
+            if (which == 0) rename(row); else if (which == 1) samsungMoveSheet(row);
+            else if (which == 2) { sq.execSQL("update SRV set hidden=? where srvId=?", new Object[]{hidden ? 0 : 1, id}); dirty = true; load(); }
+            else confirmDelete(row);
+        }).show();
+    }
+    void samsungMoveSheet(int i) {
+        final long id = rows.get(i)[0]; final EditText e = new EditText(this);
+        e.setInputType(android.text.InputType.TYPE_CLASS_NUMBER); e.setHint("الرقم الجديد");
+        new Watermark.Builder(this).setTitle("نقل القناة").setView(e).setPositiveButton("نقل", (d, w) -> {
+            try { int p = Integer.parseInt(e.getText().toString().trim()) - 1; moveSamsung(id, p); dirty = true; load(); }
+            catch (Exception error) { Toast.makeText(this, "اكتب رقماً صحيحاً", Toast.LENGTH_SHORT).show(); }
+        }).setNegativeButton("إلغاء", null).show();
+    }
+    void moveSamsung(long id, int pos) {
+        String filter = radio ? "srvType in (2,10)" : "srvType not in (2,10)"; List<Long> ids = new ArrayList<>();
+        Cursor c = sq.rawQuery("select srvId from SRV where " + filter + " order by major, srvId", null);
+        while (c.moveToNext()) ids.add(c.getLong(0)); c.close();
+        int old = ids.indexOf(id); if (old < 0) return; if (pos < 0) pos = 0; if (pos >= ids.size()) pos = ids.size() - 1;
+        ids.remove(old); ids.add(pos, id); sq.beginTransaction();
+        try { for (int k = 0; k < ids.size(); k++) sq.execSQL("update SRV set major=? where srvId=?", new Object[]{k + 1, ids.get(k)}); sq.setTransactionSuccessful(); }
+        finally { sq.endTransaction(); }
+    }
+
+    void favSheet(int i) {
+        final Chmax.Obj ch = chRows.get(i);
+        String[] names = new String[chmax.favs.size() + 1];
+        names[0] = "بدون مفضلة";
+        for (int k = 0; k < chmax.favs.size(); k++) names[k + 1] = chmax.favs.get(k).getString("Name");
+        new Watermark.Builder(this).setTitle("المفضلة").setItems(names, (d, which) -> {
+            chmax.setFav(ch, which - 1);
+            dirty = true; load();
+        }).show();
+    }
+
+    void moveSheet(int i) {
+        final Chmax.Obj ch = chRows.get(i);
+        final EditText e = new EditText(this);
+        e.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        e.setHint("الرقم الجديد");
+        new Watermark.Builder(this).setTitle("نقل القناة").setView(e)
+            .setPositiveButton("نقل", (d, w) -> {
+                try {
+                    int p = Integer.parseInt(e.getText().toString().trim()) - 1;
+                    chmax.move(ch, p); dirty = true; load();
+                } catch (Exception error) { Toast.makeText(this, "اكتب رقماً صحيحاً", Toast.LENGTH_SHORT).show(); }
+            }).setNegativeButton("إلغاء", null).show();
+    }
+
     void deleteIds(List<Long> ids) {
+        if (samsungZip != null) {
+            sq.beginTransaction();
+            try { for (long id : ids) { sq.execSQL("delete from SRV where srvId=?", new Object[]{id}); sq.execSQL("delete from SRV_DVB where srvId=?", new Object[]{id}); sq.execSQL("delete from SRV_FAV where srvId=?", new Object[]{id}); sq.execSQL("delete from SRV_EXT_APP where srvId=?", new Object[]{id}); if (hasTable("SRV_GENRE")) sq.execSQL("delete from SRV_GENRE where srvId=?", new Object[]{id}); } sq.setTransactionSuccessful(); }
+            finally { sq.endTransaction(); } dirty = true; load(); return;
+        }
+        if (chmax != null) {
+            List<Chmax.Obj> victims = new ArrayList<>();
+            for (long id : ids) {
+                List<Chmax.Obj> all = radio ? chmax.radio : chmax.tv;
+                if (id >= 0 && id < all.size()) victims.add(all.get((int) id));
+            }
+            chmax.delete(victims);
+            dirty = true; load();
+            return;
+        }
         sq.beginTransaction();
         try {
             for (long id : ids) {
@@ -228,13 +510,46 @@ public class TwinActivity extends Activity {
     }
 
     void confirmDelete(int i) {
+        if (montage != null) {
+            final Montage.Ch ch = mRows.get(i);
+            new Watermark.Builder(this).setMessage("حذف \"" + names.get(i) + "\"؟")
+                .setPositiveButton("حذف", (d, w) -> { montage.delete(Collections.singletonList(ch)); dirty = true; load(); })
+                .setNegativeButton("إلغاء", null).show(); return;
+        }
+        if (tll != null) {
+            final Tll.Channel ch = tllRows.get(i);
+            new Watermark.Builder(this).setMessage("حذف \"" + names.get(i) + "\"؟")
+                .setPositiveButton("حذف", (d, w) -> { tll.delete(Collections.singletonList(ch)); dirty = true; load(); })
+                .setNegativeButton("إلغاء", null).show(); return;
+        }
         final long id = rows.get(i)[0];
         new Watermark.Builder(this).setMessage("حذف \"" + names.get(i) + "\"؟")
             .setPositiveButton("حذف", (d, w) -> deleteIds(Collections.singletonList(id)))
             .setNegativeButton("إلغاء", null).show();
     }
+    boolean hasTable(String name) { Cursor c = sq.rawQuery("select 1 from sqlite_master where type='table' and name=?", new String[]{name}); boolean ok = c.moveToFirst(); c.close(); return ok; }
 
     void arabizeAll() {
+        if (tll != null) { int n = 0; for (Tll.Channel ch : tll.channels) { String o = Tll.name(ch), nn = Arab.arabize(o); if (nn != null && !nn.equals(o)) { Tll.setName(ch, nn); n++; } } if (n > 0) dirty = true; Toast.makeText(this, "تم تعريب " + n + " قناة", Toast.LENGTH_SHORT).show(); load(); return; }
+        if (samsungZip != null) {
+            List<Object[]> ups = new ArrayList<>(); Cursor c = sq.rawQuery("select srvId, srvName from SRV", null);
+            while (c.moveToNext()) { String o = c.isNull(1) ? "" : Tll.swapDecode(c.getString(1)); String nn = Arab.arabize(o); if (nn != null && !nn.equals(o)) ups.add(new Object[]{Tll.swapEncode(nn), c.getLong(0)}); } c.close();
+            sq.beginTransaction(); try { for (Object[] u : ups) sq.execSQL("update SRV set srvName=? where srvId=?", u); sq.setTransactionSuccessful(); } finally { sq.endTransaction(); }
+            if (!ups.isEmpty()) dirty = true; Toast.makeText(this, "تم تعريب " + ups.size() + " قناة", Toast.LENGTH_SHORT).show(); load(); return;
+        }
+        if (chmax != null) {
+            List<Chmax.Obj> all = new ArrayList<>();
+            all.addAll(chmax.tv); all.addAll(chmax.radio);
+            int n = 0;
+            for (Chmax.Obj ch : all) {
+                String o = Chmax.name(ch), nn = Arab.arabize(o);
+                if (nn != null && !nn.equals(o)) { chmax.setName(ch, nn); n++; }
+            }
+            if (n > 0) dirty = true;
+            Toast.makeText(this, "تم تعريب " + n + " قناة", Toast.LENGTH_SHORT).show();
+            load();
+            return;
+        }
         int n = 0;
         List<Object[]> ups = new ArrayList<>();
         Cursor c = sq.rawQuery("select id, name from program_table", null);
@@ -254,6 +569,26 @@ public class TwinActivity extends Activity {
     }
 
     void cleanAll() {
+        if (tll != null) {
+            final List<Tll.Channel> victims = new ArrayList<>(); for (Tll.Channel ch : tll.channels) { String n = Tll.name(ch); if (Arab.isTest(n) || Arab.isAdult(n)) victims.add(ch); }
+            if (victims.isEmpty()) { Toast.makeText(this, "لا توجد قنوات اختبار أو للكبار", Toast.LENGTH_SHORT).show(); return; }
+            new Watermark.Builder(this).setMessage("حذف " + victims.size() + " قناة (اختبار وللكبار)؟").setPositiveButton("حذف", (d, w) -> { tll.delete(victims); dirty = true; load(); }).setNegativeButton("إلغاء", null).show(); return;
+        }
+        if (samsungZip != null) {
+            final List<Long> ids = new ArrayList<>(); Cursor c = sq.rawQuery("select srvId, srvName from SRV", null);
+            while (c.moveToNext()) { String n = c.isNull(1) ? "" : Tll.swapDecode(c.getString(1)); if (Arab.isTest(n) || Arab.isAdult(n)) ids.add(c.getLong(0)); } c.close();
+            if (ids.isEmpty()) { Toast.makeText(this, "لا توجد قنوات اختبار أو للكبار", Toast.LENGTH_SHORT).show(); return; }
+            new Watermark.Builder(this).setMessage("حذف " + ids.size() + " قناة (اختبار وللكبار)؟").setPositiveButton("حذف", (d, w) -> deleteIds(ids)).setNegativeButton("إلغاء", null).show(); return;
+        }
+        if (chmax != null) {
+            final List<Chmax.Obj> victims = new ArrayList<>();
+            for (Chmax.Obj ch : chmax.tv) { String n = Chmax.name(ch); if (Arab.isTest(n) || Arab.isAdult(n)) victims.add(ch); }
+            for (Chmax.Obj ch : chmax.radio) { String n = Chmax.name(ch); if (Arab.isTest(n) || Arab.isAdult(n)) victims.add(ch); }
+            if (victims.isEmpty()) { Toast.makeText(this, "لا توجد قنوات اختبار أو للكبار", Toast.LENGTH_SHORT).show(); return; }
+            new Watermark.Builder(this).setMessage("حذف " + victims.size() + " قناة (اختبار وللكبار)؟")
+                .setPositiveButton("حذف", (d, w) -> { chmax.delete(victims); dirty = true; load(); }).setNegativeButton("إلغاء", null).show();
+            return;
+        }
         final List<Long> ids = new ArrayList<>();
         Cursor c = sq.rawQuery("select id, name from program_table", null);
         while (c.moveToNext()) { String n = c.getString(1); if (Arab.isTest(n) || Arab.isAdult(n)) ids.add(c.getLong(0)); }
@@ -273,15 +608,19 @@ public class TwinActivity extends Activity {
             .setView(e)
             .setPositiveButton("حفظ", (d, w) -> {
                 try {
-                    sq.close();
-                    byte[] bytes = Library.readFile(work);
+                    byte[] bytes;
+                    if (tll != null) bytes = tll.write();
+                    else if (samsungZip != null) { sq.close(); bytes = SamsungZip.replaceDvbs(samsungZip, Library.readFile(work)); }
+                    else if (chmax != null) { chmaxBackup(); bytes = chmax.write(); }
+                    else if (montage != null) { montageBackup(); bytes = montage.write(); }
+                    else { sq.close(); bytes = Library.readFile(work); }
                     Library.Entry saved = Library.save(this, e.getText().toString(), bytes);
                     dirty = false;
                     Toast.makeText(this, "تم الحفظ في ملفاتي: " + saved.name, Toast.LENGTH_SHORT).show();
                 } catch (Exception error) {
                     Toast.makeText(this, "خطأ: " + error.getMessage(), Toast.LENGTH_LONG).show();
                 } finally {
-                    try { sq = SQLiteDatabase.openDatabase(work.getPath(), null, SQLiteDatabase.OPEN_READWRITE); } catch (Exception ignored) { }
+                    if (chmax == null && tll == null && montage == null) try { sq = SQLiteDatabase.openDatabase(work.getPath(), null, SQLiteDatabase.OPEN_READWRITE); } catch (Exception ignored) { }
                     load();
                 }
             }).setNegativeButton("إلغاء", null).show();
@@ -291,8 +630,8 @@ public class TwinActivity extends Activity {
         Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
         i.addCategory(Intent.CATEGORY_OPENABLE);
         i.setType("application/octet-stream");
-        String base = fileName == null ? "twin" : fileName.replaceAll("\\.[^.]*$", "");
-        i.putExtra(Intent.EXTRA_TITLE, base + "_modified.db");
+        String base = fileName == null ? (tll != null ? "lg_tll" : samsungZip != null ? "samsung" : chmax != null ? "chmax" : montage != null ? "montage" : "twin") : fileName.replaceAll("\\.[^.]*$", "");
+        i.putExtra(Intent.EXTRA_TITLE, base + (tll != null ? "_modified.TLL" : samsungZip != null ? "_modified.zip" : chmax != null ? "_modified.chl" : montage != null ? "_modified.bin" : "_modified.db"));
         startActivityForResult(i, REQ_SAVE);
     }
 
@@ -300,13 +639,15 @@ public class TwinActivity extends Activity {
     protected void onActivityResult(int req, int res, Intent data) {
         if (req != REQ_SAVE || res != RESULT_OK || data == null || data.getData() == null) return;
         try {
-            sq.close();
-            InputStream in = new FileInputStream(work);
+            byte[] bytes;
+            if (tll != null) bytes = tll.write();
+            else if (samsungZip != null) { sq.close(); bytes = SamsungZip.replaceDvbs(samsungZip, Library.readFile(work)); sq = SQLiteDatabase.openDatabase(work.getPath(), null, SQLiteDatabase.OPEN_READWRITE); }
+            else if (chmax != null) { chmaxBackup(); bytes = chmax.write(); }
+            else if (montage != null) { montageBackup(); bytes = montage.write(); }
+            else { sq.close(); bytes = Library.readFile(work); sq = SQLiteDatabase.openDatabase(work.getPath(), null, SQLiteDatabase.OPEN_READWRITE); }
             OutputStream os = getContentResolver().openOutputStream(data.getData(), "wt");
-            byte[] buf = new byte[65536]; int n;
-            while ((n = in.read(buf)) > 0) os.write(buf, 0, n);
-            os.close(); in.close();
-            sq = SQLiteDatabase.openDatabase(work.getPath(), null, SQLiteDatabase.OPEN_READWRITE);
+            os.write(bytes);
+            os.close();
             dirty = false;
             Toast.makeText(this, "تم حفظ الملف الجديد", Toast.LENGTH_SHORT).show();
             load();
@@ -315,13 +656,15 @@ public class TwinActivity extends Activity {
         }
     }
 
-    @Override
-    public void onBackPressed() {
-        if (dirty) new Watermark.Builder(this).setMessage("الخروج بدون حفظ؟")
-            .setPositiveButton("خروج", (d, w) -> finish()).setNegativeButton("بقاء", null).show();
-        else super.onBackPressed();
+    void leaveTwinScreen() {
+        if (dirty) new Watermark.Builder(this).setMessage("الرجوع بدون حفظ؟")
+            .setPositiveButton("رجوع", (d, w) -> finish()).setNegativeButton("بقاء", null).show();
+        else finish();
     }
 
     @Override
-    protected void onDestroy() { super.onDestroy(); try { if (sq != null) sq.close(); } catch (Exception e) { } }
+    public void onBackPressed() { leaveTwinScreen(); }
+
+    @Override
+    protected void onDestroy() { super.onDestroy(); Logos.shutdown(); try { if (sq != null) sq.close(); } catch (Exception e) { } }
 }

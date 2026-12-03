@@ -99,6 +99,9 @@ public class Library {
     public static String extension(Entry e) {
         if ("twin".equals(e.type)) return ".db";
         if ("gx".equals(e.type)) return ".sdx";
+        if ("chmax".equals(e.type)) return ".chl";
+        if ("lgtv".equals(e.type)) return ".TLL";
+        if ("samsungtv".equals(e.type)) return ".zip";
         return ".bin";
     }
 
@@ -110,8 +113,11 @@ public class Library {
 
     static String typeOf(byte[] d) {
         if (Detect.prefix(d, "db15")) return "sunplus";
+        if (Tll.looksLike(d)) return "lgtv";
+        if (SamsungZip.looksLike(d)) return "samsungtv";
         if (Detect.prefix(d, "SQLite format 3\0")) return "twin";
         if (Detect.prefix(d, "CDX\0")) return "gx";
+        if (Chmax.looksLike(d)) return "chmax";
         return "other";
     }
 
@@ -123,7 +129,10 @@ public class Library {
             return "صن بلص db15";
         }
         if ("twin".equals(type)) return "توين";
+        if ("lgtv".equals(type)) return "LG";
+        if ("samsungtv".equals(type)) return "Samsung";
         if ("gx".equals(type)) return "GX";
+        if ("chmax".equals(type)) return "CHMax";
         return "غير معروفة";
     }
 

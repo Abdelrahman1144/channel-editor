@@ -53,9 +53,12 @@ public class Arab {
         for (int i = 0; i < p.length; i += 2) a(p[i], p[i + 1]);
     }
 
+    static final Pattern CNTL = Pattern.compile("[\\p{Cntrl}]");
+    static final Pattern SPACES = Pattern.compile("\\s+");
+
     public static String clean(String s) {
-        s = s.replace("\u0640", "").replaceAll("[\\p{Cntrl}]", " ");
-        s = s.replaceAll("\\s+", " ").trim();
+        s = CNTL.matcher(s.replace("\u0640", "")).replaceAll(" ");
+        s = SPACES.matcher(s).replaceAll(" ").trim();
         return s;
     }
 
