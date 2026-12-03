@@ -835,9 +835,9 @@
   "min_version": 85,
   "licensing_enabled": true,
   "trial_days": 0,
-  "apk_version": 85,
-  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v85/SunplusEditor-v85.apk",
-  "apk_sha256": "438885c5828215fabf4270b1e8ea2ab1749be3e09d30f0294bdc5c5b4b5f14cc",
+  "apk_version": 86,
+  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v86/SunplusEditor-v86.apk",
+  "apk_sha256": "b07cdd47d2aa7e06601692439cb42148e01d65e3718851d78da2fbc18973f575",
   "firmware": [
     {
       "group": "معالج 1506tv / 1506 hv",
@@ -1138,7 +1138,7 @@
       "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/191_TIGER_T5_-PRO_V2.47.bin"
     }
   ],
-  "whats_new": "⏳ دعم أكواد التفعيل المؤقتة",
+  "whats_new": "🔢 إشعار التحديث بقى بيعرض رقم النسخة الجديدة",
   "donation": {
     "title": "سمير رشوان",
     "subtitle": "دعمك يساعدنا",
