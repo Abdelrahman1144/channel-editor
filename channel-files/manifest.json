@@ -1149,11 +1149,6 @@
     "name": "سمير رشوان",
     "phone": "01060299837"
   },
-  "revoked_devices": [
-    {
-      "id": "K3ZABZPW",
-      "at": 1796318275197
-    }
-  ],
+  "revoked_devices": [{"id": "K3ZABZPW", "at": 1796318645094}],
   "revoke_all_at": 0
 }
