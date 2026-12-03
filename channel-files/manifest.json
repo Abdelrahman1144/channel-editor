@@ -834,7 +834,7 @@
   "updated": "2026-12-03",
   "min_version": 84,
   "licensing_enabled": true,
-  "trial_days": 2,
+  "trial_days": 0,
   "apk_version": 84,
   "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v84/SunplusEditor-v84.apk",
   "apk_sha256": "cd92c379856f1e30f8f72b043f5178a63d345c6abee75bd3235a072bb6b3e838",
