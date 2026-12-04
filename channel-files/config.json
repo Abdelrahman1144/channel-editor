@@ -1,86 +1,85 @@
 {
- "version": "3",
- "updated": "2026-12-04",
- "arabize": {
-  "tatweel_default": false,
-  "tatweel_max": 40,
-  "words": {
-   "fath": "الفتح",
-   "fate": "الفتح",
-   "fatih": "الفتح",
-   "fatah": "الفتح",
-   "rahma": "الرحمة",
-   "rahmah": "الرحمة",
-   "rahman": "الرحمن",
-   "resala": "الرسالة",
-   "risala": "الرسالة",
-   "risalah": "الرسالة",
-   "resalah": "الرسالة",
-   "sharjah": "الشارقة",
-   "sharja": "الشارقة",
-   "sharqa": "الشارقة",
-   "azhari": "الأزهري",
-   "azhar": "الأزهر",
-   "sonna": "سنة",
-   "sunna": "سنة",
-   "sunnah": "سنة",
-   "sonnah": "سنة",
-   "nas": "الناس",
-   "hikma": "حكمة",
-   "hikmah": "حكمة",
-   "noor": "نور",
-   "nur": "نور",
-   "nour": "نور",
-   "salam": "سلام",
-   "salaam": "سلام",
-   "amal": "أمل",
-   "wafa": "وفاء",
-   "wafaa": "وفاء",
-   "al fath sonnah": "الفتح السنة",
-   "al fath sonna": "الفتح السنة",
-   "alfath sonnah": "الفتح السنة",
-   "al rahma": "الرحمة",
-   "al resala": "الرسالة",
-   "al nas": "الناس",
-   "sharjah quran": "الشارقة القرآن",
-   "qatar quran": "قطر القرآن"
+  "version": "3",
+  "updated": "2026-12-04",
+  "arabize": {
+    "tatweel_default": false,
+    "tatweel_max": 40,
+    "words": {
+      "fath": "الفتح",
+      "fate": "الفتح",
+      "fatih": "الفتح",
+      "fatah": "الفتح",
+      "rahma": "الرحمة",
+      "rahmah": "الرحمة",
+      "rahman": "الرحمن",
+      "resala": "الرسالة",
+      "risala": "الرسالة",
+      "risalah": "الرسالة",
+      "resalah": "الرسالة",
+      "sharjah": "الشارقة",
+      "sharja": "الشارقة",
+      "sharqa": "الشارقة",
+      "azhari": "الأزهري",
+      "azhar": "الأزهر",
+      "sonna": "سنة",
+      "sunna": "سنة",
+      "sunnah": "سنة",
+      "sonnah": "سنة",
+      "nas": "الناس",
+      "hikma": "حكمة",
+      "hikmah": "حكمة",
+      "noor": "نور",
+      "nur": "نور",
+      "nour": "نور",
+      "salam": "سلام",
+      "salaam": "سلام",
+      "amal": "أمل",
+      "wafa": "وفاء",
+      "wafaa": "وفاء",
+      "al fath sonnah": "الفتح السنة",
+      "al fath sonna": "الفتح السنة",
+      "alfath sonnah": "الفتح السنة",
+      "al rahma": "الرحمة",
+      "al resala": "الرسالة",
+      "al nas": "الناس",
+      "sharjah quran": "الشارقة القرآن",
+      "qatar quran": "قطر القرآن"
+    }
+  },
+  "update": {
+    "title": "ما الجديد في النسخه V.{version} ✨",
+    "cta": "قم بالتحديث الان للاستفادة",
+    "lines": [
+      "🔍 زرار جديد: البحث عن تحديث، تحت المظهر",
+      "📥 شاشة تحديث واحدة، بتوريك نسختك والنسخة الجديدة",
+      "✍️ التعريب بقى أنضف، الحروف الغريبة اللي كانت بتطلع في بعض الأسماء اتشالت",
+      "🗂️ تعريب ملفات Twin اللي بتفتح بـSQLite",
+      "⚙️ نص التحديث بقى من السيرفر، أي تعديل فيه بيوصلك من غير تنزيل نسخة جديدة"
+    ],
+    "force_update": true,
+    "gate_title": "لازم تحدّث البرنامج"
+  },
+  "notify": {
+    "head": "اشعار بالجديد",
+    "title": "اشعار بالجديد V.{version} ✨"
+  },
+  "home": {
+    "order": [
+      "sunplus",
+      "twin",
+      "chmax",
+      "gx",
+      "hisi",
+      "hisidb",
+      "lgtv",
+      "samsungtv",
+      "rcvfiles",
+      "software"
+    ],
+    "hidden": []
+  },
+  "support": {
+    "title": "سمير رشوان",
+    "subtitle": "دعمك يساعدنا"
   }
- },
- "update": {
-  "title": "ما الجديد في النسخه V.{version} ✨",
-  "cta": "قم بالتحديث الان للاستفادة",
-  "lines": [
-   "🌐 التعريب التلقائي بقى أدق بكتير: الفتح، الرحمة، الرسالة، الشارقة، الأزهري — أسماء كتير كانت بتترص حروف بقت كلمات صح.",
-   "📄 التعريب بقى شغال على كل الصيغ: صن بلص db15، CHMax chl، HiSilicon xml، HiSilicon db، GX، LG TLL.",
-   "🗂️ زر تعريب جديد في HiSilicon db.",
-   "✏️ التطويل مقفول افتراضيًا، والاسم اللي بيتحفظ من غير تطويل.",
-   "🐞 إصلاح: أول حرف من الاسم العربي في ملفات GX كان بيضيع.",
-   "⚙️ إعدادات البرنامج بقت من السيرفر — أي تعديل يوصل من غير ما تنزّل نسخة جديدة."
-  ],
-  "force_update": true,
-  "gate_title": "لازم تحدّث البرنامج"
- },
- "notify": {
-  "head": "اشعار بالجديد",
-  "title": "اشعار بالجديد V.{version} ✨"
- },
- "home": {
-  "order": [
-   "sunplus",
-   "twin",
-   "chmax",
-   "gx",
-   "hisi",
-   "hisidb",
-   "lgtv",
-   "samsungtv",
-   "rcvfiles",
-   "software"
-  ],
-  "hidden": []
- },
- "support": {
-  "title": "سمير رشوان",
-  "subtitle": "دعمك يساعدنا"
- }
 }
