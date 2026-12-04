@@ -1,5 +1,8 @@
 {
-  "banned_devices": ["VSKUYWJF"],
+  "banned_devices": [
+    "VSKUYWJF",
+    "VSKU-YWJF"
+  ],
   "base": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/",
   "files": [
     {
@@ -1159,5 +1162,8 @@
   "revoke_all_at": 0,
   "exempt_phones": [
     "01029045206"
+  ],
+  "banned_phones": [
+    "01033460509"
   ]
 }
