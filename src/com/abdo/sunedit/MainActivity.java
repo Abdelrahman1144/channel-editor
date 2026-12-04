@@ -81,8 +81,8 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         setTheme(Theme.dark(this) ? android.R.style.Theme_Material_NoActionBar : android.R.style.Theme_Material_Light_NoActionBar);
-        Theme.apply(this);
         RemoteConfig.load(this);
+        Theme.apply(this);
         Starters.load(this);
         Learned.init(this);
         LauncherIcon.sync(this);
@@ -790,6 +790,32 @@ public class MainActivity extends Activity {
         sub.setGravity(Gravity.CENTER);
         sub.setPadding(0, dp(4), 0, dp(10));
         l.addView(sub);
+        String bannerText = RemoteConfig.s("banner.text", "");
+        if (bannerText != null) {
+            bannerText = bannerText.trim();
+            if (bannerText.length() > 120) bannerText = bannerText.substring(0, 120);
+        }
+        if (bannerText != null && !bannerText.isEmpty()) {
+            LinearLayout bc = vbox();
+            bc.setPadding(dp(14), dp(10), dp(14), dp(10));
+            GradientDrawable bg = new GradientDrawable();
+            bg.setColor(Theme.CARD_ALT); bg.setCornerRadius(dp(16)); bg.setStroke(dp(1), Theme.accent(this));
+            bc.setBackground(bg);
+            TextView bt = tv(bannerText, 15, Theme.TXT, true);
+            bt.setGravity(Gravity.CENTER);
+            bc.addView(bt);
+            String bs = RemoteConfig.s("banner.sub", "");
+            if (bs != null && !bs.trim().isEmpty()) {
+                if (bs.length() > 120) bs = bs.substring(0, 120);
+                TextView b2 = tv(bs.trim(), 12, Theme.MUT, false);
+                b2.setGravity(Gravity.CENTER);
+                b2.setPadding(0, dp(3), 0, 0);
+                bc.addView(b2);
+            }
+            LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(-1, -2);
+            blp.setMargins(dp(10), 0, dp(10), dp(10));
+            l.addView(bc, blp);
+        }
         TextView ready = pill(ht("buttons", "starters", "ابدأ بملف جاهز"), true);
         ready.setTextSize(18);
         ready.setPadding(dp(16), dp(16), dp(16), dp(16));
@@ -2231,6 +2257,7 @@ public class MainActivity extends Activity {
             if (Chmax.looksLike(raw)) { inFmt = "CHMax"; uni = Uni.fromChmax(Chmax.parse(raw)); }
             else if (raw.length >= 4 && raw[0] == 'd' && raw[1] == 'b') { uni = Uni.fromSunplus(Db.parse(raw)); inFmt = "صن بلص"; }
             else if (Detect.prefix(raw, "CDX\0")) { inFmt = "GX"; uni = Uni.fromGx(GxDb.parse(raw)); }
+            else if (E2.looksLike(raw)) { uni = E2.parse(raw); inFmt = "Enigma2"; }
             else if (HisXml.looksLike(raw)) { Uni p = HisXml.parse(raw); if (p == null) throw new Exception("xml"); uni = p; inFmt = "HiSilicon"; }
             else if (FlashDump.looks(raw)) { uni = Uni.fromSunplus(FlashDump.read(raw)); inFmt = "قراءة فلاش (صن بلص)"; }
             else { uni = Uni.fromSunplus(Db.parse(raw)); inFmt = "صن بلص"; }
@@ -2243,11 +2270,18 @@ public class MainActivity extends Activity {
         if (!"صن بلص".equals(inFmt)) { opts.add("صن بلص (db15)"); kinds.add(0); }
         if (!"CHMax".equals(inFmt)) { opts.add("CHMax (chl)"); kinds.add(1); }
         if (!"HiSilicon".equals(inFmt)) { opts.add("HiSilicon (xml)"); kinds.add(2); }
+        if (!"Enigma2".equals(inFmt)) { opts.add("Enigma2 (lamedb)"); kinds.add(3); }
         LinearLayout body = vbox();
         body.setPadding(dp(20), dp(8), dp(20), dp(4));
         TextView info = tv("الملف: " + name + "\nالصيغة الحالية: " + inFmt + "\n" + uni.summary(), 14, Theme.TXT, false);
         info.setPadding(0, 0, 0, dp(10));
         body.addView(info);
+        final CheckBox tat = new CheckBox(this);
+        tat.setText("تطويل الأسماء العربية (توحيد الطول)");
+        tat.setTextColor(Theme.TXT);
+        tat.setTextSize(13);
+        tat.setChecked(false);
+        body.addView(tat);
         TextView pick = tv("اختر الصيغة المطلوبة:", 14, Theme.MUT, false);
         pick.setPadding(0, 0, 0, dp(6));
         body.addView(pick);
@@ -2257,17 +2291,28 @@ public class MainActivity extends Activity {
             TextView o = pill(opts.get(i), false);
             LinearLayout.LayoutParams op = new LinearLayout.LayoutParams(-1, -2);
             op.setMargins(0, dp(4), 0, dp(4));
-            o.setOnClickListener(v -> { dh[0].dismiss(); doConvert(uni, inFmt, name, opts.get(idx), kinds.get(idx)); });
+            o.setOnClickListener(v -> { dh[0].dismiss(); doConvert(uni, inFmt, name, opts.get(idx), kinds.get(idx), tat.isChecked()); });
             body.addView(o, op);
         }
         // system AlertDialog: centered by default, no window-attribute patching
         dh[0] = new Watermark.Builder(this).setTitle("تحويل الصيغة").setView(body).setNegativeButton("إلغاء", null).show();
     }
 
-    void doConvert(Uni uni, String inFmt, String name, String outLabel, int kind) {
+    void doConvert(Uni uni, String inFmt, String name, String outLabel, int kind, boolean tatweel) {
+        if (tatweel) {
+            int target = Math.min(maxLen, Math.max(10, RemoteConfig.i("convert.tatweel_target", 20)));
+            int n = 0;
+            for (Uni.Ch c : uni.chs) {
+                if (!Tools.hasAr(c.name)) continue;
+                String nn = Tools.kashida(c.name, target, Math.min(maxLen, 40));
+                if (!nn.equals(c.name)) { c.name = nn; n++; }
+            }
+            if (n > 0) uni.notes.add("اتطوّلت " + n + " أسماء عربية لتوحيد الطول (تقريبي)");
+        }
         byte[] out; String ext, label;
         if (kind == 0) { out = uni.toSunplus(); ext = "bin"; label = "sunplus"; }
         else if (kind == 1) { out = uni.toChmax(); ext = "chl"; label = "chmax"; }
+        else if (kind == 3) { out = E2.write(uni); ext = "lamedb"; label = "e2"; }
         else { out = HisXml.write(uni); ext = "xml"; label = "hisilicon"; }
         convPending = out;
         convLabel = label;
@@ -3917,6 +3962,7 @@ public class MainActivity extends Activity {
         final int[] md = {0};
         final int[] rel = {38};
         final int[] fix = {Math.min(maxLen, 20)};
+        final int[] wid = {RemoteConfig.i("arabize.width_target", 70)};
         final int[] sampleOff = {0};
         final List<byte[]> ar = new ArrayList<>();
         final List<List<byte[]>> lists = new ArrayList<>();
@@ -3950,11 +3996,12 @@ public class MainActivity extends Activity {
         final LinearLayout sampleBox = vbox();
         final TextView[] applyBtn = new TextView[1];
         final Runnable[] upd = new Runnable[1];
-        b.addView(chips(new String[]{"نسبي (×)", "طول ثابت", "إزالة التطويل"}, md, 0, k -> {
+        b.addView(chips(new String[]{"نسبي (×)", "طول ثابت", "عرض ثابت", "إزالة التطويل"}, md, 0, k -> {
             if (k == 0) { sb.setMax(30); sb.setProgress(rel[0] - 10); }
             else if (k == 1) { sb.setMax(fmax - 1); sb.setProgress(fix[0] - 1); }
-            sb.setVisibility(k == 2 ? View.GONE : View.VISIBLE);
-            ctlVal.setVisibility(k == 2 ? View.GONE : View.VISIBLE);
+            else if (k == 2) { sb.setMax(120); sb.setProgress(Math.max(0, Math.min(120, wid[0] - 20))); }
+            sb.setVisibility(k == 3 ? View.GONE : View.VISIBLE);
+            ctlVal.setVisibility(k == 3 ? View.GONE : View.VISIBLE);
             upd[0].run();
         }));
         b.addView(ctlVal);
@@ -3975,26 +4022,31 @@ public class MainActivity extends Activity {
         upd[0] = () -> {
             if (md[0] == 0) ctlVal.setText(String.format(Locale.US, "درجة التطويل لكل اسم: %.1fx", rel[0] / 10.0));
             else if (md[0] == 1) ctlVal.setText("الطول الثابت: " + fix[0] + " حرفاً (من 1 إلى " + fmax + ")");
-            ctl.setText(md[0] == 2 ? "سيتم حذف كل حروف التطويل (ـ) من الأسماء العربية." : "الأسماء الأطول من الهدف لا تُقصّ، والتطويل لا يتجاوز " + Math.min(maxLen, 40) + " حرفاً.");
+            else if (md[0] == 2) ctlVal.setText("العرض الثابت: " + wid[0] + " وحدة عرض تقريبية");
+            ctl.setText(md[0] == 3 ? "سيتم حذف كل حروف التطويل (ـ) من الأسماء العربية."
+                    : md[0] == 2 ? "بيحسب عرض كل حرف على شاشة الريسيفر (تقريبي) ويمط لحد ما العرض يتساوى. حرّك لحد ما تشوف المعاينة متساوية."
+                    : "الأسماء الأطول من الهدف لا تُقصّ، والتطويل لا يتجاوز " + Math.min(maxLen, 40) + " حرفاً.");
             int aff = 0;
-            for (byte[] c : ar) if (!newKashida(Db.chName(c), md[0], rel[0], fix[0]).equals(Db.chName(c))) aff++;
+            for (byte[] c : ar) if (!newKashida(Db.chName(c), md[0], rel[0], fix[0], wid[0]).equals(Db.chName(c))) aff++;
             affected[0] = aff;
             sAff.setText("" + aff);
             if (applyBtn[0] != null) applyBtn[0].setText("تطبيق على " + aff);
             sampleBox.removeAllViews();
             for (int i = 0; i < 5; i++) {
                 byte[] c = ar.get((sampleOff[0] + i * 7) % ar.size());
-                String o = Db.chName(c), n = newKashida(o, md[0], rel[0], fix[0]);
+                String o = Db.chName(c), n = newKashida(o, md[0], rel[0], fix[0], wid[0]);
                 LinearLayout r = hbox();
                 r.setPadding(0, dp(3), 0, dp(3));
-                r.addView(tv(o + "  (" + o.length() + ")", 13, Theme.MUT, false), lp(0, -2, 1));
-                r.addView(tv(n + "  (" + n.length() + ")", 14, Theme.PUR, true), lp(0, -2, 1));
+                String uo = md[0] == 2 ? "  (" + Tools.widthOf(o) + ")" : "  (" + o.length() + ")";
+                String un = md[0] == 2 ? "  (" + Tools.widthOf(n) + ")" : "  (" + n.length() + ")";
+                r.addView(tv(o + uo, 13, Theme.MUT, false), lp(0, -2, 1));
+                r.addView(tv(n + un, 14, Theme.PUR, true), lp(0, -2, 1));
                 sampleBox.addView(r);
             }
         };
         sb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             public void onProgressChanged(SeekBar s, int p, boolean u) {
-                if (md[0] == 0) rel[0] = p + 10; else fix[0] = p + 1;
+                if (md[0] == 0) rel[0] = p + 10; else if (md[0] == 1) fix[0] = p + 1; else wid[0] = p + 20;
                 upd[0].run();
             }
             public void onStartTrackingTouch(SeekBar s) { }
@@ -4007,7 +4059,7 @@ public class MainActivity extends Activity {
             int n = 0;
             for (int i = 0; i < ar.size(); i++) {
                 byte[] c = ar.get(i);
-                String o = Db.chName(c), nn = newKashida(o, md[0], rel[0], fix[0]);
+                String o = Db.chName(c), nn = newKashida(o, md[0], rel[0], fix[0], wid[0]);
                 if (!nn.equals(o)) { replaceIn(lists.get(i), c, db.withChannelName(c, nn)); n++; }
             }
             refresh();
@@ -4017,9 +4069,10 @@ public class MainActivity extends Activity {
         upd[0].run();
     }
 
-    String newKashida(String s, int md, int rel, int fix) {
+    String newKashida(String s, int md, int rel, int fix, int wid) {
         if (!Tools.hasAr(s)) return s;
-        if (md == 2) return Tools.strip(s);
+        if (md == 3) return Tools.strip(s);
+        if (md == 2) return Tools.kashidaWidth(s, wid, Math.min(maxLen, 40));
         int len = Tools.strip(s).length();
         int target = md == 0 ? (int) Math.round(len * rel / 10.0) : fix;
         return Tools.kashida(s, target, Math.min(maxLen, 40));
