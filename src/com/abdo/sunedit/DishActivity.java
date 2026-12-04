@@ -65,6 +65,48 @@ public class DishActivity extends Activity implements SensorEventListener {
     double lnbTilt = Double.NaN;
     TextView stepBtn, tvStep;
 
+    /** Downloads recorded voice clips listed in config "dish.voice" ([{file, url, sha256?}]) into files/voice. Missing only, https only. */
+    void fetchVoice() {
+        final Object o = RemoteConfig.at("dish.voice");
+        if (!(o instanceof JSONArray)) return;
+        new Thread(() -> {
+            java.io.File dir = new java.io.File(getFilesDir(), "voice");
+            dir.mkdirs();
+            JSONArray a = (JSONArray) o;
+            for (int i = 0; i < a.length() && i < 40; i++) {
+                JSONObject j = a.optJSONObject(i);
+                if (j == null) continue;
+                String f = j.optString("file", ""), url = j.optString("url", "");
+                if (!f.matches("[a-z0-9]+\\\\.ogg") || !url.startsWith("https://")) continue;
+                java.io.File out = new java.io.File(dir, f);
+                if (out.exists() && out.length() > 0) continue;
+                try {
+                    java.net.URL u = new java.net.URL(url);
+                    javax.net.ssl.HttpsURLConnection c = (javax.net.ssl.HttpsURLConnection) u.openConnection();
+                    c.setConnectTimeout(10000); c.setReadTimeout(20000);
+                    if (c.getResponseCode() != 200) { c.disconnect(); continue; }
+                    try (java.io.InputStream in = c.getInputStream(); java.io.FileOutputStream fos = new java.io.FileOutputStream(out)) {
+                        byte[] buf = new byte[8192]; int n;
+                        while ((n = in.read(buf)) != -1) fos.write(buf, 0, n);
+                    } finally { c.disconnect(); }
+                    String want = j.optString("sha256", "");
+                    if (!want.isEmpty()) {
+                        try {
+                            java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+                            java.io.InputStream in = new java.io.FileInputStream(out);
+                            byte[] buf = new byte[8192]; int n;
+                            while ((n = in.read(buf)) != -1) md.update(buf, 0, n);
+                            in.close();
+                            StringBuilder sb = new StringBuilder();
+                            for (byte b2 : md.digest()) sb.append(String.format("%02x", b2));
+                            if (!want.equalsIgnoreCase(sb.toString())) out.delete();
+                        } catch (Exception e) { out.delete(); }
+                    }
+                } catch (Exception e) { out.delete(); }
+            }
+        }, "dish-voice").start();
+    }
+
     String t(String k, String fb) { return RemoteConfig.s("dish." + k, fb); }
     int dp(int v) { return (int) (v * getResources().getDisplayMetrics().density + 0.5f); }
 
@@ -87,6 +129,7 @@ public class DishActivity extends Activity implements SensorEventListener {
         });
         build();
         refresh();
+        fetchVoice();
     }
 
     void loadSats() {

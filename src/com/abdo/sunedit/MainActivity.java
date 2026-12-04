@@ -898,7 +898,7 @@ public class MainActivity extends Activity {
         mrow.addView(new TvView(this, ht("merge", "icon", "MIX"), Theme.PUR), new LinearLayout.LayoutParams(dp(78), dp(150)));
         View mcard = card(mrow);
         mcard.setOnClickListener(v -> mergeSheet());
-        l.addView(mcard);
+        if (!hiddenCard("merge")) l.addView(mcard);
         LinearLayout crow = hbox();
         crow.setPadding(dp(12), dp(12), dp(12), dp(12));
         LinearLayout ctxt = vbox();
@@ -912,7 +912,7 @@ public class MainActivity extends Activity {
         crow.addView(new TvView(this, ht("convert", "icon", "CONVERT"), Theme.PUR), new LinearLayout.LayoutParams(dp(78), dp(150)));
         View ccard = card(crow);
         ccard.setOnClickListener(v -> pickFile(REQ_CONV_PICK));
-        l.addView(ccard);
+        if (!hiddenCard("convert")) l.addView(ccard);
         LinearLayout drow = hbox();
         drow.setPadding(dp(12), dp(12), dp(12), dp(12));
         LinearLayout dtxt = vbox();
@@ -925,7 +925,7 @@ public class MainActivity extends Activity {
         drow.addView(new TvView(this, ht("dish", "icon", "DISH"), Theme.PUR), new LinearLayout.LayoutParams(dp(78), dp(150)));
         View dcard = card(drow);
         dcard.setOnClickListener(v -> startActivity(new android.content.Intent(this, DishActivity.class)));
-        l.addView(dcard);
+        if (!hiddenCard("dish")) l.addView(dcard);
         l.addView(donationCard());
         l.addView(homeFooter());
         sv.addView(l);
@@ -1427,7 +1427,7 @@ public class MainActivity extends Activity {
         rights.setGravity(Gravity.CENTER);
         rights.setPadding(0, dp(3), 0, dp(2));
         f.addView(rights);
-        String dNote = "صدقة جارية على والداي، الله يعطيهم الصحة والعافية";
+        String dNote = RemoteConfig.s("donation.note", "صدقة جارية على والداي، الله يعطيهم الصحة والعافية");
         try {
             org.json.JSONObject m = FileUpdate.cachedManifest(this);
             if (m != null) {
@@ -2008,6 +2008,12 @@ public class MainActivity extends Activity {
         if (v.isEmpty()) return fb;
         int max = "icon".equals(field) ? 10 : "title".equals(field) ? 40 : 60;
         return v.length() > max ? v.substring(0, max) : v;
+    }
+
+    /** True when home.hidden contains this extra card (merge, convert, dish). */
+    static boolean hiddenCard(String id) {
+        for (String h : HIDDEN_TILES) if (h.equals(id)) return true;
+        return false;
     }
 
     static void applyRemote(org.json.JSONObject c) {
