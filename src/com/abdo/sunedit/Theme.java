@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2026 Abdelrahman A. Saeed. All rights reserved.
+ * Repository: https://github.com/Abdelrahman1144/channel-editor
+ * Ownership marker: ABDO-OWN-channel-editor-2026
+ * No use, copying or redistribution without the owner's personal permission.
+ * See the LICENSE file. Copies without the owner's permission mark are unauthorized.
+ */
 package com.abdo.sunedit;
 
 import android.app.Activity;
