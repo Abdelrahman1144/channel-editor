@@ -835,12 +835,12 @@
     }
   ],
   "updated": "2026-12-04",
-  "min_version": 90,
+  "min_version": 91,
   "licensing_enabled": true,
   "trial_days": 15,
-  "apk_version": 90,
-  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v90/SunplusEditor-v90.apk",
-  "apk_sha256": "a106c587d87888b177618beac052daf3190826dcf5a111fa302a07574628a896",
+  "apk_version": 91,
+  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v91/SunplusEditor-v91.apk",
+  "apk_sha256": "1860c78d2c2429cff50a152feb605ab701756ebf5e12e5ba259ac4a0e6a06138",
   "firmware": [
     {
       "group": "معالج 1506tv / 1506 hv",
