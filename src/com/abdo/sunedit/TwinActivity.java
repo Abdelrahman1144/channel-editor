@@ -318,7 +318,7 @@ public class TwinActivity extends Activity {
                 SqChan.Item it = all.get(i);
                 String n = it.name.isEmpty() ? "قناة بدون اسم" : it.name;
                 if (!query.isEmpty() && !n.toLowerCase().contains(query.toLowerCase())) continue;
-                rows.add(new long[]{i});
+                rows.add(new long[]{sqItems.size()});
                 sqItems.add(it);
                 names.add(n);
                 sats.add(it.sub);
