@@ -18,15 +18,15 @@
 
 > ## ⚠️ Legal notice
 >
-> Copyright (c) 2026 Abdelrahman A. Saeed. **All rights reserved.** This repository is public for viewing and for downloading and installing the released app for personal use only. Copying, modifying, redistributing, republishing, or reusing any part of this repository (source code, channel files, images, texts or the app) without prior **written permission** from the owner is prohibited. Anyone who does so may be held legally liable. See [LICENSE](LICENSE).
+> Copyright (c) 2026 Abdelrahman A. Saeed. **All rights reserved.** This repository is public for viewing, and for downloading and installing the released app for personal use only. **No use, copying, modification or redistribution of any part of this repository (source code, channel files, images, texts or the app) is allowed without the owner's personal permission.** Permission is shown only by the owner's own permission mark placed inside the code. Any copy that does not carry that mark is unauthorized use, and anyone who does so may be held legally liable. See [LICENSE](LICENSE).
 >
-> ⚠️ **إشعار قانوني:** جميع الحقوق محفوظة لـ Abdelrahman A. Saeed. ممنوع نسخ أو تعديل أو إعادة نشر أي جزء من الريبو بدون إذن كتابي من المالك، وأي استخدام مخالف يعرّض صاحبه للمساءلة القانونية.
+> The source files carry a copyright header and an ownership marker (`ABDO-OWN-channel-editor-2026`, defined in `Brand.java`) so the owner can prove where a copy came from.
+>
+> ⚠️ **إشعار قانوني:** جميع الحقوق محفوظة لـ Abdelrahman A. Saeed. ممنوع الاستخدام أو النسخ أو التعديل أو إعادة النشر لأي جزء من الريبو إلا بإذن شخصي من المالك، والإذن بيتثبت بعلامة المالك الخاصة جوه الكود. أي نسخة من غير العلامة دي تعتبر استخدام غير مصرّح، وصاحبها يتعرض للمساءلة القانونية. علامة الملكية في الكود: `ABDO-OWN-channel-editor-2026`.
 
 ## 🎯 إيه هو البرنامج؟
 
 محرر قنوات بيفتح ملفات القنوات بتاعة الريسيفرات والشاشات، ويخليك تعدّل أسماء القنوات وترتيبها وتحذف وتخفي وتعرّب، وبعدها تحفظ نسخة جديدة تحمّلها على الجهاز. كل ده من الموبايل، من غير كمبيوتر.
-
-![social preview](docs/social-preview.png)
 
 ## 🗂️ الصيغ المدعومة
 
