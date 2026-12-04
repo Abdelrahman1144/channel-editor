@@ -765,7 +765,7 @@ public class MainActivity extends Activity {
         LinearLayout l = vbox();
         l.setPadding(dp(14), dp(18), dp(14), dp(24));
         FrameLayout themeBar = new FrameLayout(this);
-        TextView themeBtn = pill("المظهر: " + Theme.modeName(this), false);
+        TextView themeBtn = pill(ht("buttons", "theme", "المظهر: ") + Theme.modeName(this), false);
         themeBtn.setTextSize(13);
         themeBtn.setPadding(dp(12), dp(7), dp(12), dp(7));
         themeBtn.setOnClickListener(v -> themeSheet());
@@ -776,36 +776,36 @@ public class MainActivity extends Activity {
         // manual update check, right under the theme control
         LinearLayout updBar = hbox();
         updBar.setPadding(0, dp(6), 0, dp(2));
-        TextView updBtn = pill("\uD83D\uDD0D البحث عن تحديث", false);
+        TextView updBtn = pill(ht("buttons", "update_check", "\uD83D\uDD0D البحث عن تحديث"), false);
         updBtn.setTextSize(13);
         updBtn.setPadding(dp(12), dp(7), dp(12), dp(7));
         updBtn.setOnClickListener(v -> manualUpdateCheck(updBtn));
         LinearLayout.LayoutParams uLp = new LinearLayout.LayoutParams(-2, -2);
         updBar.addView(updBtn, uLp);
         l.addView(updBar);
-        TextView t = tv("اختر نوع الريسيفر", 24, Theme.TXT, true);
+        TextView t = tv(ht("header", "title", "اختر نوع الريسيفر"), 24, Theme.TXT, true);
         t.setGravity(Gravity.CENTER);
         l.addView(t, new LinearLayout.LayoutParams(-1, -2));
-        TextView sub = tv("اضغط على النوع المناسب لجهازك", 14, Theme.MUT, false);
+        TextView sub = tv(ht("header", "sub", "اضغط على النوع المناسب لجهازك"), 14, Theme.MUT, false);
         sub.setGravity(Gravity.CENTER);
         sub.setPadding(0, dp(4), 0, dp(10));
         l.addView(sub);
-        TextView ready = pill("ابدأ بملف جاهز", true);
+        TextView ready = pill(ht("buttons", "starters", "ابدأ بملف جاهز"), true);
         ready.setTextSize(18);
         ready.setPadding(dp(16), dp(16), dp(16), dp(16));
         ready.setOnClickListener(v -> starterSheet());
         LinearLayout.LayoutParams readyParams = new LinearLayout.LayoutParams(-1,-2);
         readyParams.setMargins(dp(10),dp(6),dp(10),dp(12));
         l.addView(ready,readyParams);
-        TextView update = pill("تحديث ملفات القنوات",false);
+        TextView update = pill(ht("buttons", "files_update", "تحديث ملفات القنوات"),false);
         update.setOnClickListener(v -> updateFiles());
         LinearLayout.LayoutParams up=new LinearLayout.LayoutParams(-1,-2);up.setMargins(dp(10),0,dp(10),dp(12));l.addView(update,up);
-        TextView help = pill("كيف أعرف نوع ريسيفري",false);
+        TextView help = pill(ht("buttons", "receiver_guide", "كيف أعرف نوع ريسيفري"),false);
         help.setOnClickListener(v -> receiverGuide());
         LinearLayout.LayoutParams hp=new LinearLayout.LayoutParams(-1,-2);hp.setMargins(dp(10),0,dp(10),dp(12));l.addView(help,hp);
-        TextView inspect=pill("افحص نوع الملف",false);inspect.setOnClickListener(v->pickFile(REQ_INSPECT));
+        TextView inspect=pill(ht("buttons", "inspect", "افحص نوع الملف"),false);inspect.setOnClickListener(v->pickFile(REQ_INSPECT));
         LinearLayout.LayoutParams ip=new LinearLayout.LayoutParams(-1,-2);ip.setMargins(dp(10),0,dp(10),dp(10));l.addView(inspect,ip);
-        TextView pull=pill("كيف أسحب ملف القنوات؟",false);pull.setOnClickListener(v->pullGuide());
+        TextView pull=pill(ht("buttons", "pull_guide", "كيف أسحب ملف القنوات؟"),false);pull.setOnClickListener(v->pullGuide());
         LinearLayout.LayoutParams pp=new LinearLayout.LayoutParams(-1,-2);pp.setMargins(dp(10),0,dp(10),dp(12));l.addView(pull,pp);
         l.addView(libraryHomeCard());
         for (int i = 0; i < HOME_ORDER.length; i++) {
@@ -818,8 +818,8 @@ public class MainActivity extends Activity {
                 LinearLayout smartRow = hbox();
                 smartRow.setGravity(Gravity.CENTER);
                 smartRow.setPadding(0, dp(12), 0, dp(8));
-                smartRow.addView(new TvView(this, "TV", Theme.PUR), new LinearLayout.LayoutParams(dp(48), dp(34)));
-                TextView smartTitle = tv("شاشات ريسيفر داخلي", 18, Theme.TXT, true);
+                smartRow.addView(new TvView(this, ht("smart", "icon", "TV"), Theme.PUR), new LinearLayout.LayoutParams(dp(48), dp(34)));
+                TextView smartTitle = tv(ht("smart", "title", "شاشات ريسيفر داخلي"), 18, Theme.TXT, true);
                 smartTitle.setPadding(dp(10), 0, 0, 0);
                 smartRow.addView(smartTitle);
                 l.addView(smartRow);
@@ -827,11 +827,14 @@ public class MainActivity extends Activity {
             LinearLayout row = hbox();
             row.setPadding(dp(12), dp(12), dp(12), dp(12));
             LinearLayout txt = vbox();
-            TextView tt = tv(cs.title(), 18, Theme.TXT, true);
+            String csTitleRaw = RemoteConfig.s("home.texts.chipsets." + cs.id() + ".title", null);
+            boolean csTitleSet = csTitleRaw != null && !csTitleRaw.trim().isEmpty();
+            TextView tt = tv(csTitleSet ? ht("chipsets." + cs.id(), "title", cs.title()) : cs.title(), 18, Theme.TXT, true);
             {
                 String[] hn = homeName(cs.id());
                 if (hn != null) {
-                    android.text.SpannableStringBuilder sbn = new android.text.SpannableStringBuilder(hn[0]);
+                    String first = csTitleSet ? ht("chipsets." + cs.id(), "title", hn[0]) : hn[0];
+                    android.text.SpannableStringBuilder sbn = new android.text.SpannableStringBuilder(first);
                     if (!hn[1].isEmpty()) {
                         int st0 = sbn.length() + 1;
                         sbn.append("  ").append(hn[1]);
@@ -842,10 +845,10 @@ public class MainActivity extends Activity {
             }
             txt.addView(tt);
             boolean fileCard = "rcvfiles".equals(cs.id());
-            TextView st = tv(fileCard ? "تنزيل ملفات" : cs.subtitle(), 13, (cs.active() || fileCard) ? Theme.GRN : Theme.WARN_TXT, true);
+            TextView st = tv(fileCard ? ht("chipsets." + cs.id(), "sub", "تنزيل ملفات") : ht("chipsets." + cs.id(), "sub", cs.subtitle()), 13, (cs.active() || fileCard) ? Theme.GRN : Theme.WARN_TXT, true);
             st.setPadding(0, dp(2), 0, dp(4));
             txt.addView(st);
-            txt.addView(tv(cs.example(), 12, Theme.MUT, false));
+            txt.addView(tv(ht("chipsets." + cs.id(), "desc", cs.example()), 12, Theme.MUT, false));
             String fmts = homeFormats(cs.id());
             if (fmts != null) {
                 TextView fb = tv(fmts, 12, Theme.PUR, true);
@@ -857,7 +860,9 @@ public class MainActivity extends Activity {
                 txt.addView(fb, fbp);
             }
             row.addView(txt, lp(0, -2, 1));
-            View icon = "lgtv".equals(cs.id()) ? new TvView(this, "LG", Theme.PUR) : "samsungtv".equals(cs.id()) ? new TvView(this, "Samsung", Theme.PUR) : "rcvfiles".equals(cs.id()) ? new ReceiverView(this, Theme.PUR) : new RemoteView(this, "twin".equals(cs.id()) ? 1 : "chmax".equals(cs.id()) || "gx".equals(cs.id()) || "hisi".equals(cs.id()) || "hisidb".equals(cs.id()) || "software".equals(cs.id()) ? 2 : 0, (cs.active() || fileCard) ? Theme.PUR : Theme.MUT, "sunplus".equals(cs.id()) ? "SUNPLUS" : "twin".equals(cs.id()) ? "TWIN" : "chmax".equals(cs.id()) ? "CHMAX" : "gx".equals(cs.id()) ? "GX" : "hisi".equals(cs.id()) ? "XML" : "hisidb".equals(cs.id()) ? "DB" : "software".equals(cs.id()) ? "SOFT" : "");
+            String iconBase = "lgtv".equals(cs.id()) ? "LG" : "samsungtv".equals(cs.id()) ? "Samsung" : "sunplus".equals(cs.id()) ? "SUNPLUS" : "twin".equals(cs.id()) ? "TWIN" : "chmax".equals(cs.id()) ? "CHMAX" : "gx".equals(cs.id()) ? "GX" : "hisi".equals(cs.id()) ? "XML" : "hisidb".equals(cs.id()) ? "DB" : "software".equals(cs.id()) ? "SOFT" : "";
+            String iconLabel = ht("chipsets." + cs.id(), "icon", iconBase);
+            View icon = "lgtv".equals(cs.id()) ? new TvView(this, iconLabel, Theme.PUR) : "samsungtv".equals(cs.id()) ? new TvView(this, iconLabel, Theme.PUR) : "rcvfiles".equals(cs.id()) ? new ReceiverView(this, Theme.PUR) : new RemoteView(this, "twin".equals(cs.id()) ? 1 : "chmax".equals(cs.id()) || "gx".equals(cs.id()) || "hisi".equals(cs.id()) || "hisidb".equals(cs.id()) || "software".equals(cs.id()) ? 2 : 0, (cs.active() || fileCard) ? Theme.PUR : Theme.MUT, iconLabel);
             row.addView(icon, new LinearLayout.LayoutParams(dp(78), dp(150)));
             View cd = card(row);
             if (!cs.active() && !fileCard) cd.setAlpha(0.6f);
@@ -875,27 +880,27 @@ public class MainActivity extends Activity {
         LinearLayout mrow = hbox();
         mrow.setPadding(dp(12), dp(12), dp(12), dp(12));
         LinearLayout mtxt = vbox();
-        mtxt.addView(tv("دمج ملفات القنوات", 18, Theme.TXT, true));
-        TextView mst = tv("اجمع كذا ملف في ملف واحد بدون تكرار", 13, Theme.GRN, true);
+        mtxt.addView(tv(ht("merge", "title", "دمج ملفات القنوات"), 18, Theme.TXT, true));
+        TextView mst = tv(ht("merge", "sub", "اجمع كذا ملف في ملف واحد بدون تكرار"), 13, Theme.GRN, true);
         mst.setPadding(0, dp(2), 0, dp(4));
         mtxt.addView(mst);
-        mtxt.addView(tv("صن بلص / CHMax / HiSilicon", 12, Theme.MUT, false));
+        mtxt.addView(tv(ht("merge", "desc", "صن بلص / CHMax / HiSilicon"), 12, Theme.MUT, false));
         mrow.addView(mtxt, lp(0, -2, 1));
-        mrow.addView(new TvView(this, "MIX", Theme.PUR), new LinearLayout.LayoutParams(dp(78), dp(150)));
+        mrow.addView(new TvView(this, ht("merge", "icon", "MIX"), Theme.PUR), new LinearLayout.LayoutParams(dp(78), dp(150)));
         View mcard = card(mrow);
         mcard.setOnClickListener(v -> mergeSheet());
         l.addView(mcard);
         LinearLayout crow = hbox();
         crow.setPadding(dp(12), dp(12), dp(12), dp(12));
         LinearLayout ctxt = vbox();
-        TextView ctt = tv("المحول جميع الصيغ", 18, Theme.TXT, true);
+        TextView ctt = tv(ht("convert", "title", "المحول جميع الصيغ"), 18, Theme.TXT, true);
         ctxt.addView(ctt);
-        TextView cst = tv("حوّل أي صيغة لأي صيغة", 13, Theme.GRN, true);
+        TextView cst = tv(ht("convert", "sub", "حوّل أي صيغة لأي صيغة"), 13, Theme.GRN, true);
         cst.setPadding(0, dp(2), 0, dp(4));
         ctxt.addView(cst);
-        ctxt.addView(tv("CHMAX / Hisilicon / GX / db / Sunplus", 12, Theme.MUT, false));
+        ctxt.addView(tv(ht("convert", "desc", "CHMAX / Hisilicon / GX / db / Sunplus"), 12, Theme.MUT, false));
         crow.addView(ctxt, lp(0, -2, 1));
-        crow.addView(new TvView(this, "CONVERT", Theme.PUR), new LinearLayout.LayoutParams(dp(78), dp(150)));
+        crow.addView(new TvView(this, ht("convert", "icon", "CONVERT"), Theme.PUR), new LinearLayout.LayoutParams(dp(78), dp(150)));
         View ccard = card(crow);
         ccard.setOnClickListener(v -> pickFile(REQ_CONV_PICK));
         l.addView(ccard);
@@ -1974,6 +1979,19 @@ public class MainActivity extends Activity {
     static boolean FORCE_UPDATE = true;
 
     /** Server-side content, validated per key by RemoteConfig; a bad value keeps the built-in. */
+    /**
+     * Home text that can be changed from config.json (home.texts.<card>.<field>) without a new APK.
+     * The built-in text is the fallback, and every value is length-capped so a long server string cannot break the layout.
+     */
+    static String ht(String card, String field, String fb) {
+        String v = RemoteConfig.s("home.texts." + card + "." + field, null);
+        if (v == null) return fb;
+        v = v.trim();
+        if (v.isEmpty()) return fb;
+        int max = "icon".equals(field) ? 10 : "title".equals(field) ? 40 : 60;
+        return v.length() > max ? v.substring(0, max) : v;
+    }
+
     static void applyRemote(org.json.JSONObject c) {
         if (c == null) return;
         WHATS_NEW = RemoteConfig.arr("update.lines", WHATS_NEW_BUILTIN);

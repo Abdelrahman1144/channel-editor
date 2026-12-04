@@ -50,11 +50,11 @@
     "title": "ما الجديد في النسخه V.{version} ✨",
     "cta": "قم بالتحديث الان للاستفادة",
     "lines": [
-    "زيادة استقرار الامان",
-    "وتحسينات داخليه",
-    "ملفات جديدة",
-    "اكتشف بنفسك"
-  ],
+      "زيادة استقرار الامان",
+      "وتحسينات داخليه",
+      "ملفات جديدة",
+      "اكتشف بنفسك"
+    ],
     "force_update": true,
     "gate_title": "لازم تحدّث البرنامج"
   },
@@ -75,7 +75,67 @@
       "rcvfiles",
       "software"
     ],
-    "hidden": []
+    "hidden": [],
+    "texts": {
+      "header": {
+        "title": "اختر نوع الريسيفر",
+        "sub": "اضغط على النوع المناسب لجهازك"
+      },
+      "buttons": {
+        "theme": "المظهر: ",
+        "update_check": "🔍 البحث عن تحديث",
+        "starters": "ابدأ بملف جاهز",
+        "files_update": "تحديث ملفات القنوات",
+        "receiver_guide": "كيف أعرف نوع ريسيفري",
+        "inspect": "افحص نوع الملف",
+        "pull_guide": "كيف أسحب ملف القنوات؟"
+      },
+      "smart": {
+        "title": "شاشات ريسيفر داخلي",
+        "icon": "TV"
+      },
+      "merge": {
+        "title": "دمج ملفات القنوات",
+        "sub": "اجمع كذا ملف في ملف واحد بدون تكرار",
+        "desc": "صن بلص / CHMax / HiSilicon",
+        "icon": "MIX"
+      },
+      "convert": {
+        "title": "المحول جميع الصيغ",
+        "sub": "حوّل أي صيغة لأي صيغة",
+        "desc": "CHMAX / Hisilicon / GX / db / Sunplus",
+        "icon": "CONVERT"
+      },
+      "chipsets": {
+        "sunplus": {
+          "icon": "SUNPLUS"
+        },
+        "twin": {
+          "icon": "TWIN"
+        },
+        "chmax": {
+          "icon": "CHMAX"
+        },
+        "gx": {
+          "icon": "GX"
+        },
+        "hisi": {
+          "icon": "XML"
+        },
+        "hisidb": {
+          "icon": "DB"
+        },
+        "lgtv": {
+          "icon": "LG"
+        },
+        "samsungtv": {
+          "icon": "Samsung"
+        },
+        "software": {
+          "icon": "SOFT"
+        }
+      }
+    }
   },
   "support": {
     "title": "سمير رشوان",
