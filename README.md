@@ -10,7 +10,7 @@
 
 *An Android app with an Arabic interface to edit receiver and TV channel files. Every save creates a new file; the original is never changed.*
 
-[![total downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FAbdelrahman1144/channel-editor%2Fbadges%2Fdownloads.json&cacheSeconds=3600)](https://github.com/Abdelrahman1144/channel-editor/releases) ![release](https://img.shields.io/github/v/release/Abdelrahman1144/channel-editor?color=2563eb&label=release) ![platform](https://img.shields.io/badge/platform-Android-3ddc84?logo=android&logoColor=white) ![min Android](https://img.shields.io/badge/min%20Android-6.0%2B-0d9488) ![ready files](https://img.shields.io/badge/ready%20files-98%20%2B%2039-e11d48) [![license](https://img.shields.io/badge/license-All%20Rights%20Reserved-b91c1c)](LICENSE)
+![downloads](https://img.shields.io/github/downloads/Abdelrahman1144/channel-editor/total?color=16a34a&label=total%20downloads) ![release](https://img.shields.io/github/v/release/Abdelrahman1144/channel-editor?color=2563eb&label=release) ![platform](https://img.shields.io/badge/platform-Android-3ddc84?logo=android&logoColor=white) ![min Android](https://img.shields.io/badge/min%20Android-6.0%2B-0d9488) ![ready files](https://img.shields.io/badge/ready%20files-98%20%2B%2039-e11d48) [![license](https://img.shields.io/badge/license-All%20Rights%20Reserved-b91c1c)](LICENSE)
 
 [📥 التحميل](#-التركيب-من-ملف-apk--install) · [🔄 التحديث](#-التحديث-بدون-نسخة-جديدة--updates-without-a-new-release) · [📸 لقطات الشاشة](#-لقطات-الشاشة--screenshots) · [✨ المزايا](#-المزايا-الكاملة-بالعربية) · [🇬🇧 English](#-full-features-in-english) · [💻 Windows](#-نسخة-ويندوز-beta--windows-version-beta) · [🧩 Build](#-البناء-من-المصدر--build-from-source)
 
