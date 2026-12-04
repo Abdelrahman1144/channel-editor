@@ -835,12 +835,12 @@
     }
   ],
   "updated": "2026-12-04",
-  "min_version": 97,
+  "min_version": 98,
   "licensing_enabled": true,
   "trial_days": 15,
-  "apk_version": 97,
-  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v97/SunplusEditor-v97.apk",
-  "apk_sha256": "3bc65efb7ff99f7167d4d319514bb974d3dfaadb26a41be68495ac651e10ca05",
+  "apk_version": 98,
+  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v98/SunplusEditor-v98.apk",
+  "apk_sha256": "a7ae99fbf4b9b9457438e8d9cd9ad577947a305960b72b5d9ef7fb45194f203e",
   "firmware": [
     {
       "group": "معالج 1506tv / 1506 hv",
@@ -1141,7 +1141,7 @@
       "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/191_TIGER_T5_-PRO_V2.47.bin"
     }
   ],
-  "whats_new": "تحسينات عامة",
+  "whats_new": "نسخة 98: التسجيل بقى من غير أي مفتاح جوه التطبيق — لازم تحدّث عشان التطبيق يكمل شغل.",
   "donation": {
     "title": "سمير رشوان",
     "subtitle": "دعمك يساعدنا",

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.abdo.sunedit" android:versionCode="72" android:versionName="72">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.abdo.sunedit" android:versionCode="98" android:versionName="98">
     <queries>
         <package android:name="com.whatsapp"/>
         <package android:name="com.whatsapp.w4b"/>
