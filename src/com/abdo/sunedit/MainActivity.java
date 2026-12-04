@@ -2208,6 +2208,7 @@ public class MainActivity extends Activity {
             else if (raw.length >= 4 && raw[0] == 'd' && raw[1] == 'b') { uni = Uni.fromSunplus(Db.parse(raw)); inFmt = "صن بلص"; }
             else if (Detect.prefix(raw, "CDX\0")) { inFmt = "GX"; uni = Uni.fromGx(GxDb.parse(raw)); }
             else if (HisXml.looksLike(raw)) { Uni p = HisXml.parse(raw); if (p == null) throw new Exception("xml"); uni = p; inFmt = "HiSilicon"; }
+            else if (FlashDump.looks(raw)) { uni = Uni.fromSunplus(FlashDump.read(raw)); inFmt = "قراءة فلاش (صن بلص)"; }
             else { uni = Uni.fromSunplus(Db.parse(raw)); inFmt = "صن بلص"; }
         } catch (Exception e) {
             new Watermark.Builder(this).setTitle("تحويل الصيغة").setMessage("الملف غير مدعوم للتحويل. الصيغ المدعومة: صن بلص وCHMax وHiSilicon وGX (أسماء فقط).").setPositiveButton("حسناً", null).show();
@@ -2709,6 +2710,21 @@ public class MainActivity extends Activity {
                     it.putExtra("path", f.getPath());
                     it.putExtra("name", nameOf(u));
                     startActivity(it);
+                    return;
+                }
+                if (!chipset.detect(raw) && FlashDump.looks(raw)) {
+                    try {
+                        Proxy.bump(this, "open.flashdump");
+                        chipset = TYPES[0];
+                        db = FlashDump.read(raw);
+                        fileName = nameOf(u);
+                        sel.clear(); undo.clear(); dirty = false; mode = 0; satFilter = -1; query = "";
+                        fScr = 0; fHd = 0; fFav = -1;
+                        showEditor();
+                        new Watermark.Builder(this).setTitle("قراءة فلاش")
+                            .setMessage("هذا الملف قراءة كاملة لفلاش الريسيفر، فاستخرجنا منه القنوات وفتحناها كملف قنوات عادي.\n\nلو حفظت الآن، الحفظ يكون ملف db15 عادي وليس نسخة فلاش. الملف الأصلي لا يتغير.")
+                            .setPositiveButton("حسناً", null).show();
+                    } catch (Exception error) { toast("خطأ: " + error.getMessage()); }
                     return;
                 }
                 if (!chipset.detect(raw)) {
