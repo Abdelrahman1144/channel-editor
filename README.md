@@ -2,24 +2,74 @@
 
 <img src="docs/icon.png" width="96" height="96" alt="Channel Editor icon">
 
+# Channel Editor — محرر القنوات
+
 ![channel-editor](docs/banner.png)
 
-An Android app with a simple Arabic interface to edit receiver and TV channel files. Every save creates a new file, the original is never changed.
+**محرر ملفات قنوات الريسيفرات والشاشات على أندرويد. واجهة عربية بسيطة، وكل حفظ بيطلع ملف جديد والأصلي ما بيتغيرش.**
 
-تطبيق Android مجاني بواجهة عربية بسيطة لتعديل ملفات القنوات.
+*An Android app with an Arabic interface to edit receiver and TV channel files. Every save creates a new file; the original is never changed.*
 
-![release](https://img.shields.io/github/v/release/Abdelrahman1144/channel-editor?color=2563eb&label=release) ![downloads](https://img.shields.io/github/downloads/Abdelrahman1144/channel-editor/total?color=16a34a&label=downloads) ![platform](https://img.shields.io/badge/platform-Android-3ddc84?logo=android&logoColor=white) ![stars](https://img.shields.io/github/stars/Abdelrahman1144/channel-editor?style=flat&color=eab308) ![min Android](https://img.shields.io/badge/min%20Android-6.0%2B-0d9488) ![file types](https://img.shields.io/badge/file%20types-6-7c3aed) ![ready files](https://img.shields.io/badge/ready%20files-98%20%2B%2039-e11d48)
+[![total downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FAbdelrahman1144/channel-editor%2Fbadges%2Fdownloads.json&cacheSeconds=3600)](https://github.com/Abdelrahman1144/channel-editor/releases) ![release](https://img.shields.io/github/v/release/Abdelrahman1144/channel-editor?color=2563eb&label=release) ![platform](https://img.shields.io/badge/platform-Android-3ddc84?logo=android&logoColor=white) ![min Android](https://img.shields.io/badge/min%20Android-6.0%2B-0d9488) ![ready files](https://img.shields.io/badge/ready%20files-98%20%2B%2039-e11d48) [![license](https://img.shields.io/badge/license-All%20Rights%20Reserved-b91c1c)](LICENSE)
 
-[📥 Download](#-التحميل--download) · [📸 Screenshots](#-لقطات-الشاشة--screenshots) · [✨ Features](#-المزايا-الكاملة-بالعربية) · [🇬🇧 English](#-full-features-in-english) · [💻 Windows](#-نسخة-ويندوز-beta--windows-version-beta) · [🧩 Build](#-البناء-من-المصدر--build-from-source)
+[📥 التحميل](#-التركيب-من-ملف-apk--install) · [🔄 التحديث](#-التحديث-بدون-نسخة-جديدة--updates-without-a-new-release) · [📸 لقطات الشاشة](#-لقطات-الشاشة--screenshots) · [✨ المزايا](#-المزايا-الكاملة-بالعربية) · [🇬🇧 English](#-full-features-in-english) · [💻 Windows](#-نسخة-ويندوز-beta--windows-version-beta) · [🧩 Build](#-البناء-من-المصدر--build-from-source)
 
 </div>
 
-## 📊 Overview / نظرة عامة
+> ## ⚠️ Legal notice
+>
+> Copyright (c) 2026 Abdelrahman A. Saeed. **All rights reserved.** This repository is public for viewing and for downloading and installing the released app for personal use only. Copying, modifying, redistributing, republishing, or reusing any part of this repository (source code, channel files, images, texts or the app) without prior **written permission** from the owner is prohibited. Anyone who does so may be held legally liable. See [LICENSE](LICENSE).
+>
+> ⚠️ **إشعار قانوني:** جميع الحقوق محفوظة لـ Abdelrahman A. Saeed. ممنوع نسخ أو تعديل أو إعادة نشر أي جزء من الريبو بدون إذن كتابي من المالك، وأي استخدام مخالف يعرّض صاحبه للمساءلة القانونية.
 
-![overview](docs/overview.png)
+## 🎯 إيه هو البرنامج؟
 
+محرر قنوات بيفتح ملفات القنوات بتاعة الريسيفرات والشاشات، ويخليك تعدّل أسماء القنوات وترتيبها وتحذف وتخفي وتعرّب، وبعدها تحفظ نسخة جديدة تحمّلها على الجهاز. كل ده من الموبايل، من غير كمبيوتر.
 
-تطبيق Android مجاني بواجهة عربية بسيطة لتعديل ملفات القنوات. الإصدار الحالي تجريبي (Beta).
+![social preview](docs/social-preview.png)
+
+## 🗂️ الصيغ المدعومة
+
+| الصيغة | الامتداد | التعديل |
+|---|---|---|
+| Sunplus (db15) | `.bin` | تحرير كامل: قنوات، أقمار، ترددات، تعريب، ترتيب |
+| CHMax | `.chl` | بحث، تعديل أسماء، حذف، ترتيب، مفضلة |
+| Twin | `.db` | بحث، تعديل اسم، حذف |
+| HiSilicon | `.xml` / `.db` | تحويل وتعديل |
+| LG Smart TV | `.TLL` | أسماء، ترتيب، إخفاء، حذف |
+| Samsung Smart TV | `Channel_list_T-*.zip` | أسماء، ترتيب، إخفاء، حذف |
+| GX (محدود) | `.sdx` | تغيير الاسم بنفس الطول فقط |
+
+وفيه **تحويل صيغة** بين Sunplus وCHMax وHiSilicon (وGX أسماء فقط)، واستيراد الترددات ومطابقة ملفات القنوات.
+
+## ✨ أهم المزايا
+
+- 🔤 **تعريب** تلقائي للأسماء من قاموس مدمج، والتطويل العربي وتوحيد أطوال الأسماء.
+- 🧠 البرنامج **بيتعلم من تعديلاتك** وبيعرّب نفس الاسم لوحده بعد كده.
+- 🧹 تنظيف ملفات القنوات: الحروف الغريبة والأسماء الفاضية وقنوات الاختبار.
+- 🗃️ **98 ملف جاهز** للريسيفرات و**39 ملف** لشاشات LG وSamsung جوه التطبيق، عربي وإنجليزي، مسلم ومسيحي.
+- 🔒 الملف الأصلي **ما بيتغيرش**، والحفظ دايماً في ملف جديد. ومكتبة خاصة جوه التطبيق لحفظ نسخك.
+- 🌗 وضع فاتح وداكن. التطبيق **ما بيرفعش** ملفات القنوات على أي سيرفر.
+
+## 📥 التركيب من ملف APK / Install
+
+1. افتح صفحة الإصدارات: **[Releases (آخر إصدار)](https://github.com/Abdelrahman1144/channel-editor/releases/latest)**.
+2. نزّل ملف `SunplusEditor-v<رقم>.apk` من قسم Assets (أو `SunplusEditor.apk` لنفس الملف باسم ثابت).
+3. افتح الملف من الموبايل. لو أندرويد سأل، اسمح بالتثبيت من المتصفح أو مدير الملفات (Install unknown apps).
+4. اضغط تثبيت، وافتح البرنامج.
+5. عشان الحفظ يبقى تلقائي في مجلد `SunplusEditor`، فعّل «السماح بإدارة كل الملفات» لما البرنامج يطلبه. وتقدر تختار مكان الحفظ يدوي لو تحب.
+
+الحد الأدنى Android 6.0.
+
+*Requires Android 6.0 or newer. Download the APK from the latest release, allow installs from your browser or file manager, then install.*
+
+## 🔄 التحديث بدون نسخة جديدة / Updates without a new release
+
+- زر «تحديث ملفات القنوات» جوه التطبيق بينزّل الملفات الجاهزة الجديدة من مجلد [`channel-files`](channel-files) مباشرة. ملف `manifest.json` فيه حجم وبصمة SHA-256 لكل ملف، والتطبيق ما بينزّلش غير الملف اللي اتغيّر ويتأكد من بصمته.
+- ملف [`channel-files/config.json`](channel-files/config.json) بيتحكم في حاجات من السيرفر: قاموس التعريب، ونص شاشة «ما الجديد»، وإشعار التحديث، وترتيب الشاشة الرئيسية. أي تعديل فيه بيوصل للمستخدمين **من غير نسخة جديدة**.
+- لما تنزل نسخة APK جديدة بيظهر للمستخدم شاشة التحديث بنص الإصدار.
+
+*Ready channel files, the Arabization dictionary and the in-app "what's new" text are served from `channel-files/` (`manifest.json`, `config.json`), so most changes reach users without a new APK.*
 
 ## 📸 لقطات الشاشة / Screenshots
 
@@ -324,11 +374,12 @@ Sunplus db15
 - نسخ عربية وإنجليزية، ونسخ مسلم ومسيحي حيث توفر النوعان.
 - تشمل: 90% عربي إصدار 702، NET_1TN_LED_128 + H6MINI، NET_1TN_LED_256، فانيلا COMBO_Vanilla_HSP07L، فانيلا عربي، فانيلا إنجليزي، Vanilla HSP V3 2517 EG/JD، كومبو 4M و8M، Multistream V1/V2/V3/V4، ستار نت سيجا، صن بلص داكي، توين، CHMax ALFA، أوميجا كلاسيك وباور ستار، رويال 999 وستارنت X5 والأشباه، صن بلص معكوس القطبية، PUB V2، DK V2، ستارنت X5، ونسخاً إسلامية ومسيحية إضافية.
 
+### HiSilicon
+
+- تحويل وتعديل ملفات channel_list.xml (وقواعد HiSilicon db) من داخل التطبيق.
+- الملفات الجاهزة لـ HiSilicon وGX قريباً.
+
 ### قريباً
-
-HiSilicon
-
-- بطاقة موجودة كقريباً، ولا يدعم التحرير حالياً.
 
 Device software
 
@@ -437,11 +488,12 @@ Sunplus db15
 - Arabic and English editions, plus Muslim and Christian editions where both exist.
 - Includes 90% Arabic version 702, NET_1TN_LED_128 + H6MINI, NET_1TN_LED_256, Vanilla COMBO_Vanilla_HSP07L, Arabic Vanilla, English Vanilla, Vanilla HSP V3 2517 EG/JD, Combo 4M/8M, Multistream V1/V2/V3/V4, StarNet Sega, Sunplus DAKI, Twin, Ahmed Shoman HSP V1/V2 and DAKI, CHMax ALFA, Omega Classic and Power Star, Royal 999 and StarNet X5 variants, reversed-polarity Sunplus, PUB V2, DK V2, StarNet X5, and additional Muslim/Christian files.
 
+### HiSilicon
+
+- Convert and edit channel_list.xml files (and HiSilicon db files) inside the app.
+- Ready files for HiSilicon and GX are coming soon.
+
 ### Coming soon
-
-HiSilicon
-
-- Home card shown as coming soon; editing is not currently supported.
 
 Device software
 
