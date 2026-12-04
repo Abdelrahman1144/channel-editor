@@ -895,7 +895,7 @@ public class MainActivity extends Activity {
         ctxt.addView(cst);
         ctxt.addView(tv("CHMAX / Hisilicon / GX / db / Sunplus", 12, Theme.MUT, false));
         crow.addView(ctxt, lp(0, -2, 1));
-        crow.addView(new TvView(this, "ALL", Theme.PUR), new LinearLayout.LayoutParams(dp(78), dp(150)));
+        crow.addView(new TvView(this, "CONVERT", Theme.PUR), new LinearLayout.LayoutParams(dp(78), dp(150)));
         View ccard = card(crow);
         ccard.setOnClickListener(v -> pickFile(REQ_CONV_PICK));
         l.addView(ccard);
