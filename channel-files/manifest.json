@@ -869,13 +869,13 @@
       "date": "2026-05-15"
     }
   ],
-  "updated": "2026-12-04",
-  "min_version": 101,
+  "updated": "2026-12-05",
+  "min_version": 102,
   "licensing_enabled": true,
   "trial_days": 15,
-  "apk_version": 101,
-  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v101/SunplusEditor-v101.apk",
-  "apk_sha256": "430a704439c5eb46f022f62bc49ef47da183a6d8c5a8b32f92c4c5963c996e1c",
+  "apk_version": 102,
+  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v102/SunplusEditor-v102.apk",
+  "apk_sha256": "dc04592f23bb8d3bed7e9c798a12853436a6f2dd0cba0e59245ff4b19542bf1b",
   "firmware": [
     {
       "group": "معالج 1506tv / 1506 hv",
@@ -1176,7 +1176,7 @@
       "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/191_TIGER_T5_-PRO_V2.47.bin"
     }
   ],
-  "whats_new": "🔁 المحوّل بقى اسمه CONVERT — حوّل أي صيغة لأي صيغة\n💾 قراءة دمب الفلاش (4 ميجا) وتحويله لملف db15 عادي\n🛰 ضبط الطبق — اختار القمر ومكانك وهيقولك اتجاه الطبق وزاوية ميله\n📡 ملفات قنوات جديدة: سيناتور 9900 Max، رويال 888 Extra\n🧩 كل عناوين الشاشة الرئيسية بتتحدث من السيرفر من غير نسخة جديدة\n🔔 تنبيه أول ما ينزل ملف قنوات جديد\nقم بالتحديث الآن للاستفادة",
+  "whats_new": "ما الجديد في النسخة V.102 ✨\n💾 التحويل بقى بينقل PIDs القنوات — مش هتحتاج بحث بعد التحويل في أغلب الأجهزة\n🛰 دعم Enigma2 — يقرا ملف lamedb ويحوّل منه وليه\n📐 تطويل الأسماء بالعرض — كل الأسماء تطلع بنفس العرض على شاشة الريسيفر\n✍️ خيار تطويل الأسماء تلقائي وقت التحويل\n🎨 ألوان التطبيق وبانر المناسبات من السيرفر (رمضان، العيد) من غير نسخة جديدة\nقم بالتحديث الآن للاستفادة",
   "donation": {
     "title": "سمير رشوان",
     "subtitle": "دعمك يساعدنا",
