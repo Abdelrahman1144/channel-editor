@@ -870,12 +870,12 @@
     }
   ],
   "updated": "2026-12-05",
-  "min_version": 102,
+  "min_version": 103,
   "licensing_enabled": true,
   "trial_days": 15,
-  "apk_version": 102,
-  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v102/SunplusEditor-v102.apk",
-  "apk_sha256": "dc04592f23bb8d3bed7e9c798a12853436a6f2dd0cba0e59245ff4b19542bf1b",
+  "apk_version": 103,
+  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v103/SunplusEditor-v103.apk",
+  "apk_sha256": "1a9af189d9bd949cbb414fe6362ded8fbba2024d8de86582b5abe0801fb35582",
   "firmware": [
     {
       "group": "معالج 1506tv / 1506 hv",
@@ -1176,7 +1176,7 @@
       "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/191_TIGER_T5_-PRO_V2.47.bin"
     }
   ],
-  "whats_new": "ما الجديد في النسخة V.102 ✨\n💾 التحويل بقى بينقل PIDs القنوات — مش هتحتاج بحث بعد التحويل في أغلب الأجهزة\n🛰 دعم Enigma2 — يقرا ملف lamedb ويحوّل منه وليه\n📐 تطويل الأسماء بالعرض — كل الأسماء تطلع بنفس العرض على شاشة الريسيفر\n✍️ خيار تطويل الأسماء تلقائي وقت التحويل\n🎨 ألوان التطبيق وبانر المناسبات من السيرفر (رمضان، العيد) من غير نسخة جديدة\nقم بالتحديث الآن للاستفادة",
+  "whats_new": "ما الجديد في النسخة V.103 ✨\n🐞 إصلاح: ملفات «ابدأ بملف جاهز» اللي من السيرفر بقت تتنزّل وتفتح\n🛠 نفس الإصلاح في «دمج» لما تختار ملف من السيرفر\n📶 محاولة تنزيل تانية أوتوماتيك لو الاتصال قطع\nقم بالتحديث الآن للاستفادة",
   "donation": {
     "title": "سمير رشوان",
     "subtitle": "دعمك يساعدنا",

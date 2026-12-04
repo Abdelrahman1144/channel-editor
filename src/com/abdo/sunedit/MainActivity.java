@@ -1917,10 +1917,20 @@ public class MainActivity extends Activity {
     }
 
     /** A file added on the server: download it once, then open it like any bundled file. */
-    void openServerStarter(org.json.JSONObject e,String name,Dialog dialog) {
-        byte[] bytes=Starters.bytes(this,e);
-        if(bytes==null||bytes.length==0){toast("تعذر تنزيل الملف من السيرفر. جرّب تاني.");return;}
-        openStarterBytes(bytes,name,dialog);
+    void openServerStarter(final org.json.JSONObject e,final String name,final Dialog dialog) {
+        // the download must not run on the UI thread: Android throws NetworkOnMainThreadException there
+        toast("جاري تنزيل "+name+"…");
+        new Thread(()->{
+            final byte[] bytes=Starters.bytes(MainActivity.this,e);
+            final String why=Starters.lastError;
+            runOnUiThread(()->{
+                if(bytes==null||bytes.length==0){
+                    toast("تعذر تنزيل الملف من السيرفر. جرّب تاني."+(why.isEmpty()?"":" ("+why+")"));
+                    return;
+                }
+                openStarterBytes(bytes,name,dialog);
+            });
+        },"starter-dl").start();
     }
 
     void smartTvSheet(final String brand) {
@@ -2448,33 +2458,44 @@ public class MainActivity extends Activity {
             if (fmt == -1) fmt = f;
             else if (fmt != f) { toast("اختَر ملفات من نفس الصيغة."); return; }
         }
-        java.util.List<String> names = new java.util.ArrayList<>();
-        java.util.List<byte[]> blobs = new java.util.ArrayList<>();
-        for (String[] c : chosen) {
-            names.add(c[1]);
-            boolean server = c.length > 2 && "server".equals(c[2]);
-            try {
-                if (server) {
-                    org.json.JSONObject e = null;
-                    org.json.JSONArray srv = Starters.entries();
-                    for (int i = 0; i < srv.length(); i++) {
-                        org.json.JSONObject x = srv.getJSONObject(i);
-                        if (c[0].equals(x.optString("url", ""))) { e = x; break; }
-                    }
-                    byte[] data = e == null ? null : Starters.bytes(this, e);
-                    blobs.add(data == null ? new byte[0] : data);
-                    if (data == null) toast("تعذر تنزيل: " + c[1]);
-                } else {
-                    try (InputStream in = getAssets().open(c[0])) {
+        final int fmtFinal = fmt;
+        toast("جاري تجهيز الملفات…");
+        new Thread(() -> {
+            java.util.List<String> names = new java.util.ArrayList<>();
+            java.util.List<byte[]> blobs = new java.util.ArrayList<>();
+            boolean failed = false;
+            for (String[] c : chosen) {
+                names.add(c[1]);
+                boolean server = c.length > 2 && "server".equals(c[2]);
+                try {
+                    if (server) {
+                        org.json.JSONObject e = null;
+                        org.json.JSONArray srv = Starters.entries();
+                        for (int i = 0; i < srv.length(); i++) {
+                            org.json.JSONObject x = srv.getJSONObject(i);
+                            if (c[0].equals(x.optString("url", ""))) { e = x; break; }
+                        }
+                        byte[] data = e == null ? null : Starters.bytes(MainActivity.this, e);
+                        blobs.add(data == null ? new byte[0] : data);
+                        if (data == null) failed = true;
+                    } else {
+                        java.io.InputStream in = getAssets().open(c[0]);
                         ByteArrayOutputStream out = new ByteArrayOutputStream();
                         byte[] buf = new byte[8192]; int n;
                         while ((n = in.read(buf)) != -1) out.write(buf, 0, n);
+                        in.close();
                         blobs.add(out.toByteArray());
                     }
-                }
-            } catch (Exception e) { blobs.add(new byte[0]); }
-        }
-        finishMerge(fmt, names, blobs);
+                } catch (Exception e) { blobs.add(new byte[0]); failed = true; }
+            }
+            final java.util.List<String> fNames = names;
+            final java.util.List<byte[]> fBlobs = blobs;
+            final boolean fail = failed;
+            runOnUiThread(() -> {
+                if (fail) toast("تعذر تنزيل ملف من السيرفر: " + Starters.lastError);
+                finishMerge(fmtFinal, fNames, fBlobs);
+            });
+        }, "merge-read").start();
     }
 
     void mergeFormatSheet() {
