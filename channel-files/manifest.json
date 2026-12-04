@@ -832,10 +832,10 @@
     }
   ],
   "updated": "2026-12-04",
-  "min_version": 89,
+  "min_version": 90,
   "licensing_enabled": true,
   "trial_days": 15,
-  "apk_version": 89,
+  "apk_version": 90,
   "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v90/SunplusEditor-v90.apk",
   "apk_sha256": "a106c587d87888b177618beac052daf3190826dcf5a111fa302a07574628a896",
   "firmware": [
