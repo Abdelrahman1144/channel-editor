@@ -798,6 +798,15 @@ public class MainActivity extends Activity {
         readyParams.setMargins(dp(10),dp(6),dp(10),dp(12));
         l.addView(ready,readyParams);
         TextView update = pill(ht("buttons", "files_update", "تحديث ملفات القنوات"),false);
+        final String updBase = ht("buttons", "files_update", "تحديث ملفات القنوات");
+        new Thread(() -> {
+            try {
+                org.json.JSONObject cm = FileUpdate.cachedManifest(this);
+                if (cm == null) return;
+                final int n = FileUpdate.outdated(this, cm).size();
+                if (n > 0) runOnUiThread(() -> update.setText("\uD83D\uDD14 " + updBase + " (" + n + " جديد)"));
+            } catch (Throwable ignore) { }
+        }).start();
         update.setOnClickListener(v -> updateFiles());
         LinearLayout.LayoutParams up=new LinearLayout.LayoutParams(-1,-2);up.setMargins(dp(10),0,dp(10),dp(12));l.addView(update,up);
         TextView help = pill(ht("buttons", "receiver_guide", "كيف أعرف نوع ريسيفري"),false);
@@ -904,6 +913,19 @@ public class MainActivity extends Activity {
         View ccard = card(crow);
         ccard.setOnClickListener(v -> pickFile(REQ_CONV_PICK));
         l.addView(ccard);
+        LinearLayout drow = hbox();
+        drow.setPadding(dp(12), dp(12), dp(12), dp(12));
+        LinearLayout dtxt = vbox();
+        dtxt.addView(tv(ht("dish", "title", "ضبط الطبق"), 18, Theme.TXT, true));
+        TextView dst = tv(ht("dish", "sub", "اختار القمر ومكانك وهيقولك اتجاه الطبق"), 13, Theme.GRN, true);
+        dst.setPadding(0, dp(2), 0, dp(4));
+        dtxt.addView(dst);
+        dtxt.addView(tv(ht("dish", "desc", "بوصلة وزاوية ميل • مساعد تقريبي"), 12, Theme.MUT, false));
+        drow.addView(dtxt, lp(0, -2, 1));
+        drow.addView(new TvView(this, ht("dish", "icon", "DISH"), Theme.PUR), new LinearLayout.LayoutParams(dp(78), dp(150)));
+        View dcard = card(drow);
+        dcard.setOnClickListener(v -> startActivity(new android.content.Intent(this, DishActivity.class)));
+        l.addView(dcard);
         l.addView(donationCard());
         l.addView(homeFooter());
         sv.addView(l);
@@ -1955,24 +1977,20 @@ public class MainActivity extends Activity {
     /** "تم التحديث" dialog that says what arrived, not only how many. Scrolls when it is long. */
     /** What changed in this release, listed at the top of the "تم التحديث" dialog. */
     static final String[] WHATS_NEW_BUILTIN = {
-        "\uD83D\uDD00 دمج ملفات القنوات: زر جديد يجمع كذا ملف في ملف واحد بدون تكرار — صن بلص db15 / CHMAX chl / HiSilicon xml.",
-        "\u270F\uFE0F \u062A\u0639\u062F\u064A\u0644 \u0627\u0644\u0646\u0627\u062A\u062C: \u0645\u0646 \u0634\u0627\u0634\u0629 \u0646\u062A\u064A\u062C\u0629 \u0627\u0644\u062F\u0645\u062C \u062A\u0642\u062F\u0631 \u062A\u0641\u062A\u062D \u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0645\u062F\u0645\u062C \u0639\u0644\u0649 \u0637\u0648\u0644 \u0641\u064A \u0627\u0644\u0645\u062D\u0631\u0631 \u0648\u062A\u0639\u062F\u0651\u0644\u0647.",
-        "\uD83C\uDFE0 ترتيب جديد للهوم: صن بلص، توين، CHMAX، GX، HiSilicon xml، HiSilicon db، شاشات ريسيفر داخلي (LG / Samsung)، ملفات الريسيفرات، سوفتوير الأجهزة، الدمج، المحول.",
-        "\u2B06\uFE0F\u2B07\uFE0F السهمين في كل القوائم الطويلة — بيرجّعوك لأول القائمة وآخرها.",
-        "\uD83D\uDDC2\uFE0F تايل HiSilicon db جديد (NSVC) — محرر فقط",
-        "\uD83D\uDCBE علامة واضحة على دامبات الفلاش: نسخة فلاش كاملة، مش ملف قنوات.",
-        "\uD83D\uDCFA ملفات وأيقونات ريسيفرات جديدة (T20/T32 و T38 وغيرهم) — المكتبة بقت 551 ريسيفر.",
-        "\uD83C\uDF10 \u0627\u0644\u062A\u0639\u0631\u064A\u0628 \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A \u0628\u0642\u0649 \u0623\u062F\u0642 \u0648\u0628\u064A\u0634\u0645\u0644 \u0642\u0646\u0648\u0627\u062A \u0623\u0643\u062A\u0631",
-        "\uD83C\uDD95 دايلوج \"تم التحديث\" بيقول كل جديد في النسخة.",
-        "\uD83D\uDD11 تفعيل الجهاز تجريبي"
+        "\uD83D\uDD01 المحوّل بقى اسمه CONVERT — حوّل أي صيغة لأي صيغة",
+        "\uD83D\uDCBE قراءة دمب الفلاش (4 ميجا) وتحويله لملف db15 عادي",
+        "\uD83D\uDEF0 ضبط الطبق — اختار القمر ومكانك وهيقولك اتجاه الطبق وزاوية ميله",
+        "\uD83D\uDCE1 ملفات قنوات جديدة: سيناتور 9900 Max، رويال 888 Extra",
+        "\uD83E\uDDE9 كل عناوين الشاشة الرئيسية بتتحدث من السيرفر من غير نسخة جديدة",
+        "\uD83D\uDD14 تنبيه أول ما ينزل ملف قنوات جديد"
     };
 
     /** Live copy: replaced by config.json when it carries "update.lines". */
     static String[] WHATS_NEW = WHATS_NEW_BUILTIN;
     /** Home tiles: order and visibility from config.json, built-in when absent. */
     static String[] HIDDEN_TILES = new String[0];
-    static String UPDATE_CTA = "قم بالتحديث الان للاستفادة";
-    static String UPDATE_TITLE_TPL = "ما الجديد في النسخه V.{version} \u2728";
+    static String UPDATE_CTA = "قم بالتحديث الآن للاستفادة";
+    static String UPDATE_TITLE_TPL = "ما الجديد في النسخة V.{version} \u2728";
     static String NOTIFY_TITLE_TPL = "اشعار بالجديد V.{version} \u2728";
     static String NOTIFY_HEAD = "اشعار بالجديد";
     /** Block an install below min_version. His answer: keep blocking. Config can change it later. */
