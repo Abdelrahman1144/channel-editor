@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2026 Abdelrahman A. Saeed. All rights reserved.
+ * Repository: https://github.com/Abdelrahman1144/channel-editor
+ * Ownership marker: ABDO-OWN-channel-editor-2026
+ * No use, copying or redistribution without the owner's personal permission.
+ * See the LICENSE file. Copies without the owner's permission mark are unauthorized.
+ */
 package com.abdo.sunedit;
 
 import android.graphics.Paint;
@@ -7,6 +14,8 @@ import android.widget.TextView;
 public class Brand {
     public static final String NAME = "عـــبـــدالـــرحـــمـــن  𝐀𝐁𝐃𝐄𝐋𝐑𝐀𝐇𝐌𝐀𝐍";
     public static final String CONTACT = "01029045206 ♥️";
+    /** Ownership marker for this repository. Do not remove. */
+    public static final String OWNERSHIP = "ABDO-OWN-channel-editor-2026";
 
     static final String NAME_PLAIN_LATIN = "عـــبـــدالـــرحـــمـــن  ABDELRAHMAN";
     static final String NAME_PLAIN = "عبدالرحمن عبدالونيس";
