@@ -9,10 +9,16 @@ No license is granted, express or implied, except as stated below.
 Permitted: viewing this repository, and downloading and installing the
 released app for your own personal, non-commercial use.
 
-Prohibited without prior written permission from the copyright owner:
-copying, modifying, merging, publishing, distributing, sublicensing,
-selling, reverse engineering, or creating derivative works from any part of
-this repository or the app, and re-uploading any part of it elsewhere.
+Prohibited without the owner's personal permission: any use, copying,
+modification, merging, publishing, distribution, sublicensing, sale, reverse
+engineering, or creation of derivative works from any part of this repository
+or the app, and re-uploading any part of it elsewhere.
+
+Permission is shown only by the owner's own permission mark placed inside the
+code. A copy that does not carry that mark is unauthorized use. The source
+files carry a copyright header and an ownership marker
+(ABDO-OWN-channel-editor-2026) that the owner can use to prove the origin of a
+copy.
 
 Anyone who uses any part of this repository in breach of these terms may be
 held legally liable, and the owner reserves the right to take legal action.
