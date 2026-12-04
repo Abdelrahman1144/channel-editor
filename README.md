@@ -535,7 +535,7 @@ Sunplus db15
 
 - Open and edit db15 channel files with the .bin extension, always saving a new copy and leaving the original unchanged.
 - Satellite and transponder management, transponder import, and channel-file matching.
-- Supported families: Vanilla HSP V1, Vanilla HSP V2, Vanilla HSP V3 (2517 EG / JD), DK/OTP V1, DK/OTP Multistream V1/V2/V3, ready Multistream V4 files, Combo 4M, Combo 8M, PUB/EVB Blue Menu V1/V2, PUB V2, DK V2, DAKI db15, NET_1TN_LED_128 + H6MINI, NET_1TN_LED_256, reversed-polarity Sunplus files, and Ahmed Shoman HSP V1/V2 and DAKI files.
+- Supported families: Vanilla HSP V1, Vanilla HSP V2, Vanilla HSP V3 (2517 EG / JD), DK/OTP V1, DK/OTP Multistream V1/V2/V3, ready Multistream V4 files, Combo 4M, Combo 8M, PUB/EVB Blue Menu V1/V2, PUB V2, DK V2, DAKI db15, NET_1TN_LED_128 + H6MINI, NET_1TN_LED_256, reversed-polarity Sunplus files, and additional HSP V1/V2 and DAKI variants.
 - Separate home card.
 
 ### Ready-file library
@@ -543,7 +543,7 @@ Sunplus db15
 - 98 ready receiver files grouped by device or family.
 - 39 internal-screen files: 16 LG and 23 Samsung.
 - Arabic and English editions, plus Muslim and Christian editions where both exist.
-- Includes 90% Arabic version 702, NET_1TN_LED_128 + H6MINI, NET_1TN_LED_256, Vanilla COMBO_Vanilla_HSP07L, Arabic Vanilla, English Vanilla, Vanilla HSP V3 2517 EG/JD, Combo 4M/8M, Multistream V1/V2/V3/V4, StarNet Sega, Sunplus DAKI, Twin, Ahmed Shoman HSP V1/V2 and DAKI, CHMax ALFA, Omega Classic and Power Star, Royal 999 and StarNet X5 variants, reversed-polarity Sunplus, PUB V2, DK V2, StarNet X5, and additional Muslim/Christian files.
+- Includes 90% Arabic version 702, NET_1TN_LED_128 + H6MINI, NET_1TN_LED_256, Vanilla COMBO_Vanilla_HSP07L, Arabic Vanilla, English Vanilla, Vanilla HSP V3 2517 EG/JD, Combo 4M/8M, Multistream V1/V2/V3/V4, StarNet Sega, Sunplus DAKI, Twin, additional HSP V1/V2 and DAKI variants, CHMax ALFA, Omega Classic and Power Star, Royal 999 and StarNet X5 variants, reversed-polarity Sunplus, PUB V2, DK V2, StarNet X5, and additional Muslim/Christian files.
 
 ### HiSilicon
 
