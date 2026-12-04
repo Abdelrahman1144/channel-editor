@@ -20,7 +20,14 @@ public class Detect {
             if(h.contains("GXDatabase"))return "هذا ملف GX (جي إكس). التطبيق لا يستطيع تعديله الآن.";
             return "التطبيق لا يدعم هذا الملف الآن. لم نتأكد من نوع المعالج.";
         }
-        if(prefix(d,"SQLite format 3\0"))return "هذا ملف قاعدة بيانات، وقد يكون لتوين. لم نتأكد من نوع الريسيفر.";
+        if(prefix(d,"SQLite format 3\0")){
+            int f=SqChan.sniff(d);
+            if(f==SqChan.MTK)return "هذا ملف قنوات ميديا تيك (channel.db)، والتطبيق يستطيع فتحه.";
+            if(f==SqChan.KILBY||f==SqChan.LOEWE)return "هذا ملف servicelist لتلفزيون توشيبا، والتطبيق يستطيع فتحه.";
+            if(f==SqChan.PROG)return "هذا ملف قاعدة بيانات توين، والتطبيق يستطيع فتحه.";
+            if(f==SqChan.SRV)return "هذه قاعدة بيانات SRV (سامسونج). افتح ملف سامسونج الأصلي (zip).";
+            return "هذا ملف قاعدة بيانات، لكن نوعه غير معروف لنا. التطبيق لا يعدّله.";
+        }
         if(prefix(d,"DB_0"))return "هذا الملف يشبه ملفات ستارنت كاريوكي التي فحصناها. التطبيق لا يدعمه الآن.";
         if(prefix(d,"0\0IS"))return "هذا الملف يشبه ملفات المنيو الذهبي التي فحصناها. التطبيق لا يدعمه الآن.";
         String scan=new String(d,0,Math.min(d.length,4096),Charset.forName("ISO-8859-1"));

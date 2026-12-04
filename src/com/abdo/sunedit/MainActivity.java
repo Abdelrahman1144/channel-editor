@@ -1,10 +1,3 @@
-/*
- * Copyright (c) 2026 Abdelrahman A. Saeed. All rights reserved.
- * Repository: https://github.com/Abdelrahman1144/channel-editor
- * Ownership marker: ABDO-OWN-channel-editor-2026
- * No use, copying or redistribution without the owner's personal permission.
- * See the LICENSE file. Copies without the owner's permission mark are unauthorized.
- */
 package com.abdo.sunedit;
 
 import android.app.Activity;
@@ -41,8 +34,9 @@ import java.text.SimpleDateFormat;
 import java.util.*;
 
 public class MainActivity extends Activity {
-    static final int REQ_OPEN = 1, REQ_SAVE = 2, REQ_IMPORT = 3, REQ_MATCH = 4, REQ_INSPECT = 5, REQ_GX_SAVE = 6, REQ_LIBRARY_EXPORT = 8, REQ_REPORT_ATTACHMENTS = 12, REQ_FW_SAVE = 20, REQ_CONV_PICK = 21, REQ_CONV_SAVE = 22;
-    byte[] convPending; String convReport;
+    static final int REQ_OPEN = 1, REQ_SAVE = 2, REQ_IMPORT = 3, REQ_MATCH = 4, REQ_INSPECT = 5, REQ_GX_SAVE = 6, REQ_LIBRARY_EXPORT = 8, REQ_REPORT_ATTACHMENTS = 12, REQ_FW_SAVE = 20, REQ_CONV_PICK = 21, REQ_CONV_SAVE = 22, REQ_MERGE_PICK = 23, REQ_MERGE_SAVE = 24;
+    byte[] convPending; String convReport; String convLabel = "sunplus";
+    byte[] mergePending; String mergeReport = ""; String mergeName = ""; String mergeExt = "bin"; int mergeFmt = 0;
     static final String VODAFONE_PACKAGE = "com.emeint.android.myservices";
     static final String INSTAPAY_PACKAGE = "com.egyptianbanks.instapay";
 
@@ -88,6 +82,9 @@ public class MainActivity extends Activity {
         super.onCreate(b);
         setTheme(Theme.dark(this) ? android.R.style.Theme_Material_NoActionBar : android.R.style.Theme_Material_Light_NoActionBar);
         Theme.apply(this);
+        RemoteConfig.load(this);
+        Starters.load(this);
+        Learned.init(this);
         LauncherIcon.sync(this);
         maxLen = getSharedPreferences("s", 0).getInt("maxLen", 32);
         root = new FrameLayout(this);
@@ -109,6 +106,7 @@ public class MainActivity extends Activity {
     /** Set when the manifest says this version is too old; onResume re-shows the blocking screen until he updates. */
     String forceUrl = null;
     String forceNotes = "";
+    int latestVersion = 0;
     AlertDialog forceDialog = null;
 
     /** Silent manifest check on every launch: forced app update, then newer-files nag, then optional newer-APK note. Offline/error = let him in. */
@@ -136,12 +134,33 @@ public class MainActivity extends Activity {
         }, "rcv-check").start();
         Thread t = new Thread(() -> {
             final org.json.JSONObject manifest = FileUpdate.fetchManifest(this);
+            // Licensing / remote-control gate: ban list, stop switch, activation. Fresh manifest wins;
+            // the cached one still applies offline so a ban or a needed activation cannot be dodged by going offline.
+            final org.json.JSONObject gateManifest = manifest != null ? manifest : FileUpdate.cachedManifest(this);
+            final License.Verdict verdict = License.evaluate(this, gateManifest);
+            if (verdict.state == License.BANNED || verdict.state == License.STOPPED || verdict.state == License.NEED_CODE) {
+                runOnUiThread(() -> showGate(verdict));
+                return;
+            }
+            // Fresh trial device: collect the customer profile once (required), then register the device once.
+            if (verdict.state == License.TRIAL) {
+                if (Proxy.hasProfile(this)) {
+                    final org.json.JSONObject m2 = gateManifest;
+                    new Thread(() -> regWithToast(this, m2), "reg").start();
+                } else {
+                    runOnUiThread(this::showProfileDialog);
+                }
+            }
+            licenseOk = true;
+            runOnUiThread(MainActivity.this::checkWhatsNew);
+            DailyCheck.notifyAppUpdateIfNewer(this, manifest);
             if (manifest == null) return;
             final int minVersion = manifest.optInt("min_version", 0);
             final int apkVersion = manifest.optInt("apk_version", 0);
             final String apkUrl = manifest.optString("apk_url", "https://github.com/Abdelrahman1144/channel-editor/releases/latest");
             final String whatsNew = manifest.optString("whats_new", "");
             final String filesNew = manifest.optString("files_whats_new", "");
+            latestVersion = apkVersion;
             int current = 0;
             try { current = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; } catch (Exception ignored) {}
             final int cur = current;
@@ -165,7 +184,7 @@ public class MainActivity extends Activity {
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) return;
                     new Watermark.Builder(this).setTitle("نسخة جديدة من البرنامج")
-                        .setMessage("فيه نسخة أحدث من البرنامج على GitHub. تحب تنزّلها دلوقتي؟" + (whatsNew.isEmpty() ? "" : "\n\nالجديد فيها: " + whatsNew))
+                        .setMessage("فيه نسخة أحدث من البرنامج على GitHub. تحب تنزّلها دلوقتي؟" + (latestVersion > 0 ? "\n\nالنسخة الجديدة: " + latestVersion : "") + (whatsNew.isEmpty() ? "" : "\n\nالجديد فيها: " + whatsNew))
                         .setPositiveButton("حدّث دلوقتي", (d, w) -> openUrl(apkUrl))
                         .setNegativeButton("بعدين", null)
                         .show();
@@ -176,17 +195,192 @@ public class MainActivity extends Activity {
         t.start();
     }
 
+    /** Blocking licensing/remote-control screen. Reappears on resume until resolved. */
+    AlertDialog gateDialog = null;
+    License.Verdict gate = null;
+
+    void showGate(final License.Verdict v) {
+        gate = v;
+        if (isFinishing() || isDestroyed()) return;
+        if (gateDialog != null && gateDialog.isShowing()) return;
+        final boolean needsCode = v.state == License.NEED_CODE;
+        LinearLayout box = vbox();
+        box.setPadding(dp(8), dp(2), dp(8), 0);
+        TextView msg = tv(v.message, 14, Theme.TXT, false);
+        msg.setGravity(Gravity.CENTER);
+        box.addView(msg);
+        TextView dev = tv(License.deviceB32(this), 22, Theme.PUR, true);
+        dev.setGravity(Gravity.CENTER);
+        dev.setTextDirection(View.TEXT_DIRECTION_LTR);
+        dev.setPadding(0, dp(12), 0, dp(2));
+        box.addView(dev);
+        String cName = "سمير رشوان", cPhone = "01060299837";
+        try {
+            org.json.JSONObject m = FileUpdate.cachedManifest(this);
+            if (m != null) {
+                org.json.JSONObject ct = m.optJSONObject("contact");
+                if (ct != null) {
+                    cName = ct.optString("name", cName);
+                    cPhone = ct.optString("phone", cPhone);
+                }
+            }
+        } catch (Exception ignored) {}
+        final String cPhoneF = cPhone;
+        TextView hint = tv("ده رقم جهازك، ابعته لـ" + cName, 11, Theme.MUT, false);
+        hint.setGravity(Gravity.CENTER);
+        box.addView(hint);
+        TextView contact = tv(cName + "\n" + cPhone, 14, Theme.TXT, true);
+        contact.setGravity(Gravity.CENTER);
+        contact.setTextIsSelectable(true);
+        contact.setPadding(0, dp(8), 0, 0);
+        box.addView(contact);
+        TextView devLine2 = tv("المطور: عبدالرحمن عبدالونيس\n01029045206", 12, Theme.MUT, false);
+        devLine2.setGravity(Gravity.CENTER);
+        devLine2.setTextIsSelectable(true);
+        devLine2.setPadding(0, dp(6), 0, 0);
+        box.addView(devLine2);
+        final EditText input = new EditText(this);
+        input.setHint("الصق كود التفعيل هنا");
+        input.setTextDirection(View.TEXT_DIRECTION_LTR);
+        input.setGravity(Gravity.CENTER);
+        input.setTextColor(Theme.TXT);
+        input.setHintTextColor(Theme.MUT);
+        input.setBackground(rr(Theme.BG, 12, Theme.LINE));
+        input.setPadding(dp(10), dp(6), dp(10), dp(6));
+        LinearLayout.LayoutParams ep = lp(-1, -2, 0);
+        ep.topMargin = dp(12);
+        box.addView(input, ep);
+        if (!needsCode) input.setVisibility(View.GONE);
+        String title = v.state == License.BANNED ? "النسخة دي متوقفة" : v.state == License.STOPPED ? "التطبيق متوقف" : "التفعيل مطلوب";
+        Watermark.Builder b = new Watermark.Builder(this);
+        b.setTitle(title);
+        b.setView(box);
+        if (needsCode) b.setPositiveButton("تفعيل", null);
+        b.setNegativeButton("تواصل مع المطور", null);
+        gateDialog = b.show();
+        gateDialog.setCancelable(false);
+        gateDialog.setCanceledOnTouchOutside(false);
+        if (needsCode) gateDialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(x -> {
+            String code = input.getText() == null ? "" : input.getText().toString();
+            if (License.activate(this, code)) {
+                gate = null;
+                gateDialog.dismiss();
+                showActivated(code);
+            } else {
+                input.setError("الكود غلط أو مش لهذا الجهاز");
+            }
+        });
+        gateDialog.getButton(AlertDialog.BUTTON_NEGATIVE).setOnClickListener(x ->
+            openUrl("https://wa.me/" + Wa.number(cPhoneF) + "?text=" + Uri.encode("رقم جهازي: " + License.deviceB32(this))));
+    }
+
+    /** Optional activation entry from the footer: same paste field, but cancelable. */
+    void showActivateDialog() {
+        if (isFinishing() || isDestroyed()) return;
+        LinearLayout box = vbox();
+        box.setPadding(dp(8), dp(2), dp(8), 0);
+        TextView dev = tv(License.deviceB32(this), 22, Theme.PUR, true);
+        dev.setGravity(Gravity.CENTER);
+        dev.setTextDirection(View.TEXT_DIRECTION_LTR);
+        dev.setPadding(0, dp(4), 0, dp(2));
+        box.addView(dev);
+        TextView hint = tv("ده رقم جهازك، ابعته للمطور يديك كود", 11, Theme.MUT, false);
+        hint.setGravity(Gravity.CENTER);
+        box.addView(hint);
+        final EditText input = new EditText(this);
+        input.setHint("الصق كود التفعيل هنا");
+        input.setTextDirection(View.TEXT_DIRECTION_LTR);
+        input.setGravity(Gravity.CENTER);
+        input.setTextColor(Theme.TXT);
+        input.setHintTextColor(Theme.MUT);
+        input.setBackground(rr(Theme.BG, 12, Theme.LINE));
+        input.setPadding(dp(10), dp(6), dp(10), dp(6));
+        LinearLayout.LayoutParams ep = lp(-1, -2, 0);
+        ep.topMargin = dp(12);
+        box.addView(input, ep);
+        Watermark.Builder b = new Watermark.Builder(this);
+        b.setTitle("تفعيل التطبيق");
+        b.setView(box);
+        b.setPositiveButton("تفعيل", null);
+        b.setNegativeButton("إغلاق", null);
+        final AlertDialog d = b.show();
+        d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(x -> {
+            String code = input.getText() == null ? "" : input.getText().toString();
+            if (License.activate(this, code)) {
+                d.dismiss();
+                showActivated(code);
+            } else {
+                input.setError("الكود غلط أو مش لهذا الجهاز");
+            }
+        });
+    }
+
+    /** Success dialog right after a valid code: type, expiry date, days left. */
+    void showActivated(String code) {
+        if (isFinishing() || isDestroyed()) return;
+        char t = License.codeType(code);
+        long exp = License.verify(code, License.deviceBytes(this));
+        String body;
+        if (exp == Long.MAX_VALUE) {
+            body = "النوع: مدى الحياة\nبدون تاريخ انتهاء";
+        } else {
+            long left = Math.max(0, (exp - License.trustedNow(this)) / 86400000L);
+            body = "النوع: " + License.typeName(t) + "\nينتهي: " + License.dateOf(exp) + "\nباقي " + left + " يوم";
+        }
+        new Watermark.Builder(this).setTitle("تم التفعيل بنجاح ✓")
+            .setMessage(body)
+            .setPositiveButton("تمام", null).show();
+    }
+
     /** Blocking screen: only way out is updating the app. Reappears on resume until the new version is installed. */
     void showForceUpdate() {
         if (isFinishing() || isDestroyed()) return;
+        if (!FORCE_UPDATE) { showUpdateScreen(FileUpdate.cachedManifest(this), RemoteConfig.raw()); return; }
         if (forceDialog != null && forceDialog.isShowing()) return;
-        forceDialog = new Watermark.Builder(this).setTitle("لازم تحدّث البرنامج")
-            .setMessage("نسختك قديمة ومابقالها تشتغل. حدّث البرنامج للنسخة الجديدة عشان تكمل." + (forceNotes.isEmpty() ? "" : "\n\nالجديد فيها: " + forceNotes))
-            .setPositiveButton("حدّث الآن", null)
-            .show();
-        forceDialog.setCancelable(false);
-        forceDialog.setCanceledOnTouchOutside(false);
-        forceDialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> openUrl(forceUrl));
+        forceDialog = updateSheet(0, forceUrl, latestVersion);
+    }
+
+    /**
+     * One screen for all three places: the launch gate (mode 0, blocking), the "what is new" dialog
+     * after an update (mode 1) and the manual check (mode 2). Title, features and CTA all come from
+     * config.json, so the wording changes without a build.
+     */
+    AlertDialog updateSheet(int mode, final String url, int nv) {
+        int cur = appVersionCode();
+        boolean newest = mode == 2 && (nv <= 0 || nv <= cur);
+        LinearLayout b = vbox();
+        b.setPadding(dp(20), 0, dp(20), dp(4));
+        b.addView(tv("النسخة الحالية: V." + cur, 14, Theme.TXT, true));
+        TextView nx = tv(newest ? "أنت على آخر نسخة" : "النسخة الجديدة: V." + (nv > 0 ? nv : cur),
+                16, newest ? Theme.GRN : Theme.PUR, true);
+        nx.setPadding(0, dp(6), 0, dp(8));
+        b.addView(nx);
+        if (!newest) {
+            for (String ln : RemoteConfig.arr("update.lines", WHATS_NEW)) {
+                TextView li = tv(ln, 12, Theme.TXT, false);
+                li.setPadding(0, dp(2), 0, dp(2));
+                b.addView(li);
+            }
+            TextView cta = tv(RemoteConfig.s("update.cta", UPDATE_CTA), 13, Theme.PUR, true);
+            cta.setPadding(0, dp(8), 0, dp(2));
+            b.addView(cta);
+        }
+        ScrollView sv = new ScrollView(this);
+        sv.addView(b);
+        String title = mode == 0
+                ? RemoteConfig.title("update.gate_title", "لازم تحدّث البرنامج", nv > 0 ? nv : cur)
+                : "البحث عن تحديث";
+        Watermark.Builder wb = new Watermark.Builder(this);
+        wb.setTitle(title).setView(sv);
+        if (!newest) wb.setPositiveButton(mode == 0 ? "تحديث الآن" : "تحديث الآن", (d, w) -> openUrl(url));
+        if (mode != 0) wb.setNegativeButton("لاحقًا", null);
+        AlertDialog d = wb.show();
+        Watermark.solidCard(d);
+        if (mode == 0) {
+            d.setCancelable(false);
+            d.setCanceledOnTouchOutside(false);
+        }
+        return d;
     }
 
     /** Date the manifest says this asset was last updated, or empty. */
@@ -233,10 +427,85 @@ public class MainActivity extends Activity {
         try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (ActivityNotFoundException ignored) {}
     }
 
+    /** True once the license/remote-control check let this launch through (no ban, no stop, no code needed). */
+    volatile boolean licenseOk = false;
+    /** Shows the "ما الجديد" dialog once per versionCode, including after a manual APK install. */
+    boolean whatsNewShown = false;
+
+    void checkWhatsNew() {
+        if (whatsNewShown || !licenseOk || profileDialogShown || isFinishing() || isDestroyed()) return;
+        int cur = 0;
+        try { cur = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; } catch (Exception ignored) {}
+        if (cur <= 0) return;
+        android.content.SharedPreferences p = getSharedPreferences("ui", 0);
+        if (String.valueOf(cur).equals(p.getString("shown_vc", ""))) return;
+        whatsNewShown = true;
+        p.edit().putString("shown_vc", String.valueOf(cur)).apply();
+        showUpdated(null, null, null);
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
         if (forceUrl != null) showForceUpdate();
+        if (gate != null) showGate(gate);
+        else checkWhatsNew();
+        if (getIntent() != null && getIntent().getBooleanExtra("show_update", false)) {
+            getIntent().removeExtra("show_update");
+            showUpdatePrompt();
+        }
+    }
+
+    @Override
+    protected void onNewIntent(android.content.Intent i) {
+        super.onNewIntent(i);
+        setIntent(i);
+        if (i != null && i.getBooleanExtra("show_update", false)) {
+            i.removeExtra("show_update");
+            showUpdatePrompt();
+        }
+    }
+
+    /** Manual check: fetch the manifest and the config fresh, then show what the new version carries. */
+    void manualUpdateCheck(final TextView b) {
+        final String old = b.getText().toString();
+        b.setEnabled(false);
+        b.setText("جارٍ البحث…");
+        new Thread(new Runnable() {
+            public void run() {
+                final org.json.JSONObject m = FileUpdate.fetchManifest(MainActivity.this);
+                final org.json.JSONObject c = RemoteConfig.fresh(MainActivity.this);
+                runOnUiThread(new Runnable() {
+                    public void run() {
+                        b.setEnabled(true);
+                        b.setText(old);
+                        if (m == null) { toast("تعذّر الاتصال، جرّب تاني"); return; }
+                        showUpdateScreen(m, c);
+                    }
+                });
+            }
+        }, "update-check").start();
+    }
+
+    /** What this version has and what the newest one carries; every line comes from config.json. */
+    void showUpdateScreen(org.json.JSONObject m, org.json.JSONObject c) {
+        int nv = m == null ? 0 : m.optInt("apk_version", 0);
+        String url = m == null ? "https://github.com/Abdelrahman1144/channel-editor/releases/latest"
+                : m.optString("apk_url", "https://github.com/Abdelrahman1144/channel-editor/releases/latest");
+        updateSheet(2, url, nv);
+    }
+
+    /** The update sheet opened by tapping the "تحديث جديد متاح" notification. */
+    void showUpdatePrompt() {
+        org.json.JSONObject m = FileUpdate.cachedManifest(this);
+        final String url = m == null ? "https://github.com/Abdelrahman1144/channel-editor/releases/latest"
+                : m.optString("apk_url", "https://github.com/Abdelrahman1144/channel-editor/releases/latest");
+        int av = m == null ? 0 : m.optInt("apk_version", 0);
+        if (av <= 0) av = latestVersion;
+        new Watermark.Builder(this).setTitle("تحديث جديد متاح")
+            .setMessage("النسخة V." + av + " جاهزة — اضغط للتحديث")
+            .setPositiveButton("حدّث دلوقتي", (d, w) -> openUrl(url))
+            .setNegativeButton("بعدين", null).show();
     }
 
     // ================= UI helpers =================
@@ -276,27 +545,61 @@ public class MainActivity extends Activity {
     }
 
     /** Floating liquid-glass violet arrow (bottom-left) that scrolls a long list to the very top (user 51460529, style 51472442). */
+    android.graphics.drawable.Drawable arrowBg() {
+        android.graphics.drawable.GradientDrawable outer = new android.graphics.drawable.GradientDrawable();
+        outer.setShape(android.graphics.drawable.GradientDrawable.OVAL); outer.setColor(0xFF1E1633);
+        android.graphics.drawable.GradientDrawable mid = new android.graphics.drawable.GradientDrawable();
+        mid.setShape(android.graphics.drawable.GradientDrawable.OVAL); mid.setColor(0xFFFFFFFF);
+        android.graphics.drawable.GradientDrawable in = new android.graphics.drawable.GradientDrawable();
+        in.setShape(android.graphics.drawable.GradientDrawable.OVAL); in.setColor(Theme.PUR | 0xFF000000);
+        android.graphics.drawable.LayerDrawable ld = new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[]{outer, mid, in});
+        ld.setLayerInset(1, dp(2), dp(2), dp(2), dp(2));
+        ld.setLayerInset(2, dp(4), dp(4), dp(4), dp(4));
+        return ld;
+    }
+
+    /** A floating liquid-glass violet arrow button (44dp, ring style). */
+    TextView arrowFab(String glyph) {
+        TextView b = tv(glyph, 22, 0xFFFFFFFF, true);
+        b.setGravity(Gravity.CENTER);
+        b.setBackground(arrowBg());
+        b.setElevation(dp(10));
+        return b;
+    }
+
+    /**
+     * The two floating arrows on a long scrollable list: up at the bottom-left,
+     * down at the bottom-right, each shown only when there is more to reach
+     * (user 56739327: the two arrows must never sit on top of each other).
+     */
     void scrollTopButton(FrameLayout parent, final ScrollView sv) {
-        final TextView up = tv("\u2191", 20, 0xFFFFFFFF, true);
-        up.setGravity(Gravity.CENTER);
-        android.graphics.drawable.GradientDrawable glass = new android.graphics.drawable.GradientDrawable();
-        glass.setShape(android.graphics.drawable.GradientDrawable.OVAL);
-        glass.setColor((Theme.PUR & 0x00FFFFFF) | 0xC8000000);
-        glass.setStroke(dp(1), 0x66FFFFFF);
-        android.graphics.drawable.GradientDrawable sheen = new android.graphics.drawable.GradientDrawable(
-                android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{0x38FFFFFF, 0x00FFFFFF});
-        sheen.setShape(android.graphics.drawable.GradientDrawable.OVAL);
-        up.setBackground(new android.graphics.drawable.LayerDrawable(
-                new android.graphics.drawable.Drawable[]{glass, sheen}));
-        up.setElevation(dp(6));
-        up.setVisibility(View.GONE);
+        final TextView up = arrowFab("\u2191");
+        final TextView dn = arrowFab("\u2193");
         FrameLayout.LayoutParams fp = new FrameLayout.LayoutParams(dp(44), dp(44), Gravity.BOTTOM | Gravity.LEFT);
         fp.leftMargin = dp(14);
         fp.bottomMargin = dp(14);
-        sv.getViewTreeObserver().addOnScrollChangedListener(() -> up.setVisibility(sv.getScrollY() > dp(400) ? View.VISIBLE : View.GONE));
+        FrameLayout.LayoutParams fp2 = new FrameLayout.LayoutParams(dp(44), dp(44), Gravity.BOTTOM | Gravity.RIGHT);
+        fp2.rightMargin = dp(14);
+        fp2.bottomMargin = dp(14);
+        up.setVisibility(View.GONE);
+        dn.setVisibility(View.GONE);
+        final Runnable sync = () -> {
+            int y = sv.getScrollY();
+            android.view.View child = sv.getChildAt(0);
+            int content = child == null ? 0 : child.getHeight();
+            int view = sv.getHeight();
+            up.setVisibility(y > dp(300) ? View.VISIBLE : View.GONE);
+            dn.setVisibility(content - (y + view) > dp(300) ? View.VISIBLE : View.GONE);
+        };
+        sv.getViewTreeObserver().addOnScrollChangedListener(sync::run);
+        sv.getViewTreeObserver().addOnGlobalLayoutListener(sync::run);
         up.setOnClickListener(v -> sv.smoothScrollTo(0, 0));
+        dn.setOnClickListener(v -> {
+            android.view.View child = sv.getChildAt(0);
+            sv.smoothScrollTo(0, child == null ? 0 : Math.max(0, child.getHeight() - sv.getHeight()));
+        });
         parent.addView(up, fp);
+        parent.addView(dn, fp2);
     }
 
     /** Stack a line right-aligned like the Arabic rows, whatever language it starts with (user 51349908). */
@@ -407,16 +710,51 @@ public class MainActivity extends Activity {
         new SunplusChipset(),
         new TwinChipset(),
         new ChmaxChipset(),
-        new TllChipset(),
-        new SamsungTvChipset(),
         new GxChipset(),
         new HisiChipset(),
+        new HisiDbChipset(),
+        new TllChipset(),
+        new SamsungTvChipset(),
         new PlaceholderChipset("rcvfiles", "ملفات الريسيفرات", "تنزيل أحدث ملف قنوات لريسيفرك (تنزيل فقط)"),
         new SoftwareChipset()
     };
+    /** Home order requested by the owner (56796942); HiSilicon xml stays after db until he answers. */
+    static final String[] HOME_ORDER_BUILTIN = {"sunplus", "twin", "chmax", "gx", "hisi", "hisidb", "lgtv", "samsungtv", "rcvfiles", "software"};
+    static String[] HOME_ORDER = HOME_ORDER_BUILTIN;
+    Chipset byId(String id) {
+        for (Chipset c : TYPES) if (id.equals(c.id())) return c;
+        return null;
+    }
     Chipset chipset = TYPES[0];
     int gxIndex() { for (int i = 0; i < TYPES.length; i++) if (TYPES[i] instanceof GxChipset) return i; return 0; }
     int chmaxIndex() { for (int i = 0; i < TYPES.length; i++) if (TYPES[i] instanceof ChmaxChipset) return i; return 0; }
+    static String homeFormats(String id) {
+        switch (id) {
+            case "sunplus": return "BIN (db15)";
+            case "twin": return "DB (SQLite)";
+            case "chmax": return "CHL / QMax / Salik / Ali";
+            case "gx": return "Sdx / GX / QMax / Salik";
+            case "hisi": return "XML (channel_list.xml)";
+            case "hisidb": return "NSVC / DB (SQLite)";
+            case "lgtv": return "TLL (GlobalClone)";
+            case "samsungtv": return "ZIP (Channel_list_T)";
+        }
+        return null;
+    }
+
+    static String[] homeName(String id) {
+        switch (id) {
+            case "sunplus": return new String[]{"صن بلص", "Sunplus"};
+            case "twin": return new String[]{"توين", "Twin"};
+            case "chmax": return new String[]{"سي اتش ماكس", "CHMAX"};
+            case "gx": return new String[]{"جي اكس", "GX"};
+            case "hisi": return new String[]{"هاي سيليكون", "HiSilicon xml"};
+            case "hisidb": return new String[]{"هاي سيليكون", "HiSilicon db"};
+            case "lgtv": return new String[]{"ال جي", "LG"};
+            case "samsungtv": return new String[]{"سامسونج", "Samsung"};
+        }
+        return null;
+    }
     int hisiIndex() { for (int i = 0; i < TYPES.length; i++) if (TYPES[i] instanceof HisiChipset) return i; return 0; }
 
     void showHome() {
@@ -435,6 +773,16 @@ public class MainActivity extends Activity {
         themeLp.gravity = Gravity.LEFT;
         themeBar.addView(themeBtn, themeLp);
         l.addView(themeBar);
+        // manual update check, right under the theme control
+        LinearLayout updBar = hbox();
+        updBar.setPadding(0, dp(6), 0, dp(2));
+        TextView updBtn = pill("\uD83D\uDD0D البحث عن تحديث", false);
+        updBtn.setTextSize(13);
+        updBtn.setPadding(dp(12), dp(7), dp(12), dp(7));
+        updBtn.setOnClickListener(v -> manualUpdateCheck(updBtn));
+        LinearLayout.LayoutParams uLp = new LinearLayout.LayoutParams(-2, -2);
+        updBar.addView(updBtn, uLp);
+        l.addView(updBar);
         TextView t = tv("اختر نوع الريسيفر", 24, Theme.TXT, true);
         t.setGravity(Gravity.CENTER);
         l.addView(t, new LinearLayout.LayoutParams(-1, -2));
@@ -460,26 +808,56 @@ public class MainActivity extends Activity {
         TextView pull=pill("كيف أسحب ملف القنوات؟",false);pull.setOnClickListener(v->pullGuide());
         LinearLayout.LayoutParams pp=new LinearLayout.LayoutParams(-1,-2);pp.setMargins(dp(10),0,dp(10),dp(12));l.addView(pull,pp);
         l.addView(libraryHomeCard());
-        for (int i = 0; i < TYPES.length; i++) {
-            final Chipset cs = TYPES[i];
+        for (int i = 0; i < HOME_ORDER.length; i++) {
+            final Chipset cs = byId(HOME_ORDER[i]);
+            if (cs == null) continue;
+            boolean hiddenTile = false;
+            for (String h : HIDDEN_TILES) if (h.equals(cs.id())) hiddenTile = true;
+            if (hiddenTile) continue;
             if ("lgtv".equals(cs.id())) {
-                TextView smartTitle = tv("شاشة رسيفر داخلي", 18, Theme.TXT, true);
-                smartTitle.setGravity(Gravity.CENTER);
-                smartTitle.setPadding(0, dp(12), 0, dp(8));
-                l.addView(smartTitle);
+                LinearLayout smartRow = hbox();
+                smartRow.setGravity(Gravity.CENTER);
+                smartRow.setPadding(0, dp(12), 0, dp(8));
+                smartRow.addView(new TvView(this, "TV", Theme.PUR), new LinearLayout.LayoutParams(dp(48), dp(34)));
+                TextView smartTitle = tv("شاشات ريسيفر داخلي", 18, Theme.TXT, true);
+                smartTitle.setPadding(dp(10), 0, 0, 0);
+                smartRow.addView(smartTitle);
+                l.addView(smartRow);
             }
             LinearLayout row = hbox();
             row.setPadding(dp(12), dp(12), dp(12), dp(12));
             LinearLayout txt = vbox();
             TextView tt = tv(cs.title(), 18, Theme.TXT, true);
+            {
+                String[] hn = homeName(cs.id());
+                if (hn != null) {
+                    android.text.SpannableStringBuilder sbn = new android.text.SpannableStringBuilder(hn[0]);
+                    if (!hn[1].isEmpty()) {
+                        int st0 = sbn.length() + 1;
+                        sbn.append("  ").append(hn[1]);
+                        sbn.setSpan(new android.text.style.ForegroundColorSpan(Theme.PUR), st0, sbn.length(), 0);
+                    }
+                    tt.setText(sbn);
+                }
+            }
             txt.addView(tt);
             boolean fileCard = "rcvfiles".equals(cs.id());
             TextView st = tv(fileCard ? "تنزيل ملفات" : cs.subtitle(), 13, (cs.active() || fileCard) ? Theme.GRN : Theme.WARN_TXT, true);
             st.setPadding(0, dp(2), 0, dp(4));
             txt.addView(st);
             txt.addView(tv(cs.example(), 12, Theme.MUT, false));
+            String fmts = homeFormats(cs.id());
+            if (fmts != null) {
+                TextView fb = tv(fmts, 12, Theme.PUR, true);
+                fb.setTextDirection(View.TEXT_DIRECTION_LTR);
+                fb.setBackground(rr(Theme.PUR_L, 8, Theme.PUR));
+                fb.setPadding(dp(10), dp(5), dp(10), dp(5));
+                LinearLayout.LayoutParams fbp = new LinearLayout.LayoutParams(-2, -2);
+                fbp.topMargin = dp(8);
+                txt.addView(fb, fbp);
+            }
             row.addView(txt, lp(0, -2, 1));
-            View icon = "lgtv".equals(cs.id()) ? new TvView(this, "LG", Theme.PUR) : "samsungtv".equals(cs.id()) ? new TvView(this, "Samsung", Theme.PUR) : "rcvfiles".equals(cs.id()) ? new ReceiverView(this, Theme.PUR) : new RemoteView(this, i, (cs.active() || fileCard) ? Theme.PUR : Theme.MUT);
+            View icon = "lgtv".equals(cs.id()) ? new TvView(this, "LG", Theme.PUR) : "samsungtv".equals(cs.id()) ? new TvView(this, "Samsung", Theme.PUR) : "rcvfiles".equals(cs.id()) ? new ReceiverView(this, Theme.PUR) : new RemoteView(this, "twin".equals(cs.id()) ? 1 : "chmax".equals(cs.id()) || "gx".equals(cs.id()) || "hisi".equals(cs.id()) || "hisidb".equals(cs.id()) || "software".equals(cs.id()) ? 2 : 0, (cs.active() || fileCard) ? Theme.PUR : Theme.MUT, "sunplus".equals(cs.id()) ? "SUNPLUS" : "twin".equals(cs.id()) ? "TWIN" : "chmax".equals(cs.id()) ? "CHMAX" : "gx".equals(cs.id()) ? "GX" : "hisi".equals(cs.id()) ? "XML" : "hisidb".equals(cs.id()) ? "DB" : "software".equals(cs.id()) ? "SOFT" : "");
             row.addView(icon, new LinearLayout.LayoutParams(dp(78), dp(150)));
             View cd = card(row);
             if (!cs.active() && !fileCard) cd.setAlpha(0.6f);
@@ -494,15 +872,28 @@ public class MainActivity extends Activity {
             });
             l.addView(cd);
         }
+        LinearLayout mrow = hbox();
+        mrow.setPadding(dp(12), dp(12), dp(12), dp(12));
+        LinearLayout mtxt = vbox();
+        mtxt.addView(tv("دمج ملفات القنوات", 18, Theme.TXT, true));
+        TextView mst = tv("اجمع كذا ملف في ملف واحد بدون تكرار", 13, Theme.GRN, true);
+        mst.setPadding(0, dp(2), 0, dp(4));
+        mtxt.addView(mst);
+        mtxt.addView(tv("صن بلص / CHMax / HiSilicon", 12, Theme.MUT, false));
+        mrow.addView(mtxt, lp(0, -2, 1));
+        mrow.addView(new TvView(this, "MIX", Theme.PUR), new LinearLayout.LayoutParams(dp(78), dp(150)));
+        View mcard = card(mrow);
+        mcard.setOnClickListener(v -> mergeSheet());
+        l.addView(mcard);
         LinearLayout crow = hbox();
         crow.setPadding(dp(12), dp(12), dp(12), dp(12));
         LinearLayout ctxt = vbox();
-        TextView ctt = tv("المحول", 18, Theme.TXT, true);
+        TextView ctt = tv("المحول جميع الصيغ", 18, Theme.TXT, true);
         ctxt.addView(ctt);
         TextView cst = tv("حوّل أي صيغة لأي صيغة", 13, Theme.GRN, true);
         cst.setPadding(0, dp(2), 0, dp(4));
         ctxt.addView(cst);
-        ctxt.addView(tv("صن بلص / CHMax / HiSilicon / GX", 12, Theme.MUT, false));
+        ctxt.addView(tv("CHMAX / Hisilicon / GX / db / Sunplus", 12, Theme.MUT, false));
         crow.addView(ctxt, lp(0, -2, 1));
         crow.addView(new TvView(this, "ALL", Theme.PUR), new LinearLayout.LayoutParams(dp(78), dp(150)));
         View ccard = card(crow);
@@ -533,18 +924,19 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams bp = lp(-1, -2, 0);
         bp.setMargins(dp(2), 0, dp(2), dp(10));
         box.setLayoutParams(bp);
-        TextView free = tv("التطبيق مجاني", 18, Theme.TXT, true);
+        // Optional remote override from the cached manifest ("donation": {title, subtitle, note, number}).
+        org.json.JSONObject dnr = null;
+        try { org.json.JSONObject m = FileUpdate.cachedManifest(this); if (m != null) dnr = m.optJSONObject("donation"); } catch (Exception ignored) {}
+        String dTitle = dnr != null ? dnr.optString("title", RemoteConfig.s("support.title", "سمير رشوان")) : RemoteConfig.s("support.title", "سمير رشوان");
+        String dSub = dnr != null ? dnr.optString("subtitle", RemoteConfig.s("support.subtitle", "دعمك يساعدنا")) : RemoteConfig.s("support.subtitle", "دعمك يساعدنا");
+        TextView free = tv(dTitle, 18, Theme.TXT, true);
         free.setGravity(Gravity.CENTER);
         box.addView(free);
-        TextView help = tv("دعمك يساعدنا", 14, Theme.PUR, true);
+        TextView help = tv(dSub, 14, Theme.PUR, true);
         help.setGravity(Gravity.CENTER);
-        help.setPadding(0, dp(5), 0, dp(3));
+        help.setPadding(0, dp(5), 0, dp(6));
         box.addView(help);
-        TextView gift = tv("صدقة عن والدي، الله يعطيه الصحة والعافية", 13, Theme.MUT, false);
-        gift.setGravity(Gravity.CENTER);
-        gift.setPadding(0, 0, 0, dp(8));
-        box.addView(gift);
-        TextView number = tv("01029045206", 15, Theme.TXT, true);
+        TextView number = tv(donationNumber(), 15, Theme.TXT, true);
         number.setTextDirection(View.TEXT_DIRECTION_LTR);
         number.setGravity(Gravity.CENTER);
         number.setPadding(0, 0, 0, dp(10));
@@ -571,10 +963,84 @@ public class MainActivity extends Activity {
         return b;
     }
 
+    /** Donation number: manifest override when present, else the hardcoded one. */
+    String donationNumber() {
+        try {
+            org.json.JSONObject m = FileUpdate.cachedManifest(this);
+            if (m != null) {
+                org.json.JSONObject d = m.optJSONObject("donation");
+                if (d != null) { String n = d.optString("number", ""); if (!n.isEmpty()) return n; }
+            }
+        } catch (Exception ignored) {}
+        return "01060299837";
+    }
+
     void copyDonationNumber() {
         ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-        clipboard.setPrimaryClip(ClipData.newPlainText("Donation number", "01029045206"));
+        clipboard.setPrimaryClip(ClipData.newPlainText("Donation number", donationPayNumber()));
         toast("تم نسخ الرقم");
+    }
+
+    /** What the InstaPay/Vodafone buttons copy: manifest donation.pay_number when set, else the displayed number. */
+    String donationPayNumber() {
+        try {
+            org.json.JSONObject m = FileUpdate.cachedManifest(this);
+            if (m != null) {
+                org.json.JSONObject d = m.optJSONObject("donation");
+                if (d != null) { String n = d.optString("pay_number", ""); if (!n.isEmpty()) return n; }
+            }
+        } catch (Exception ignored) {}
+        return "01029045206";
+    }
+
+    /** Required name + phone on a fresh trial device; feeds the trial registry. */
+    boolean profileDialogShown = false;
+
+    void showProfileDialog() {
+        if (isFinishing() || isDestroyed()) return;
+        if (Proxy.hasProfile(this)) return;
+        profileDialogShown = true;
+        LinearLayout box = vbox();
+        box.setPadding(dp(4), dp(2), dp(4), 0);
+        final EditText name = edit("", "الاسم", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
+        box.addView(name, lp(-1, -2, 0));
+        View gap = new View(this);
+        box.addView(gap, new LinearLayout.LayoutParams(1, dp(8)));
+        final EditText phone = edit("", "رقم الموبايل", InputType.TYPE_CLASS_PHONE);
+        phone.setTextDirection(View.TEXT_DIRECTION_LTR);
+        box.addView(phone, lp(-1, -2, 0));
+        TextView consent = tv("بنستخدم اسمك ورقمك ونوع جهازك وبلدك للتفعيل والدعم بس", 11, Theme.MUT, false);
+        consent.setGravity(Gravity.CENTER);
+        consent.setPadding(0, dp(10), 0, 0);
+        box.addView(consent);
+        Watermark.Builder b = new Watermark.Builder(this);
+        b.setTitle("بياناتك");
+        b.setView(box);
+        b.setPositiveButton("تمام", null);
+        final AlertDialog d = b.show();
+        d.setCancelable(false);
+        d.setCanceledOnTouchOutside(false);
+        d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(x -> {
+            String nm = name.getText() == null ? "" : name.getText().toString().trim();
+            String ph = phone.getText() == null ? "" : phone.getText().toString().trim().replaceAll("[\\s-]", "");
+            if (nm.isEmpty()) { name.setError("اكتب اسمك"); return; }
+            if (ph.length() < 10 || ph.length() > 15 || !ph.matches("\\+?[0-9]+")) { phone.setError("اكتب رقم موبايل صحيح"); return; }
+            Proxy.saveProfile(this, nm, ph);
+            d.dismiss();
+            toast("تمام يا " + nm);
+            final org.json.JSONObject m = FileUpdate.cachedManifest(this);
+            new Thread(() -> regWithToast(this, m), "reg").start();
+        });
+    }
+
+    /** Register in the background, then show the result so a test run tells us what happened. */
+    void regWithToast(final android.content.Context ctx, final org.json.JSONObject m) {
+        final String st = Proxy.registerOnce(ctx, m);
+                runOnUiThread(() -> {
+            if (isFinishing() || isDestroyed()) return;
+            if ("ok".equals(st) || "exists".equals(st)) toast("تم تسجيل الجهاز ✓");
+            else if (!"already".equals(st)) toast("فشل التسجيل (" + st + ") — هيتحاول تاني مع كل فتحة");
+        });
     }
 
     void copyDonationAndOpen(String packageName) {
@@ -881,7 +1347,7 @@ public class MainActivity extends Activity {
 
     void sendReportWhatsApp(String body) {
         if (reportAttachments.isEmpty()) {
-            String url = "https://wa.me/201029045206?text=" + Uri.encode(body);
+            String url = "https://wa.me/" + Wa.number("01029045206") + "?text=" + Uri.encode(body);
             try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }
             catch (Exception e) { toast("تعذّر فتح واتساب"); }
             return;
@@ -932,8 +1398,45 @@ public class MainActivity extends Activity {
         f.addView(contactLine);
         TextView rights = tv("© جميع الحقوق محفوظة", 12, Theme.MUT, false);
         rights.setGravity(Gravity.CENTER);
-        rights.setPadding(0, dp(3), 0, dp(8));
+        rights.setPadding(0, dp(3), 0, dp(2));
         f.addView(rights);
+        String dNote = "صدقة جارية على والداي، الله يعطيهم الصحة والعافية";
+        try {
+            org.json.JSONObject m = FileUpdate.cachedManifest(this);
+            if (m != null) {
+                org.json.JSONObject d = m.optJSONObject("donation");
+                if (d != null) dNote = d.optString("note", dNote);
+            }
+        } catch (Exception ignored) {}
+        if (!dNote.isEmpty()) {
+            TextView gift = tv(dNote, 12, Theme.MUT, false);
+            gift.setGravity(Gravity.CENTER);
+            gift.setPadding(0, 0, 0, dp(8));
+            f.addView(gift);
+        }
+        String sub = License.statusLine(this);
+        if (!sub.isEmpty()) {
+            TextView subLine = tv(sub, 13, Theme.GRN, true);
+            subLine.setGravity(Gravity.CENTER);
+            subLine.setPadding(0, 0, 0, dp(4));
+            f.addView(subLine);
+        }
+        TextView devLine = tv("رقم الجهاز: " + License.deviceB32(this), 12, Theme.MUT, false);
+        devLine.setGravity(Gravity.CENTER);
+        devLine.setPadding(0, 0, 0, dp(8));
+        devLine.setOnClickListener(v -> {
+            ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+            cm.setPrimaryClip(ClipData.newPlainText("Device", License.deviceB32(this)));
+            toast("تم نسخ رقم الجهاز");
+        });
+        f.addView(devLine);
+        TextView act = pill("تفعيل التطبيق", false);
+        act.setTextSize(12);
+        act.setPadding(dp(12), dp(6), dp(12), dp(6));
+        LinearLayout.LayoutParams ap = lp(-2, -2, 0);
+        ap.bottomMargin = dp(6);
+        act.setOnClickListener(v -> showActivateDialog());
+        f.addView(act, ap);
         TextView policy = pill("سياسة الاستخدام", false);
         policy.setTextSize(13);
         policy.setPadding(dp(14), dp(7), dp(14), dp(7));
@@ -953,6 +1456,7 @@ public class MainActivity extends Activity {
         "استخدام التطبيق أو ملفات القنوات استخدامًا خاطئًا يعرّضك للمسؤولية القانونية.",
         "ملفات القنوات والأسماء والشعارات ملك لأصحابها.",
         "التطبيق لا يضمن أن الريسيفر سيقبل الملف الناتج.",
+        "عشان التفعيل والدعم، التطبيق بيسجّل اسمك ورقمك ونوع جهازك وموديله وإصدار أندرويد وبلدك (من الشريحة أو لغة الجهاز). البيانات دي بتتخزن عند المطوّر بس ومش بتتبعت لأي حد تاني.",
         "للتعاون أو لإضافة أي شيء، تواصل مع:"
     };
 
@@ -1239,74 +1743,131 @@ public class MainActivity extends Activity {
         return f.substring(f.lastIndexOf('/')+1);
     }
 
+    /** File browser: bundled files grouped by folder, plus files added on the server. Pull down to reload. */
     void starterSheet() {
         LinearLayout b=vbox();b.setPadding(dp(16),0,dp(16),dp(12));
-        TextView warn=tv("اختَر الملف المطابق للريسيفر، وليس المعالج فقط. قبول الملفات على الجهاز غير مجرّب. نفتح نسخة للعمل، والحفظ في ملف جديد. اسحب لأعلى لرؤية بقية الملفات.",14,Theme.WARN_TXT,false);
+        TextView warn=tv("اختَر الملف المطابق للريسيفر، وليس المعالج فقط. قبول الملفات على الجهاز غير مجرّب. نفتح نسخة للعمل، والحفظ في ملف جديد. اسحب لأسفل من نص الشاشة لتحديث القائمة.",14,Theme.WARN_TXT,false);
         warn.setPadding(0,dp(8),0,dp(12));b.addView(warn);
-        EditText search=new EditText(this);
+        final EditText search=new EditText(this);
         search.setHint("بحث بنوع الريسيفر");
         search.setSingleLine(true);
         search.setBackground(rr(Theme.CARD,12,Theme.LINE));
         search.setPadding(dp(12),dp(10),dp(12),dp(10));
         b.addView(search);
-        final List<TextView> links=new ArrayList<>();final List<String[]> targets=new ArrayList<>();
-        final List<LinearLayout> groupBoxes=new ArrayList<>();final List<String> groupSearch=new ArrayList<>();
+        final LinearLayout rows=vbox();
+        b.addView(rows);
+        final List<org.json.JSONObject> bundled=new ArrayList<>();
         try(InputStream in=getAssets().open("starters/index.json")) {
             ByteArrayOutputStream bytes=new ByteArrayOutputStream();byte[] buf=new byte[8192];int n;
             while((n=in.read(buf))!=-1)bytes.write(buf,0,n);
             org.json.JSONArray entries=new org.json.JSONArray(bytes.toString("UTF-8"));
-            Map<String,List<org.json.JSONObject>> groups=new LinkedHashMap<>();
-            for(int i=0;i<entries.length();i++) {
-                org.json.JSONObject e=entries.getJSONObject(i);String folder=starterGroupTitle(e.getString("folder"));
-                if(!groups.containsKey(folder))groups.put(folder,new ArrayList<>());groups.get(folder).add(e);
-            }
-            for(Map.Entry<String,List<org.json.JSONObject>> group:groups.entrySet()) {
-                LinearLayout groupBox=vbox();
-                View line=new View(this);line.setBackgroundColor(Theme.LINE);
-                LinearLayout.LayoutParams gap=new LinearLayout.LayoutParams(-1,dp(1));gap.topMargin=dp(14);gap.bottomMargin=dp(14);groupBox.addView(line,gap);
-                TextView heading=tv(group.getKey()+" • "+group.getValue().size()+" ملفات",15,Theme.TXT,true);
-                right(heading);
-                groupBox.addView(heading);
-                StringBuilder searchable=new StringBuilder(group.getKey());
-                for(org.json.JSONObject item:group.getValue()) {
-                    String name=item.getString("name");LinearLayout row=vbox();row.setPadding(0,dp(10),0,dp(10));
-                    TextView file=tv(cleanStarterText(name),14,Theme.PUR,true);right(file);row.addView(file);
-                    if(!cleanStarterText(name).equals(name)) {
-                        TextView original=tv("اسم المصدر: "+name,11,Theme.MUT,false);right(original);original.setPadding(0,dp(3),0,0);row.addView(original);
-                    }
-                    String itemDate=manifestDate(item.getString("asset"));if(recentDate(itemDate))addNewBadge(row,itemDate);
-                    groupBox.addView(row);links.add(file);targets.add(new String[]{item.getString("asset"),name});
-                    searchable.append(' ').append(item.optString("folder")).append(' ').append(cleanStarterText(name)).append(' ').append(item.optString("family"));
-                }
-                groupBoxes.add(groupBox);groupSearch.add(searchable.toString().toLowerCase());b.addView(groupBox);
-            }
-        }catch(Exception e){b.addView(tv("تعذر تحميل فهرس الملفات",14,Theme.RED,true));}
+            for(int i=0;i<entries.length();i++)bundled.add(entries.getJSONObject(i));
+        }catch(Exception e){rows.addView(tv("تعذر تحميل فهرس الملفات",14,Theme.RED,true));}
+        int binCount=0,dbCount=0,chlCount=0;
+        for(org.json.JSONObject e:bundled) {
+            String a=e.optString("asset","");
+            if(a.endsWith(".chl"))chlCount++;else if(a.endsWith(".db"))dbCount++;else binCount++;
+        }
+        String sub="اختر من "+binCount+" ملف صن بلص و"+dbCount+" ملفات توين"+(chlCount>0?" و"+chlCount+" ملفات CHMax":"");
+        TextView pending=tv("GX • HiSilicon: ملفات جاهزة قريباً",13,Theme.MUT,false);right(pending);pending.setPadding(0,dp(20),0,dp(16));b.addView(pending);
+        ScrollView scroll=new ScrollView(this);scroll.setFillViewport(false);scroll.setVerticalScrollBarEnabled(true);scroll.setScrollbarFadingEnabled(false);scroll.addView(b,new ScrollView.LayoutParams(-1,-2));
+        final PullRefresh pull=new PullRefresh(this);
+        pull.setContent(scroll);
+        FrameLayout scrollFrame=new FrameLayout(this);
+        scrollFrame.addView(pull,new FrameLayout.LayoutParams(-1,-1));
+        scrollTopButton(scrollFrame,scroll);
+        final Dialog dialog=sheet("ابدأ بملف جاهز",sub,scrollFrame,true,null,null);
+        final Runnable fill=()->fillStarterBrowser(rows,dialog,bundled,search.getText().toString());
+        fill.run();
         search.addTextChangedListener(new TextWatcher() {
             public void beforeTextChanged(CharSequence s,int start,int count,int after){ }
             public void onTextChanged(CharSequence s,int start,int before,int count){ }
-            public void afterTextChanged(Editable e) {
-                String q=e.toString().trim().toLowerCase();
-                for(int i=0;i<groupBoxes.size();i++)groupBoxes.get(i).setVisibility(q.isEmpty()||groupSearch.get(i).contains(q)?View.VISIBLE:View.GONE);
-            }
+            public void afterTextChanged(Editable e){ fill.run(); }
         });
-        TextView pending=tv("GX • HiSilicon: ملفات جاهزة قريباً",13,Theme.MUT,false);right(pending);pending.setPadding(0,dp(20),0,dp(16));b.addView(pending);
-        ScrollView scroll=new ScrollView(this);scroll.setFillViewport(false);scroll.setVerticalScrollBarEnabled(true);scroll.setScrollbarFadingEnabled(false);scroll.addView(b,new ScrollView.LayoutParams(-1,-2));
-        int binCount=0,dbCount=0,chlCount=0;
-        for(String[] target:targets) {
-            if(target[0].endsWith(".chl"))chlCount++;
-            else if(target[0].endsWith(".db"))dbCount++;
-            else binCount++;
+        pull.setOnRefreshListener(done->new Thread(()->{
+            final boolean ok=Starters.refreshNow(MainActivity.this);
+            runOnUiThread(()->{
+                fill.run();
+                done.run();
+                if(!ok)toast("تعذر تحديث القائمة من السيرفر، القائمة المحفوظة ظاهرة.");
+            });
+        },"refresh-starters").start());
+    }
+
+    /** One row per file: server files first, then the bundled ones grouped by folder. Rebuilt on refresh and on search. */
+    void fillStarterBrowser(LinearLayout rows,final Dialog dialog,List<org.json.JSONObject> bundled,String q) {
+        rows.removeAllViews();
+        String query=q==null?"":q.trim().toLowerCase();
+        List<org.json.JSONObject> server=new ArrayList<>();
+        try {
+            org.json.JSONArray srv=Starters.entries();
+            for(int i=0;i<srv.length();i++) {
+                org.json.JSONObject e=srv.getJSONObject(i);
+                if(!e.optString("url","").isEmpty()&&!e.optString("name","").isEmpty())server.add(e);
+            }
+        }catch(Throwable ignored){ }
+        if(!server.isEmpty()) {
+            LinearLayout g=vbox();
+            View line=new View(this);line.setBackgroundColor(Theme.LINE);
+            LinearLayout.LayoutParams gap=new LinearLayout.LayoutParams(-1,dp(1));gap.topMargin=dp(14);gap.bottomMargin=dp(14);g.addView(line,gap);
+            TextView h=tv("من السيرفر • "+server.size()+" ملفات",15,Theme.TXT,true);right(h);g.addView(h);
+            int shownRows=0;
+            for(org.json.JSONObject e:server) {
+                final org.json.JSONObject item=e;
+                String nm=cleanStarterText(e.optString("name",""));
+                if(!query.isEmpty()&&!nm.toLowerCase().contains(query))continue;
+                int ch=e.optInt("channels",0);
+                LinearLayout row=vbox();row.setPadding(0,dp(10),0,dp(10));
+                TextView file=tv(ch>0?nm+"  •  "+ch+" قناة":nm,14,Theme.PUR,true);right(file);row.addView(file);
+                View.OnClickListener click=v->openServerStarter(item,nm,dialog);
+                row.setOnClickListener(click);file.setOnClickListener(click);
+                g.addView(row);shownRows++;
+            }
+            if(shownRows>0)rows.addView(g);
         }
-        String sub="اختر من "+binCount+" ملف صن بلص و"+dbCount+" ملفات توين"+(chlCount>0?" و"+chlCount+" ملفات CHMax":"");
-        FrameLayout scrollFrame=new FrameLayout(this);
-        scrollFrame.addView(scroll,new FrameLayout.LayoutParams(-1,-1));
-        scrollTopButton(scrollFrame,scroll);
-        final Dialog dialog=sheet("ابدأ بملف جاهز",sub,scrollFrame,true,null,null);
-        for(int i=0;i<links.size();i++) {
-            final String[] target=targets.get(i);View.OnClickListener click=v->openStarter(target[0],target[1],dialog);
-            TextView link=links.get(i);link.setOnClickListener(click);
-            ((View)link.getParent()).setOnClickListener(click);
+        Map<String,List<org.json.JSONObject>> groups=new LinkedHashMap<>();
+        for(org.json.JSONObject e:bundled) {
+            String folder=starterGroupTitle(e.optString("folder",""));
+            if(!groups.containsKey(folder))groups.put(folder,new ArrayList<>());
+            groups.get(folder).add(e);
         }
+        for(Map.Entry<String,List<org.json.JSONObject>> group:groups.entrySet()) {
+            List<View> rowViews=new ArrayList<>();
+            StringBuilder searchable=new StringBuilder(group.getKey());
+            for(org.json.JSONObject item:group.getValue()) {
+                String name=item.optString("name","");String shown=cleanStarterText(name);
+                LinearLayout row=vbox();row.setPadding(0,dp(10),0,dp(10));
+                TextView file=tv(shown,14,Theme.PUR,true);right(file);row.addView(file);
+                if(!shown.equals(name)) {
+                    TextView original=tv("اسم المصدر: "+name,11,Theme.MUT,false);right(original);original.setPadding(0,dp(3),0,0);row.addView(original);
+                }
+                String itemDate=manifestDate(item.optString("asset",""));
+                if(recentDate(itemDate))addNewBadge(row,itemDate);
+                final String asset=item.optString("asset","");
+                View.OnClickListener click=v->openStarter(asset,name,dialog);
+                row.setOnClickListener(click);file.setOnClickListener(click);
+                rowViews.add(row);
+                searchable.append(' ').append(item.optString("folder")).append(' ').append(shown).append(' ').append(item.optString("family"));
+            }
+            if(!query.isEmpty()&&!searchable.toString().toLowerCase().contains(query))continue;
+            LinearLayout groupBox=vbox();
+            View line=new View(this);line.setBackgroundColor(Theme.LINE);
+            LinearLayout.LayoutParams gap=new LinearLayout.LayoutParams(-1,dp(1));gap.topMargin=dp(14);gap.bottomMargin=dp(14);groupBox.addView(line,gap);
+            TextView heading=tv(group.getKey()+" • "+group.getValue().size()+" ملفات",15,Theme.TXT,true);
+            right(heading);groupBox.addView(heading);
+            for(View rv:rowViews)groupBox.addView(rv);
+            rows.addView(groupBox);
+        }
+        if(rows.getChildCount()==0) {
+            TextView none=tv("مفيش ملفات مطابقة.",14,Theme.MUT,false);right(none);rows.addView(none);
+        }
+    }
+
+    /** A file added on the server: download it once, then open it like any bundled file. */
+    void openServerStarter(org.json.JSONObject e,String name,Dialog dialog) {
+        byte[] bytes=Starters.bytes(this,e);
+        if(bytes==null||bytes.length==0){toast("تعذر تنزيل الملف من السيرفر. جرّب تاني.");return;}
+        openStarterBytes(bytes,name,dialog);
     }
 
     void smartTvSheet(final String brand) {
@@ -1356,6 +1917,134 @@ public class MainActivity extends Activity {
 
     volatile boolean updating = false;
 
+    /** What is new on this device: the lines to show and how many files there are in total. */
+    static class NewList {
+        int total;
+        /** Each row is {receiver name, "عربي • إسلامي • نايل سات · 2026/12/04"}. */
+        java.util.List<String[]> rows = new java.util.ArrayList<>();
+    }
+
+    /** Receiver files that are new here, newest date first, as "receiver — language/sat — date". */
+    NewList rcvNewList(org.json.JSONObject idx, RcvSync.Diff d, int max) {
+        NewList out = new NewList();
+        if (idx == null || d == null) return out;
+        java.util.List<String[]> tmp = new java.util.ArrayList<>();
+        for (java.util.Iterator<String> it = idx.keys(); it.hasNext(); ) {
+            String rid = it.next();
+            org.json.JSONObject rr = idx.optJSONObject(rid);
+            org.json.JSONArray fs = rr == null ? null : rr.optJSONArray("files");
+            for (int i = 0; fs != null && i < fs.length(); i++) {
+                org.json.JSONObject f = fs.optJSONObject(i);
+                if (f == null) continue;
+                if (!d.newIds.contains(rid + ":" + f.optString("id") + ":" + f.optString("sha"))) continue;
+                String date = f.optString("d");
+                tmp.add(new String[]{date, rr.optString("name"), rcvLabel(f) + " · " + date});
+            }
+        }
+        java.util.Collections.sort(tmp, (a, b) -> b[0].compareTo(a[0]));
+        out.total = tmp.size();
+        for (int i = 0; i < tmp.size() && i < max; i++) out.rows.add(new String[]{tmp.get(i)[1], tmp.get(i)[2]});
+        return out;
+    }
+
+    /** "تم التحديث" dialog that says what arrived, not only how many. Scrolls when it is long. */
+    /** What changed in this release, listed at the top of the "تم التحديث" dialog. */
+    static final String[] WHATS_NEW_BUILTIN = {
+        "\uD83D\uDD00 دمج ملفات القنوات: زر جديد يجمع كذا ملف في ملف واحد بدون تكرار — صن بلص db15 / CHMAX chl / HiSilicon xml.",
+        "\u270F\uFE0F \u062A\u0639\u062F\u064A\u0644 \u0627\u0644\u0646\u0627\u062A\u062C: \u0645\u0646 \u0634\u0627\u0634\u0629 \u0646\u062A\u064A\u062C\u0629 \u0627\u0644\u062F\u0645\u062C \u062A\u0642\u062F\u0631 \u062A\u0641\u062A\u062D \u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0645\u062F\u0645\u062C \u0639\u0644\u0649 \u0637\u0648\u0644 \u0641\u064A \u0627\u0644\u0645\u062D\u0631\u0631 \u0648\u062A\u0639\u062F\u0651\u0644\u0647.",
+        "\uD83C\uDFE0 ترتيب جديد للهوم: صن بلص، توين، CHMAX، GX، HiSilicon xml، HiSilicon db، شاشات ريسيفر داخلي (LG / Samsung)، ملفات الريسيفرات، سوفتوير الأجهزة، الدمج، المحول.",
+        "\u2B06\uFE0F\u2B07\uFE0F السهمين في كل القوائم الطويلة — بيرجّعوك لأول القائمة وآخرها.",
+        "\uD83D\uDDC2\uFE0F تايل HiSilicon db جديد (NSVC) — محرر فقط",
+        "\uD83D\uDCBE علامة واضحة على دامبات الفلاش: نسخة فلاش كاملة، مش ملف قنوات.",
+        "\uD83D\uDCFA ملفات وأيقونات ريسيفرات جديدة (T20/T32 و T38 وغيرهم) — المكتبة بقت 551 ريسيفر.",
+        "\uD83C\uDF10 \u0627\u0644\u062A\u0639\u0631\u064A\u0628 \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A \u0628\u0642\u0649 \u0623\u062F\u0642 \u0648\u0628\u064A\u0634\u0645\u0644 \u0642\u0646\u0648\u0627\u062A \u0623\u0643\u062A\u0631",
+        "\uD83C\uDD95 دايلوج \"تم التحديث\" بيقول كل جديد في النسخة.",
+        "\uD83D\uDD11 تفعيل الجهاز تجريبي"
+    };
+
+    /** Live copy: replaced by config.json when it carries "update.lines". */
+    static String[] WHATS_NEW = WHATS_NEW_BUILTIN;
+    /** Home tiles: order and visibility from config.json, built-in when absent. */
+    static String[] HIDDEN_TILES = new String[0];
+    static String UPDATE_CTA = "قم بالتحديث الان للاستفادة";
+    static String UPDATE_TITLE_TPL = "ما الجديد في النسخه V.{version} \u2728";
+    static String NOTIFY_TITLE_TPL = "اشعار بالجديد V.{version} \u2728";
+    static String NOTIFY_HEAD = "اشعار بالجديد";
+    /** Block an install below min_version. His answer: keep blocking. Config can change it later. */
+    static boolean FORCE_UPDATE = true;
+
+    /** Server-side content, validated per key by RemoteConfig; a bad value keeps the built-in. */
+    static void applyRemote(org.json.JSONObject c) {
+        if (c == null) return;
+        WHATS_NEW = RemoteConfig.arr("update.lines", WHATS_NEW_BUILTIN);
+        HOME_ORDER = RemoteConfig.arr("home.order", HOME_ORDER_BUILTIN);
+        HIDDEN_TILES = RemoteConfig.arr("home.hidden", new String[0]);
+        UPDATE_CTA = RemoteConfig.s("update.cta", UPDATE_CTA);
+        UPDATE_TITLE_TPL = RemoteConfig.s("update.title", UPDATE_TITLE_TPL);
+        NOTIFY_TITLE_TPL = RemoteConfig.s("notify.title", NOTIFY_TITLE_TPL);
+        NOTIFY_HEAD = RemoteConfig.s("notify.head", NOTIFY_HEAD);
+        FORCE_UPDATE = RemoteConfig.b("update.force_update", FORCE_UPDATE);
+    }
+
+    /** Installed versionCode, for the "ما الجديد" dialog title. */
+    int appVersionCode() {
+        try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; } catch (Exception e) { return 0; }
+    }
+
+    void showUpdated(String counts, NewList nl, java.util.List<String> assets) {
+        LinearLayout body = vbox();
+        body.setPadding(dp(22), 0, dp(22), dp(4));
+        for (int i = 0; i < WHATS_NEW.length; i++) {
+            TextView li = tv(WHATS_NEW[i], 12, Theme.TXT, false);
+            li.setPadding(0, dp(2), 0, dp(2));
+            body.addView(li);
+        }
+        TextView go = tv(UPDATE_CTA, 13, Theme.PUR, true);
+        go.setPadding(0, dp(8), 0, dp(2));
+        body.addView(go);
+        if (counts != null && !counts.isEmpty()) {
+            TextView c = tv(counts, 14, Theme.TXT, true);
+            c.setPadding(0, 0, 0, dp(4));
+            body.addView(c);
+        }
+        if (nl != null && !nl.rows.isEmpty()) {
+            TextView h = tv("الجديد:", 13, Theme.MUT, true);
+            h.setPadding(0, dp(8), 0, dp(2));
+            body.addView(h);
+            for (String[] row : nl.rows) {
+                TextView nm = tv(row[0], 13, Theme.TXT, true);
+                nm.setPadding(0, dp(5), 0, 0);
+                body.addView(nm);
+                TextView meta = tv(row[1], 12, Theme.MUT, false);
+                meta.setPadding(0, dp(1), 0, dp(3));
+                body.addView(meta);
+            }
+            if (nl.total > nl.rows.size()) {
+                TextView more = tv("و " + (nl.total - nl.rows.size()) + " ملفات أخرى", 12, Theme.MUT, true);
+                more.setPadding(0, dp(2), 0, dp(2));
+                body.addView(more);
+            }
+            TextView hint = tv("افتح قسم ملفات الريسيفرات علشان تنزّلها.", 12, Theme.MUT, false);
+            hint.setPadding(0, dp(6), 0, 0);
+            body.addView(hint);
+        }
+        if (assets != null && !assets.isEmpty()) {
+            TextView h = tv("ملفات جوّه التطبيق:", 13, Theme.MUT, true);
+            h.setPadding(0, dp(10), 0, dp(2));
+            body.addView(h);
+            int shown = Math.min(6, assets.size());
+            for (int i = 0; i < shown; i++) {
+                TextView row = tv("• " + assets.get(i), 13, Theme.TXT, false);
+                row.setPadding(0, dp(4), 0, dp(4));
+                body.addView(row);
+            }
+            if (assets.size() > shown) body.addView(tv("و " + (assets.size() - shown) + " ملفات أخرى", 12, Theme.MUT, true));
+        }
+        ScrollView sv = new ScrollView(this);
+        sv.addView(body);
+        new Watermark.Builder(this).setTitle(UPDATE_TITLE_TPL.replace("{version}", String.valueOf(appVersionCode()))).setView(sv).setPositiveButton("حسناً", null).show();
+    }
+
     void updateFiles() {
         if (updating) return;
         updating = true;
@@ -1363,19 +2052,25 @@ public class MainActivity extends Activity {
         Thread t = new Thread(() -> {
             final FileUpdate.Result r = FileUpdate.check(this);
             String rxs = "";
+            NewList nl = new NewList();
             try {
                 org.json.JSONObject ridx = RcvSync.fetch(this);
-                if (ridx != null) { RcvSync.Diff rd = RcvSync.diff(this, ridx); RcvSync.commit(this, rd); rxs = RcvSync.summary(rd); }
+                if (ridx != null) {
+                    RcvSync.Diff rd = RcvSync.diff(this, ridx);
+                    nl = rcvNewList(ridx, rd, 5);
+                    RcvSync.commit(this, rd);
+                    rxs = RcvSync.summary(rd);
+                }
             } catch (Exception ignored) { }
             final String rx = rxs;
+            final NewList fnl = nl;
             runOnUiThread(() -> {
                 updating = false;
                 progress.dismiss();
-                if (r.ok && r.updated.isEmpty() && !rx.isEmpty()) { new Watermark.Builder(this).setTitle("تم التحديث").setMessage(rx + "\n\nافتح قسم ملفات الريسيفرات علشان تنزّلها.").setPositiveButton("حسناً", null).show(); return; }
                 if (r.offline) new Watermark.Builder(this).setMessage("تعذّر الاتصال. تأكد من الإنترنت ثم حاول مرة أخرى.").setPositiveButton("حسناً", null).show();
                 else if (!r.ok) new Watermark.Builder(this).setMessage("تعذّر التحديث: " + r.error).setPositiveButton("حسناً", null).show();
-                else if (!r.updated.isEmpty()) new Watermark.Builder(this).setTitle("تم التحديث").setMessage("نزلت " + r.updated.size() + " ملفات جديدة:\n" + android.text.TextUtils.join("\n", r.updated) + (rx.isEmpty() ? "" : "\n\n" + rx)).setPositiveButton("حسناً", null).show();
-                else new Watermark.Builder(this).setMessage("كل الملفات محدّثة، لا يوجد جديد.").setPositiveButton("حسناً", null).show();
+                else if (r.updated.isEmpty() && fnl.total == 0) new Watermark.Builder(this).setMessage("كل الملفات محدّثة، لا يوجد جديد.").setPositiveButton("حسناً", null).show();
+                else showUpdated(rx, fnl, r.updated);
             });
         }, "file-update");
         t.setDaemon(true);
@@ -1386,31 +2081,48 @@ public class MainActivity extends Activity {
         try(InputStream in=FileUpdate.open(this,asset)) {
             ByteArrayOutputStream out=new ByteArrayOutputStream();byte[] buf=new byte[65536];int n;
             while((n=in.read(buf))!=-1)out.write(buf,0,n);
-            byte[] bytes=out.toByteArray();
+            return openStarterBytes(out.toByteArray(),name,dialog);
+        }catch(Exception e){toast("تعذر فتح الملف الجاهز: "+e.getMessage());return false;}
+    }
+
+    boolean openStarterBytes(byte[] bytes,String name,Dialog dialog) {
+        try {
             if(Tll.looksLike(bytes)){
+                Proxy.bump(this, "open.lgtv");
                 java.io.File work=new java.io.File(getCacheDir(),"tll_work.TLL");
                 try(FileOutputStream stream=new FileOutputStream(work)){stream.write(bytes);}
                 Intent intent=new Intent(this,TwinActivity.class);intent.putExtra("path",work.getPath());intent.putExtra("name",name);
                 dialog.dismiss();startActivity(intent);return true;
             }
             if(SamsungZip.looksLike(bytes)){
+                Proxy.bump(this, "open.samsungtv");
                 java.io.File work=new java.io.File(getCacheDir(),"samsung_work.zip");
                 try(FileOutputStream stream=new FileOutputStream(work)){stream.write(bytes);}
                 Intent intent=new Intent(this,TwinActivity.class);intent.putExtra("path",work.getPath());intent.putExtra("name",name);
                 dialog.dismiss();startActivity(intent);return true;
             }
             if(Chmax.looksLike(bytes)){
+                Proxy.bump(this, "open.chmax");
                 java.io.File work=new java.io.File(getCacheDir(),"chmax_work.chl");
                 try(FileOutputStream stream=new FileOutputStream(work)){stream.write(bytes);}
                 Intent intent=new Intent(this,TwinActivity.class);intent.putExtra("path",work.getPath());intent.putExtra("name",name);
                 dialog.dismiss();startActivity(intent);return true;
             }
+            if(HisiNsvc.looksLike(bytes)){
+                Proxy.bump(this, "open.hisidb");
+                java.io.File work=new java.io.File(getCacheDir(),"hisidb_work.nsvc");
+                try(FileOutputStream stream=new FileOutputStream(work)){stream.write(bytes);}
+                Intent intent=new Intent(this,HisiDbActivity.class);intent.putExtra("path",work.getPath());intent.putExtra("name",name);
+                dialog.dismiss();startActivity(intent);return true;
+            }
             if(Detect.prefix(bytes,"SQLite format 3\0")){
+                Proxy.bump(this, "open.twin");
                 java.io.File work=new java.io.File(getCacheDir(),"twin_work.db");
                 try(FileOutputStream stream=new FileOutputStream(work)){stream.write(bytes);}
                 Intent intent=new Intent(this,TwinActivity.class);intent.putExtra("path",work.getPath());intent.putExtra("name",name);
                 dialog.dismiss();startActivity(intent);return true;
             }
+            Proxy.bump(this, "open.sunplus");
             Db fresh=Db.parse(bytes);
             int correctedSatNames=fresh.fixReadyNilesatLabel();
             db=fresh;chipset=TYPES[0];fileName=name;
@@ -1515,6 +2227,7 @@ public class MainActivity extends Activity {
         else if (kind == 1) { out = uni.toChmax(); ext = "chl"; label = "chmax"; }
         else { out = HisXml.write(uni); ext = "xml"; label = "hisilicon"; }
         convPending = out;
+        convLabel = label;
         StringBuilder rep = new StringBuilder();
         rep.append("من ").append(inFmt).append(" إلى ").append(outLabel).append("\n").append(uni.summary());
         for (String n : uni.notes) rep.append("\n- ").append(n);
@@ -1526,6 +2239,283 @@ public class MainActivity extends Activity {
         it.setType("*/*");
         it.putExtra(Intent.EXTRA_TITLE, base + "-" + label + "." + ext);
         startActivityForResult(it, REQ_CONV_SAVE);
+    }
+
+    void showHisiChoice() {
+        LinearLayout body = vbox();
+        body.setPadding(dp(20), dp(8), dp(20), dp(4));
+        body.addView(tv("ملفات HiSilicon نوعين: xml (channel_list) أو db (NSVC). اختَر النوع، أو سيب التطبيق يكتشفه من الملف اللي تختاره.", 14, Theme.MUT, false));
+        final AlertDialog[] dh = new AlertDialog[1];
+        String[] opts = {"ملف xml (channel_list)", "ملف db (NSVC)", "اكتشف النوع تلقائياً"};
+        for (int i = 0; i < opts.length; i++) {
+            final int k = i;
+            TextView o = pill(opts[i], false);
+            o.setOnClickListener(v -> {
+                dh[0].dismiss();
+                chipset = byId(k == 1 ? "hisidb" : "hisi");
+                pickFile(REQ_OPEN);
+            });
+            LinearLayout.LayoutParams op = new LinearLayout.LayoutParams(-1, -2);
+            op.setMargins(0, dp(4), 0, dp(4));
+            body.addView(o, op);
+        }
+        dh[0] = new Watermark.Builder(this).setTitle("HiSilicon").setView(body).setNegativeButton("إلغاء", null).show();
+    }
+
+    // ---------- دمج ملفات القنوات ----------
+    /** Merge entry point: first ask where the files come from, every time. */
+    void mergeSheet() {
+        LinearLayout body = vbox();
+        body.setPadding(dp(20), dp(8), dp(20), dp(4));
+        TextView info = tv("الملفات جاية من فين؟", 14, Theme.MUT, false);
+        info.setPadding(0, 0, 0, dp(10));
+        body.addView(info);
+        final AlertDialog[] dh = new AlertDialog[1];
+        TextView lib = pill("\uD83D\uDCDA  مكتبة الملفات جوه البرنامج", true);
+        TextView ext = pill("\uD83D\uDCF1  من الموبايل (اختار ملفات)", false);
+        lib.setOnClickListener(v -> { dh[0].dismiss(); mergeLibrarySheet(); });
+        ext.setOnClickListener(v -> { dh[0].dismiss(); mergeFormatSheet(); });
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.setMargins(0, dp(4), 0, dp(4));
+        body.addView(lib, lp);
+        body.addView(ext, new LinearLayout.LayoutParams(-1, -2));
+        dh[0] = new Watermark.Builder(this).setTitle("دمج ملفات القنوات").setView(body)
+                .setNegativeButton("إلغاء", null).show();
+    }
+
+    /** Files bundled inside the app: pick two or more of the same format, then merge. */
+    void mergeLibrarySheet() {
+        LinearLayout b = vbox();
+        b.setPadding(dp(16), 0, dp(16), dp(12));
+        b.addView(tv("اختَر ملفين أو أكتر من نفس الصيغة. الملف الناتج بنفس الصيغة.", 13, Theme.MUT, false));
+        final java.util.List<String[]> items = new java.util.ArrayList<>();
+        final java.util.List<TextView> pills = new java.util.ArrayList<>();
+        final java.util.List<Boolean> sel = new java.util.ArrayList<>();
+        try (InputStream in = getAssets().open("starters/index.json")) {
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192]; int n;
+            while ((n = in.read(buf)) != -1) bytes.write(buf, 0, n);
+            org.json.JSONArray entries = new org.json.JSONArray(bytes.toString("UTF-8"));
+            for (int i = 0; i < entries.length(); i++) {
+                org.json.JSONObject e = entries.getJSONObject(i);
+                String asset = e.getString("asset");
+                if (!(asset.endsWith(".bin") || asset.endsWith(".chl") || asset.endsWith(".xml"))) continue;
+                items.add(new String[]{asset, cleanStarterText(e.getString("name")), "asset"});
+            }
+        } catch (Exception e) {
+            b.addView(tv("تعذر تحميل فهرس الملفات", 14, Theme.RED, true));
+        }
+        // files added on the server, merged with the bundled ones
+        try {
+            org.json.JSONArray srv = Starters.entries();
+            for (int i = 0; i < srv.length(); i++) {
+                org.json.JSONObject e = srv.getJSONObject(i);
+                String url = e.optString("url", "");
+                String nm = e.optString("name", "");
+                if (url.isEmpty() || nm.isEmpty()) continue;
+                int ch = e.optInt("channels", 0);
+                items.add(new String[]{url, ch > 0 ? nm + "  •  " + ch + " قناة" : nm, "server"});
+            }
+        } catch (Throwable ignored) { }
+        if (items.isEmpty()) b.addView(tv("مفيش ملفات قابلة للدمج جوه البرنامج.", 13, Theme.MUT, false));
+        for (int i = 0; i < items.size(); i++) {
+            final int idx = i;
+            TextView p = pill(items.get(i)[1], false);
+            p.setOnClickListener(v -> {
+                boolean now = !sel.get(idx);
+                sel.set(idx, now);
+                p.setBackground(rr(now ? Theme.PUR : Theme.CARD, 14, Theme.LINE));
+                p.setTextColor(now ? 0xFFFFFFFF : Theme.TXT);
+            });
+            sel.add(false);
+            pills.add(p);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+            lp.setMargins(0, dp(4), 0, dp(4));
+            b.addView(p, lp);
+        }
+        ScrollView sv = new ScrollView(this);
+        sv.addView(b);
+        final AlertDialog[] dh = new AlertDialog[1];
+        Watermark.Builder wb = new Watermark.Builder(this);
+        wb.setTitle("مكتبة الملفات").setView(sv).setNegativeButton("إلغاء", null)
+          .setPositiveButton("دمج المختار", (d, w) -> {
+              java.util.List<String[]> chosen = new java.util.ArrayList<>();
+              for (int i = 0; i < items.size(); i++) if (sel.get(i)) chosen.add(items.get(i));
+              mergeAssets(chosen);
+          });
+        dh[0] = wb.show();
+    }
+
+    /** Read the chosen in-app files and run the merge. */
+    void mergeAssets(java.util.List<String[]> chosen) {
+        if (chosen.size() < 2) { toast("اختَر ملفين على الأقل."); return; }
+        int fmt = -1;
+        for (String[] c : chosen) {
+            String ref = c[0];
+            int f = ref.endsWith(".chl") ? 1 : ref.endsWith(".xml") ? 2 : 0;
+            if ("server".equals(c.length > 2 ? c[2] : "asset")) {
+                // server entries declare their format; anything unknown is treated as db15
+                f = ref.contains(".chl") ? 1 : ref.contains(".xml") ? 2 : 0;
+            }
+            if (fmt == -1) fmt = f;
+            else if (fmt != f) { toast("اختَر ملفات من نفس الصيغة."); return; }
+        }
+        java.util.List<String> names = new java.util.ArrayList<>();
+        java.util.List<byte[]> blobs = new java.util.ArrayList<>();
+        for (String[] c : chosen) {
+            names.add(c[1]);
+            boolean server = c.length > 2 && "server".equals(c[2]);
+            try {
+                if (server) {
+                    org.json.JSONObject e = null;
+                    org.json.JSONArray srv = Starters.entries();
+                    for (int i = 0; i < srv.length(); i++) {
+                        org.json.JSONObject x = srv.getJSONObject(i);
+                        if (c[0].equals(x.optString("url", ""))) { e = x; break; }
+                    }
+                    byte[] data = e == null ? null : Starters.bytes(this, e);
+                    blobs.add(data == null ? new byte[0] : data);
+                    if (data == null) toast("تعذر تنزيل: " + c[1]);
+                } else {
+                    try (InputStream in = getAssets().open(c[0])) {
+                        ByteArrayOutputStream out = new ByteArrayOutputStream();
+                        byte[] buf = new byte[8192]; int n;
+                        while ((n = in.read(buf)) != -1) out.write(buf, 0, n);
+                        blobs.add(out.toByteArray());
+                    }
+                }
+            } catch (Exception e) { blobs.add(new byte[0]); }
+        }
+        finishMerge(fmt, names, blobs);
+    }
+
+    void mergeFormatSheet() {
+        LinearLayout body = vbox();
+        body.setPadding(dp(20), dp(8), dp(20), dp(4));
+        TextView info = tv("اختَر الصيغة. الملف الناتج بنفس الصيغة، بدون تحويل.", 14, Theme.MUT, false);
+        info.setPadding(0, 0, 0, dp(8));
+        body.addView(info);
+        final AlertDialog[] dh = new AlertDialog[1];
+        String[] names = {"صن بلص  db15  (.bin)", "CHMax  (.chl)", "HiSilicon  (.xml)"};
+        for (int i = 0; i < names.length; i++) {
+            final int f = i;
+            TextView o = pill(names[i], false);
+            o.setOnClickListener(v -> { dh[0].dismiss(); pickMergeFiles(f); });
+            LinearLayout.LayoutParams op = new LinearLayout.LayoutParams(-1, -2);
+            op.setMargins(0, dp(4), 0, dp(4));
+            body.addView(o, op);
+        }
+        TextView h = tv("صيغ مش مدعومة في الدمج", 14, Theme.WARN_TXT, true);
+        h.setPadding(0, dp(12), 0, dp(2));
+        body.addView(h);
+        body.addView(tv("GX .db: أسماء بدون ترددات\nTwin .db و nsvc: يُعدَّلان مباشرة\nمونتاج: بدون قارئ للملف\nLG TLL و Samsung ZIP: بدون كاتب\nدامب الفلاش: مش ملف قنوات", 12, Theme.MUT, false));
+        dh[0] = new Watermark.Builder(this).setTitle("دمج ملفات القنوات").setView(body).setNegativeButton("إلغاء", null).show();
+    }
+
+    void pickMergeFiles(int fmt) {
+        mergeFmt = fmt;
+        Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        i.addCategory(Intent.CATEGORY_OPENABLE);
+        i.setType("*/*");
+        if (fmt == 2) i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"text/xml", "application/xml"});
+        i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+        startActivityForResult(i, REQ_MERGE_PICK);
+    }
+
+    void runMerge(final java.util.List<Uri> uris) {
+        final java.util.List<String> names = new java.util.ArrayList<>();
+        final java.util.List<byte[]> blobs = new java.util.ArrayList<>();
+        for (Uri u : uris) {
+            names.add(nameOf(u));
+            try { blobs.add(readAll(u, 30_000_000)); }
+            catch (Exception e) { blobs.add(new byte[0]); }
+        }
+        finishMerge(mergeFmt, names, blobs);
+    }
+
+    /** Merge already-loaded files (used by both the device picker and the in-app library). */
+    void finishMerge(int fmt, java.util.List<String> names, java.util.List<byte[]> blobs) {
+        mergeFmt = fmt;
+        Merge.Res r = Merge.run(mergeFmt, names, blobs);
+        if (r.kept == 0) {
+            toast("مفيش قنوات اتقرأت من الملفات المختارة. اتأكد إن الصيغة صح.");
+            return;
+        }
+        mergePending = r.out;
+        mergeExt = r.ext;
+        String date = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(new java.util.Date());
+        mergeName = "merged-" + date + "." + r.ext;
+        mergeReport = Merge.report(r, mergeName);
+        Proxy.bump(this, "merge." + r.ext);
+        showMergeResult();
+    }
+
+    /** Open the merged output straight in the editor; it is already built in memory. */
+    void openMerged() {
+        if (mergePending == null) { toast("مفيش ملف ناتج. اعمل دمج الأول."); return; }
+        byte[] raw = mergePending;
+        try {
+            if (mergeFmt == 1) {
+                db = ChmaxDb.from(Chmax.parse(raw));
+                chipset = byId("chmax");
+            } else if (mergeFmt == 2) {
+                chipset = byId("hisi");
+                db = (Db) chipset.parse(raw);
+            } else {
+                db = Db.parse(raw);
+                chipset = byId("sunplus");
+            }
+            fileName = mergeName;
+            sel.clear(); undo.clear(); dirty = false; mode = 0; satFilter = -1; query = "";
+            fScr = 0; fHd = 0; fFav = -1;
+            Proxy.bump(this, "open.merge");
+            showEditor();
+        } catch (Exception e) {
+            toast("تعذر فتح الملف الناتج: " + e.getMessage());
+        }
+    }
+
+    void showMergeResult() {
+        homeShown = false;
+        backStack.push(() -> showHome());
+        root.removeAllViews();
+        ScrollView sv = new ScrollView(this);
+        LinearLayout l = vbox();
+        l.setPadding(dp(14), dp(18), dp(14), dp(24));
+        TextView t = tv("نتيجة الدمج", 22, Theme.TXT, true);
+        t.setGravity(Gravity.CENTER);
+        l.addView(t, new LinearLayout.LayoutParams(-1, -2));
+        TextView body = tv(mergeReport, 14, Theme.TXT, false);
+        body.setLineSpacing(dp(4), 1f);
+        body.setPadding(0, dp(10), 0, dp(10));
+        l.addView(body);
+        TextView save = pill("حفظ الملف المدمج", true);
+        save.setTextSize(17);
+        save.setOnClickListener(v -> {
+            Intent it = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+            it.addCategory(Intent.CATEGORY_OPENABLE);
+            it.setType("*/*");
+            it.putExtra(Intent.EXTRA_TITLE, mergeName);
+            startActivityForResult(it, REQ_MERGE_SAVE);
+        });
+        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(-1, -2);
+        sp.setMargins(0, dp(4), 0, dp(8));
+        l.addView(save, sp);
+        TextView editOut = pill("تعديل الناتج", false);
+        editOut.setTextSize(16);
+        editOut.setOnClickListener(v -> openMerged());
+        LinearLayout.LayoutParams ep = new LinearLayout.LayoutParams(-1, -2);
+        ep.setMargins(0, 0, 0, dp(8));
+        l.addView(editOut, ep);
+        TextView back = pill("رجوع", false);
+        back.setOnClickListener(v -> leaveMainScreen());
+        l.addView(back, new LinearLayout.LayoutParams(-1, -2));
+        TextView note = tv("الملف بيتحفظ كملف جديد، والأصل ما بيتغيرش. الملف الناتج محتاج تجربة على ريسيفر.", 12, Theme.MUT, false);
+        note.setPadding(0, dp(10), 0, 0);
+        l.addView(note);
+        sv.addView(l);
+        root.addView(sv, new FrameLayout.LayoutParams(-1, -1));
+        scrollTopButton(root, sv);
     }
 
     String nameOf(Uri u) {
@@ -1556,6 +2546,19 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
+        if (req == REQ_MERGE_PICK) {
+            final java.util.List<Uri> picked = new java.util.ArrayList<>();
+            if (res == RESULT_OK && data != null) {
+                ClipData clip = data.getClipData();
+                if (clip != null) {
+                    for (int i = 0; i < clip.getItemCount(); i++)
+                        if (clip.getItemAt(i).getUri() != null) picked.add(clip.getItemAt(i).getUri());
+                } else if (data.getData() != null) picked.add(data.getData());
+            }
+            if (picked.isEmpty()) return;
+            runMerge(picked);
+            return;
+        }
         if (req == REQ_REPORT_ATTACHMENTS) {
             reportAttachments.clear();
             if (res == RESULT_OK && data != null) {
@@ -1581,6 +2584,7 @@ public class MainActivity extends Activity {
         Uri u = data.getData();
         try {
             if(req==REQ_GX_SAVE){
+                Proxy.bump(this, "save.gx");
                 byte[] result=gxWork.write();
                 try(OutputStream stream=getContentResolver().openOutputStream(u,"wt")){stream.write(result);}
                 toast("تم حفظ ملف جديد. قبول الريسيفر غير مجرّب");return;
@@ -1599,12 +2603,33 @@ public class MainActivity extends Activity {
                 if (convPending == null) return;
                 byte[] out = convPending; convPending = null;
                 try (OutputStream stream = getContentResolver().openOutputStream(u, "wt")) { stream.write(out); }
+                Proxy.bump(this, "convert." + convLabel);
                 new Watermark.Builder(this).setTitle("تم التحويل").setMessage(convReport).setPositiveButton("حسناً", null).show();
+                return;
+            }
+            if (req == REQ_MERGE_SAVE) {
+                if (mergePending == null) return;
+                byte[] out = mergePending; mergePending = null;
+                try (OutputStream stream = getContentResolver().openOutputStream(u, "wt")) { stream.write(out); }
+                toast("تم حفظ " + mergeName);
+                new Watermark.Builder(this).setTitle("تم الحفظ").setMessage(mergeReport + "\n\n" + mergeName).setPositiveButton("حسناً", null).show();
                 return;
             }
             if (req == REQ_OPEN) {
                 byte[] raw = readAll(u, 30_000_000);
+                if (HisiNsvc.looksLike(raw)) {
+                    Proxy.bump(this, "open.hisidb");
+                    java.io.File f = new java.io.File(getCacheDir(), "hisidb_work.nsvc");
+                    java.io.FileOutputStream fo = new java.io.FileOutputStream(f);
+                    fo.write(raw); fo.close();
+                    Intent it = new Intent(this, HisiDbActivity.class);
+                    it.putExtra("path", f.getPath());
+                    it.putExtra("name", nameOf(u));
+                    startActivity(it);
+                    return;
+                }
                 if (Chmax.looksLike(raw) || Detect.prefix(raw, "CDX\0")) {
+                    Proxy.bump(this, Chmax.looksLike(raw) ? "open.chmax" : "open.gx");
                     Db cd = Chmax.looksLike(raw) ? ChmaxDb.from(Chmax.parse(raw)) : GxDb.parse(raw);
                     db = cd;
                     fileName = nameOf(u);
@@ -1614,6 +2639,7 @@ public class MainActivity extends Activity {
                     return;
                 }
                 if (chipset instanceof TllChipset && Tll.looksLike(raw)) {
+                    Proxy.bump(this, "open.lgtv");
                     java.io.File f = new java.io.File(getCacheDir(), "tll_work.TLL");
                     java.io.FileOutputStream fo = new java.io.FileOutputStream(f);
                     fo.write(raw); fo.close();
@@ -1624,6 +2650,7 @@ public class MainActivity extends Activity {
                     return;
                 }
                 if (chipset instanceof SamsungTvChipset && SamsungZip.looksLike(raw)) {
+                    Proxy.bump(this, "open.samsungtv");
                     java.io.File f = new java.io.File(getCacheDir(), "samsung_work.zip");
                     java.io.FileOutputStream fo = new java.io.FileOutputStream(f);
                     fo.write(raw); fo.close();
@@ -1633,7 +2660,19 @@ public class MainActivity extends Activity {
                     startActivity(it);
                     return;
                 }
+                if (Detect.prefix(raw, "SQLite format 3\0")) {
+                    Proxy.bump(this, "open.sqltv");
+                    java.io.File f = new java.io.File(getCacheDir(), "twin_work.db");
+                    java.io.FileOutputStream fo = new java.io.FileOutputStream(f);
+                    fo.write(raw); fo.close();
+                    Intent it = new Intent(this, TwinActivity.class);
+                    it.putExtra("path", f.getPath());
+                    it.putExtra("name", nameOf(u));
+                    startActivity(it);
+                    return;
+                }
                 if (chipset instanceof TwinChipset && chipset.detect(raw)) {
+                    Proxy.bump(this, "open.twin");
                     java.io.File f = new java.io.File(getCacheDir(), "twin_work.db");
                     java.io.FileOutputStream fo = new java.io.FileOutputStream(f);
                     fo.write(raw); fo.close();
@@ -1644,6 +2683,7 @@ public class MainActivity extends Activity {
                     return;
                 }
                 if (Montage.looksLike(raw)) {
+                    Proxy.bump(this, "open.montage");
                     java.io.File f = new java.io.File(getCacheDir(), "montage_work.bin");
                     java.io.FileOutputStream fo = new java.io.FileOutputStream(f);
                     fo.write(raw); fo.close();
@@ -1657,6 +2697,7 @@ public class MainActivity extends Activity {
                     new Watermark.Builder(this).setTitle("الملف غير مدعوم").setMessage(inspectReport(raw,nameOf(u))).setPositiveButton("حسناً", null).show();
                     return;
                 }
+                Proxy.bump(this, "open." + chipset.id());
                 Db d = (Db) chipset.parse(raw);
                 db = d;
                 fileName = nameOf(u);
@@ -1675,6 +2716,7 @@ public class MainActivity extends Activity {
                 os.flush();
                 os.close();
                 src.delete();
+                Proxy.bump(this, "save.firmware");
                 toast("تم حفظ السوفتوير على جهازك");
                 pendingFwFile = null;
             } else if (req == REQ_LIBRARY_EXPORT) {
@@ -1684,6 +2726,7 @@ public class MainActivity extends Activity {
                 os.write(out);
                 os.flush();
                 os.close();
+                Proxy.bump(this, "save.library");
                 toast("تم تصدير نسخة من ملفك");
                 pendingLibraryExport = null;
             } else if (req == REQ_SAVE) {
@@ -1694,6 +2737,7 @@ public class MainActivity extends Activity {
                 os.close();
                 dirty = false;
                 refresh();
+                Proxy.bump(this, "save.sunplus");
                 toast("تم حفظ الملف الجديد (" + out.length + " بايت)");
                 if (monthly) { monthly = false; scanChecklist(); }
             }
@@ -1876,12 +2920,22 @@ public class MainActivity extends Activity {
         mid.addView(list, new FrameLayout.LayoutParams(-1, -1));
         fab = tv("\u2191", 22, 0xFFFFFFFF, true);
         fab.setGravity(Gravity.CENTER);
-        fab.setBackground(rr(Theme.PUR, 28, 0));
+        fab.setBackground(arrowBg());
+        fab.setElevation(dp(10));
         fab.setOnClickListener(v -> list.smoothScrollToPosition(0));
         FrameLayout.LayoutParams fl = new FrameLayout.LayoutParams(dp(52), dp(52));
         fl.gravity = Gravity.BOTTOM | Gravity.LEFT;
         fl.setMargins(dp(14), 0, 0, dp(14));
         mid.addView(fab, fl);
+        TextView fabDn = tv("\u2193", 22, 0xFFFFFFFF, true);
+        fabDn.setGravity(Gravity.CENTER);
+        fabDn.setBackground(arrowBg());
+        fabDn.setElevation(dp(10));
+        fabDn.setOnClickListener(v -> list.smoothScrollToPosition(Math.max(0, adapter.getCount() + list.getHeaderViewsCount() - 1)));
+        FrameLayout.LayoutParams fl2 = new FrameLayout.LayoutParams(dp(52), dp(52));
+        fl2.gravity = Gravity.BOTTOM | Gravity.RIGHT;
+        fl2.setMargins(0, 0, dp(14), dp(14));
+        mid.addView(fabDn, fl2);
         l.addView(mid, lp(-1, 0, 1));
 
         selBar = hbox();
@@ -2140,7 +3194,7 @@ public class MainActivity extends Activity {
     // ---------- monthly update ----------
     int[] profile() {
         android.content.SharedPreferences p = getSharedPreferences("s", 0);
-        return new int[]{p.getInt("pArab", 1), p.getInt("pKash", 1), p.getInt("pW", Math.min(maxLen, 20)), p.getInt("pSort", 0), p.getInt("pTest", 1), p.getInt("pAdult", 1)};
+        return new int[]{p.getInt("pArab", 1), p.getInt("pKash", 0), p.getInt("pW", Math.min(maxLen, 20)), p.getInt("pSort", 0), p.getInt("pTest", 1), p.getInt("pAdult", 1)};
     }
 
     void saveProfile(int[] v) {
@@ -2268,8 +3322,10 @@ public class MainActivity extends Activity {
             LinearLayout col = vbox();
             col.setPadding(dp(8), 0, dp(8), 0);
             TextView t1 = tv("", 15, Theme.TXT, true);
+            TextView tsat = tv("", 11, Theme.PUR, false);
             TextView t2 = tv("", 11, Theme.MUT, false);
             col.addView(t1);
+            col.addView(tsat);
             col.addView(t2);
             row.addView(col, lp(0, -2, 1));
             TextView ed = tv("\u270E", 20, Theme.PUR, false);
@@ -2280,7 +3336,7 @@ public class MainActivity extends Activity {
             del.setOnClickListener(v -> deleteOne((byte[]) v.getTag()));
             row.addView(ed);
             row.addView(del);
-            h = new Object[]{cb, chip, t1, t2, ed, del, logo};
+            h = new Object[]{cb, chip, t1, t2, ed, del, logo, tsat};
             row.setTag(h);
             row.setLayoutParams(new AbsListView.LayoutParams(-1, -2));
         } else row = (LinearLayout) cv;
@@ -2293,8 +3349,9 @@ public class MainActivity extends Activity {
         ((TextView) h[2]).setText(nm.isEmpty() ? "(بدون اسم)" : nm);
         Logos.into(this, (ImageView) h[6], nm);
         String fav = Db.chFav(c) != 0 ? " | " + Db.favName(Db.chFav(c)) : "";
+        ((TextView) h[7]).setText("\u0627\u0644\u0642\u0645\u0631: " + Arab.clean(db.satOf(c)));
         ((TextView) h[3]).setText((Db.chScr(c) ? "CAS" : "FTA") + " | " + (Db.chHd(c) ? "HD" : "SD") + " | " + (mode == 1 ? "RADIO" : "TV") + fav
-                + "  \u00B7  " + Arab.clean(db.satOf(c)) + " " + db.tpText(c));
+                + "  \u00B7  " + db.tpText(c));
         ((View) h[4]).setTag(c);
         ((View) h[5]).setTag(c);
         row.setBackgroundColor(c == dragItem ? Theme.PUR_L : (i % 2 == 0 ? Theme.CARD : Theme.CARD_ALT));
@@ -2480,8 +3537,12 @@ public class MainActivity extends Activity {
         });
         sheet("تعديل اسم القناة", "الحد الأقصى حوالي 40 حرفاً", b, false, "حفظ", () -> {
             pushUndo();
+            String was = Db.chName(c);
+            String now = fixArabic(e.getText().toString().trim());
+            // every hand edit is a lesson: remember the Latin name and the Arabic he typed for it
+            if (!was.equals(now) && Arab.looksArabic(now) && !Arab.looksArabic(was)) Learned.put(this, was, now);
             List<byte[]> l = indexOf(db.tv, c) >= 0 ? db.tv : db.radio;
-            replaceIn(l, c, db.withChannelName(c, fixArabic(e.getText().toString().trim())));
+            replaceIn(l, c, db.withChannelName(c, now));
             refresh();
             return true;
         });
@@ -2712,8 +3773,9 @@ public class MainActivity extends Activity {
                 if (a != null && !a.equals(Db.chName(c))) cand.add(new Object[]{l, c, a});
             }
         if (cand.isEmpty()) { toast("لا توجد أسماء إنجليزية معروفة في القاموس"); return; }
-        final int[] kw = {Math.min(maxLen, 20)};
-        final boolean[] kon = {true};
+        final int[] kw = {Math.min(maxLen, Math.min(40, RemoteConfig.i("arabize.tatweel_max", 20)))};
+        final boolean[] kon = {RemoteConfig.b("arabize.tatweel_default", Arab.TATWEEL_DEFAULT)};
+        // tatweel is a preview only: the name written to the file is always the plain arabized text
         final java.util.function.Function<String, String> fin = a -> kon[0] ? Tools.kashida(a, kw[0], Math.min(maxLen, 40)) : a;
         final boolean[] ck = new boolean[cand.size()];
         Arrays.fill(ck, true);
@@ -2738,7 +3800,8 @@ public class MainActivity extends Activity {
                 nw.setBackground(rr(Theme.GRN_L, 8, 0));
                 nw.setPadding(dp(8), dp(4), dp(8), dp(4));
                 col.addView(nw);
-                col.addView(tv(Arab.clean(db.satOf(c)) + "  " + db.tpText(c) + "  V:" + (Db.u16(c, 56) & 0x1FFF) + " A:" + (Db.u16(c, 64) & 0x1FFF), 10, Theme.MUT, false));
+                col.addView(tv("\u0627\u0644\u0642\u0645\u0631: " + Arab.clean(db.satOf(c)), 11, Theme.PUR, false));
+                col.addView(tv(db.tpText(c) + "  V:" + (Db.u16(c, 56) & 0x1FFF) + " A:" + (Db.u16(c, 64) & 0x1FFF), 10, Theme.MUT, false));
                 r.addView(col, lp(0, -2, 1));
                 return r;
             }
@@ -2763,7 +3826,7 @@ public class MainActivity extends Activity {
         final TextView kT = pill("", true), kW = pill("", false);
         kT.setTextSize(12); kW.setTextSize(12);
         final Runnable kUp = () -> {
-            kT.setText(kon[0] ? "التطويل: مفعّل" : "التطويل: متوقف");
+            kT.setText(kon[0] ? "التطويل (معاينة): مفعّل" : "التطويل: متوقف");
             kW.setText("العرض: " + kw[0]);
             kW.setVisibility(kon[0] ? View.VISIBLE : View.GONE);
             ad.notifyDataSetChanged();
@@ -2775,14 +3838,14 @@ public class MainActivity extends Activity {
         b.addView(kb);
         kUp.run();
         b.addView(lv, lp(-1, 0, 1));
-        sheet("التعريب التلقائي", "من القاموس المدمج، المطابقة قبل الحفظ", b, true, "تطبيق التعريب على المحدد", () -> {
+        sheet("التعريب التلقائي", "من القاموس المدمج، المطابقة قبل الحفظ • من تعديلاتك: " + Learned.count(), b, true, "تطبيق التعريب على المحدد", () -> {
             pushUndo();
             int n = 0;
             for (int i = 0; i < cand.size(); i++) {
                 if (!ck[i]) continue;
                 @SuppressWarnings("unchecked") List<byte[]> l = (List<byte[]>) cand.get(i)[0];
                 byte[] c = (byte[]) cand.get(i)[1];
-                replaceIn(l, c, db.withChannelName(c, fin.apply((String) cand.get(i)[2])));
+                replaceIn(l, c, db.withChannelName(c, (String) cand.get(i)[2]));
                 n++;
             }
             refresh();
@@ -3570,7 +4633,7 @@ public class MainActivity extends Activity {
     }
 
     void openWhatsApp(String packageName) {
-        String url = "https://wa.me/201029045206";
+        String url = "https://wa.me/" + Wa.number("01029045206");
         Intent view = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
         view.setPackage(packageName);
         try { startActivity(view); return; } catch (Exception ignored) { }
@@ -3587,7 +4650,8 @@ public class MainActivity extends Activity {
             "محرر قنوات الريسيفر (صن بلص db15).\n\n" +
             "الحفظ يكون دائماً في ملف جديد، والأصلي لا يتغيّر. احتفظ بنسخة احتياطية قبل تجربة الملف على الريسيفر.\n\n" +
             "القنوات الجديدة تحتاج مسح (Scan) على الريسيفر نفسه لأن معرّفات الصوت والفيديو (PID) لا تأتي من قوائم الترددات.\n\n" +
-            "الترتيب هنا هو ترتيب السجلات في الملف، وعرض الريسيفر لم يُتحقّق منه على جهاز.", 14, Theme.TXT, false);
+            "الترتيب هنا هو ترتيب السجلات في الملف، وعرض الريسيفر لم يُتحقّق منه على جهاز.\n\n" +
+            "إعدادات السيرفر: " + (RemoteConfig.version().isEmpty() ? "المدمجة" : "نسخة " + RemoteConfig.version()), 14, Theme.TXT, false);
         bx.addView(msg);
         LinearLayout.LayoutParams cp = lp(-1, -2, 0);
         cp.topMargin = dp(14);
@@ -3789,6 +4853,7 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> {
                 btn.setEnabled(true);
                 if (fe != null) { btn.setText("إعادة المحاولة"); toast(fe); return; }
+                Proxy.bump(MainActivity.this, "dl.sw");
                 btn.setText("حفظ على الجهاز");
                 btn.setOnClickListener(v -> saveFirmware(fd, name));
                 saveFirmware(fd, name);
@@ -4013,7 +5078,7 @@ public class MainActivity extends Activity {
 
     static String rcvTag(org.json.JSONObject f) {
         String t = f.optString("tag");
-        if ("flash".equals(t)) return "صورة فلاش كاملة";
+        if ("flash".equals(t)) return "نسخة فلاش كاملة، مش ملف قنوات";
         if ("chip".equals(t)) return "الشريحة قد لا تطابق";
         return "";
     }
@@ -4124,6 +5189,7 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> {
                 btn.setEnabled(true);
                 if (fe != null) { btn.setText("إعادة المحاولة"); toast(fe); return; }
+                Proxy.bump(MainActivity.this, "dl.rcv");
                 btn.setText("حفظ على الجهاز");
                 btn.setOnClickListener(v -> saveFirmware(fd, name));
                 saveFirmware(fd, name);
@@ -4133,4 +5199,4 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() { leaveMainScreen(); }
-                }
+}

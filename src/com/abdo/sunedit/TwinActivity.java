@@ -46,6 +46,9 @@ public class TwinActivity extends Activity {
     BaseAdapter ad;
     TextView info, tabTv, tabRadio;
     String fileName;
+    int fam = SqChan.NONE;
+    AndroidDb adb;
+    List<SqChan.Item> sqItems = new ArrayList<>();
 
     int dp(int v) { return (int) (v * getResources().getDisplayMetrics().density + 0.5f); }
 
@@ -94,7 +97,19 @@ public class TwinActivity extends Activity {
                 montageRaw = probe;
             } else {
                 sq = SQLiteDatabase.openDatabase(work.getPath(), null, SQLiteDatabase.OPEN_READWRITE);
-                sq.rawQuery("select count(*) from program_table", null).close();
+                adb = new AndroidDb();
+                fam = SqChan.detect(adb);
+                if (fam == SqChan.NONE) {
+                    Toast.makeText(this, "هذه قاعدة بيانات، لكن نوعها غير معروف لنا.\nلم نعدّل الملف.", Toast.LENGTH_LONG).show();
+                    finish();
+                    return;
+                }
+                if (fam == SqChan.SRV) {
+                    Toast.makeText(this, "هذه قاعدة بيانات SRV (سامسونج).\nافتح ملف سامسونج الأصلي (zip).", Toast.LENGTH_LONG).show();
+                    finish();
+                    return;
+                }
+                if (fam == SqChan.PROG) sq.rawQuery("select count(*) from program_table", null).close();
             }
         } catch (Exception e) {
             Toast.makeText(this, "تعذر فتح الملف: " + e.getMessage(), Toast.LENGTH_LONG).show();
@@ -108,11 +123,11 @@ public class TwinActivity extends Activity {
         root.setFitsSystemWindows(true);
         root.setPadding(dp(10), dp(14), dp(10), dp(10));
         TextView ttl = new TextView(this);
-        ttl.setText((tll != null ? "LG: " : samsungZip != null ? "Samsung: " : chmax != null ? "CHMax: " : montage != null ? "مونتاج: " : "توين: ") + fileName);
+        ttl.setText((tll != null ? "LG: " : samsungZip != null ? "Samsung: " : chmax != null ? "CHMax: " : montage != null ? "مونتاج: " : SqChan.editable(fam) ? SqChan.label(fam) + ": " : "توين: ") + fileName);
         ttl.setTextSize(18); ttl.setTypeface(Typeface.DEFAULT_BOLD); ttl.setTextColor(Theme.TXT);
         root.addView(ttl);
         TextView warn = new TextView(this);
-        warn.setText(tll != null ? "دعم LG TLL غير مجرّب على شاشة. الملف الأصلي لا يتغيّر، والحفظ بملف جديد." : samsungZip != null ? "دعم Samsung غير مجرّب على شاشة. الملف الأصلي لا يتغيّر، والحفظ بملف جديد." : chmax != null ? "دعم CHMax غير مجرّب على جهاز. الملف الأصلي لا يتغيّر، والحفظ بملف جديد." : montage != null ? "مونتاج: تعديل الاسم والنقل والحذف. الملف الأصلي لا يتغيّر، والحفظ بملف جديد، وقبول الريسيفر غير مجرّب بعد." : "الملف الأصلي لا يتغيّر، والحفظ بملف جديد.");
+        warn.setText(tll != null ? "دعم LG TLL غير مجرّب على شاشة. الملف الأصلي لا يتغيّر، والحفظ بملف جديد." : samsungZip != null ? "دعم Samsung غير مجرّب على شاشة. الملف الأصلي لا يتغيّر، والحفظ بملف جديد." : chmax != null ? "دعم CHMax غير مجرّب على جهاز. الملف الأصلي لا يتغيّر، والحفظ بملف جديد." : montage != null ? "مونتاج: تعديل الاسم والنقل والحذف. الملف الأصلي لا يتغيّر، والحفظ بملف جديد، وقبول الريسيفر غير مجرّب بعد." : SqChan.editable(fam) ? "قاعدة بيانات " + SqChan.label(fam) + ": تعديل الاسم" + (SqChan.canMove(fam) ? " والنقل" : "") + " والحذف. الملف الأصلي لا يتغيّر، والحفظ بملف جديد، وقبول التلفزيون غير مجرّب." : "الملف الأصلي لا يتغيّر، والحفظ بملف جديد.");
         warn.setTextSize(12); warn.setTextColor(Theme.MUT);
         root.addView(warn);
         LinearLayout tabs = new LinearLayout(this);
@@ -188,7 +203,7 @@ public class TwinActivity extends Activity {
             }
         };
         lv.setAdapter(ad);
-        lv.setOnItemClickListener((p, v, i, id) -> { if (tll != null) tllSheet(i); else if (samsungZip != null) samsungSheet(i); else if (chmax != null) chmaxSheet(i); else if (montage != null) montageSheet(i); else rename(i); });
+        lv.setOnItemClickListener((p, v, i, id) -> { if (tll != null) tllSheet(i); else if (samsungZip != null) samsungSheet(i); else if (chmax != null) chmaxSheet(i); else if (montage != null) montageSheet(i); else if (SqChan.editable(fam)) sqSheet(i); else rename(i); });
         root.addView(lv, new LinearLayout.LayoutParams(-1, 0, 1));
         LinearLayout bar = new LinearLayout(this);
         bar.setOrientation(LinearLayout.VERTICAL);
@@ -232,7 +247,7 @@ public class TwinActivity extends Activity {
     }
 
     void load() {
-        rows.clear(); names.clear(); sats.clear(); chRows.clear(); tllRows.clear(); mRows.clear();
+        rows.clear(); names.clear(); sats.clear(); chRows.clear(); tllRows.clear(); mRows.clear(); sqItems.clear();
         if (tll != null) {
             List<Tll.Channel> all = tll.group(radio);
             for (int i = 0; i < all.size(); i++) {
@@ -297,6 +312,21 @@ public class TwinActivity extends Activity {
             ad.notifyDataSetChanged();
             return;
         }
+        if (SqChan.editable(fam)) {
+            List<SqChan.Item> all = SqChan.load(adb, fam, radio);
+            for (int i = 0; i < all.size(); i++) {
+                SqChan.Item it = all.get(i);
+                String n = it.name.isEmpty() ? "قناة بدون اسم" : it.name;
+                if (!query.isEmpty() && !n.toLowerCase().contains(query.toLowerCase())) continue;
+                rows.add(new long[]{i});
+                sqItems.add(it);
+                names.add(n);
+                sats.add(it.sub);
+            }
+            info.setText(SqChan.label(fam) + "  •  " + (radio ? "راديو: " : "تلفزيون: ") + all.size() + " قناة، المعروض " + rows.size() + (dirty ? "  (تعديلات غير محفوظة)" : ""));
+            ad.notifyDataSetChanged();
+            return;
+        }
         Map<Long, String> tpSat = new HashMap<>();
         Cursor c = sq.rawQuery("select t.id, s.name, t.freq, t.sym_rate, t.pol from satellite_transponder_table t left join satellite_table s on s.id=t.sat_id", null);
         while (c.moveToNext()) tpSat.put(c.getLong(0), c.getString(1) + "  " + c.getInt(2) + (c.getInt(4) == 1 ? " H " : " V ") + c.getInt(3));
@@ -351,6 +381,17 @@ public class TwinActivity extends Activity {
             new Watermark.Builder(this).setTitle("تعديل الاسم").setView(e)
                 .setPositiveButton("حفظ", (d, w) -> {
                     chmax.setName(ch, Arab.clean(e.getText().toString()));
+                    dirty = true; load();
+                }).setNegativeButton("إلغاء", null).show();
+            return;
+        }
+        if (SqChan.editable(fam)) {
+            final SqChan.Item it = sqItems.get(i);
+            new Watermark.Builder(this).setTitle("تعديل الاسم").setView(e)
+                .setPositiveButton("حفظ", (d, w) -> {
+                    String nn = Arab.clean(e.getText().toString());
+                    if (nn.isEmpty()) return;
+                    SqChan.rename(adb, fam, it, nn);
                     dirty = true; load();
                 }).setNegativeButton("إلغاء", null).show();
             return;
@@ -479,6 +520,12 @@ public class TwinActivity extends Activity {
     }
 
     void deleteIds(List<Long> ids) {
+        if (SqChan.editable(fam)) {
+            List<SqChan.Item> victims = new ArrayList<>();
+            for (long id : ids) if (id >= 0 && id < sqItems.size()) victims.add(sqItems.get((int) id));
+            SqChan.delete(adb, fam, victims);
+            dirty = true; load(); return;
+        }
         if (samsungZip != null) {
             sq.beginTransaction();
             try { for (long id : ids) { sq.execSQL("delete from SRV where srvId=?", new Object[]{id}); sq.execSQL("delete from SRV_DVB where srvId=?", new Object[]{id}); sq.execSQL("delete from SRV_FAV where srvId=?", new Object[]{id}); sq.execSQL("delete from SRV_EXT_APP where srvId=?", new Object[]{id}); if (hasTable("SRV_GENRE")) sq.execSQL("delete from SRV_GENRE where srvId=?", new Object[]{id}); } sq.setTransactionSuccessful(); }
@@ -527,9 +574,92 @@ public class TwinActivity extends Activity {
             .setPositiveButton("حذف", (d, w) -> deleteIds(Collections.singletonList(id)))
             .setNegativeButton("إلغاء", null).show();
     }
+    void sqSheet(int i) {
+        final int row = i;
+        String[] actions = SqChan.canMove(fam) ? new String[]{"تعديل الاسم", "نقل", "حذف"}
+                : SqChan.canRenumber(fam) ? new String[]{"تعديل الاسم", "تغيير رقم القناة", "حذف"}
+                : new String[]{"تعديل الاسم", "حذف"};
+        new Watermark.Builder(this).setTitle(names.get(i)).setItems(actions, (d, which) -> {
+            if (which == 0) rename(row);
+            else if (which == actions.length - 1) confirmDelete(row);
+            else if (SqChan.canMove(fam)) sqMoveSheet(row);
+            else sqNumberSheet(row);
+        }).show();
+    }
+
+    void sqMoveSheet(int i) {
+        final SqChan.Item it = sqItems.get(i);
+        final EditText e = new EditText(this);
+        e.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        e.setHint("الرقم الجديد");
+        new Watermark.Builder(this).setTitle("نقل القناة").setView(e).setPositiveButton("نقل", (d, w) -> {
+            try {
+                int pos = Integer.parseInt(e.getText().toString().trim()) - 1;
+                SqChan.move(adb, fam, it.id, pos);
+                dirty = true; load();
+            } catch (Exception error) { Toast.makeText(this, "اكتب رقماً صحيحاً", Toast.LENGTH_SHORT).show(); }
+        }).setNegativeButton("إلغاء", null).show();
+    }
+
+    void sqNumberSheet(int i) {
+        final SqChan.Item it = sqItems.get(i);
+        final EditText e = new EditText(this);
+        e.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        e.setHint("رقم القناة");
+        new Watermark.Builder(this).setTitle("تغيير رقم القناة").setView(e).setPositiveButton("حفظ", (d, w) -> {
+            try {
+                int num = Integer.parseInt(e.getText().toString().trim());
+                if (num <= 0) throw new NumberFormatException();
+                SqChan.renumber(adb, fam, it.id, num);
+                dirty = true; load();
+            } catch (Exception error) { Toast.makeText(this, "اكتب رقماً صحيحاً", Toast.LENGTH_SHORT).show(); }
+        }).setNegativeButton("إلغاء", null).show();
+    }
+
+    /** the SQL surface SqChan needs, over the private working copy of the database. */
+    class AndroidDb implements SqChan.Db {
+        public List<String[]> q(String sql) {
+            List<String[]> out = new ArrayList<>();
+            Cursor c = sq.rawQuery(sql, null);
+            try {
+                int n = c.getColumnCount();
+                while (c.moveToNext()) {
+                    String[] r = new String[n];
+                    for (int k = 0; k < n; k++) r[k] = c.isNull(k) ? null : c.getString(k);
+                    out.add(r);
+                }
+            } finally { c.close(); }
+            return out;
+        }
+        public void e(String sql) { sq.execSQL(sql); }
+        public void begin() { sq.beginTransaction(); }
+        public void ok() { sq.setTransactionSuccessful(); }
+        public void end() { sq.endTransaction(); }
+    }
+
     boolean hasTable(String name) { Cursor c = sq.rawQuery("select 1 from sqlite_master where type='table' and name=?", new String[]{name}); boolean ok = c.moveToFirst(); c.close(); return ok; }
 
     void arabizeAll() {
+        if (SqChan.editable(fam)) {
+            List<SqChan.Item> all = new ArrayList<>();
+            all.addAll(SqChan.load(adb, fam, false));
+            all.addAll(SqChan.load(adb, fam, true));
+            int n = 0;
+            adb.begin();
+            try {
+                for (SqChan.Item it : all) {
+                    String nn = Arab.arabize(it.name);
+                    if (nn == null || nn.isEmpty() || nn.equals(it.name)) continue;
+                    SqChan.rename(adb, fam, it, nn);
+                    n++;
+                }
+                adb.ok();
+            } finally { adb.end(); }
+            if (n > 0) dirty = true;
+            Toast.makeText(this, "تم تعريب " + n + " قناة", Toast.LENGTH_SHORT).show();
+            load();
+            return;
+        }
         if (tll != null) { int n = 0; for (Tll.Channel ch : tll.channels) { String o = Tll.name(ch), nn = Arab.arabize(o); if (nn != null && !nn.equals(o)) { Tll.setName(ch, nn); n++; } } if (n > 0) dirty = true; Toast.makeText(this, "تم تعريب " + n + " قناة", Toast.LENGTH_SHORT).show(); load(); return; }
         if (samsungZip != null) {
             List<Object[]> ups = new ArrayList<>(); Cursor c = sq.rawQuery("select srvId, srvName from SRV", null);
@@ -569,6 +699,18 @@ public class TwinActivity extends Activity {
     }
 
     void cleanAll() {
+        if (SqChan.editable(fam)) {
+            final List<SqChan.Item> victims = new ArrayList<>();
+            List<SqChan.Item> all = new ArrayList<>();
+            all.addAll(SqChan.load(adb, fam, false));
+            all.addAll(SqChan.load(adb, fam, true));
+            for (SqChan.Item it : all) if (Arab.isTest(it.name) || Arab.isAdult(it.name)) victims.add(it);
+            if (victims.isEmpty()) { Toast.makeText(this, "لا توجد قنوات اختبار أو للكبار", Toast.LENGTH_SHORT).show(); return; }
+            new Watermark.Builder(this).setMessage("حذف " + victims.size() + " قناة (اختبار وللكبار)؟")
+                .setPositiveButton("حذف", (d, w) -> { SqChan.delete(adb, fam, victims); dirty = true; load(); })
+                .setNegativeButton("إلغاء", null).show();
+            return;
+        }
         if (tll != null) {
             final List<Tll.Channel> victims = new ArrayList<>(); for (Tll.Channel ch : tll.channels) { String n = Tll.name(ch); if (Arab.isTest(n) || Arab.isAdult(n)) victims.add(ch); }
             if (victims.isEmpty()) { Toast.makeText(this, "لا توجد قنوات اختبار أو للكبار", Toast.LENGTH_SHORT).show(); return; }
@@ -649,6 +791,8 @@ public class TwinActivity extends Activity {
             os.write(bytes);
             os.close();
             dirty = false;
+            Proxy.bump(this, tll != null ? "save.lgtv" : samsungZip != null ? "save.samsungtv"
+                    : chmax != null ? "save.chmax" : montage != null ? "save.montage" : "save.twin");
             Toast.makeText(this, "تم حفظ الملف الجديد", Toast.LENGTH_SHORT).show();
             load();
         } catch (Exception e) {

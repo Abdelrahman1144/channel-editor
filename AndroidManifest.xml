@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.abdo.sunedit" android:versionCode="99" android:versionName="99">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.abdo.sunedit" android:versionCode="100" android:versionName="100">
     <queries>
         <package android:name="com.whatsapp"/>
         <package android:name="com.whatsapp.w4b"/>
@@ -16,6 +16,7 @@
             <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
         </activity>
         <activity android:name=".TwinActivity" android:exported="false"/>
+        <activity android:name=".HisiDbActivity" android:exported="false"/>
         <activity-alias android:name=".LauncherLight" android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_light" android:label="محرر القنوات" android:targetActivity=".MainActivity">
             <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
         </activity-alias>
