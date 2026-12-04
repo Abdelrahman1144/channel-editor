@@ -832,6 +832,34 @@
       "name": "samsung_1523.zip",
       "size": 134733,
       "sha256": "5b6e328b38fe1ba5341df58a2ceb64bfe66d4797971ec158defeaa83246bcc15"
+    },
+    {
+      "asset": "starters/senator_9900max_ar_islamic_20261201.bin",
+      "name": "سيناتور 9900 Max عربي إسلامي",
+      "size": 159968,
+      "sha256": "aba9a44f994aeae6e6ebfde3e15e3b261b817c6007ad28fc02ce525ad985b137",
+      "date": "2026-12-01"
+    },
+    {
+      "asset": "starters/senator_9900max_ar_christian_20261201.bin",
+      "name": "سيناتور 9900 Max عربي مسيحي",
+      "size": 156844,
+      "sha256": "13e1e8b996de18e26da22863b6634911bc383b7500b7b1fff00e29499caadfde",
+      "date": "2026-12-01"
+    },
+    {
+      "asset": "starters/senator_9900max_en_islamic_20261201.bin",
+      "name": "سيناتور 9900 Max إنجليزي إسلامي",
+      "size": 162048,
+      "sha256": "4c998a63628f6f7375ebcd0ca0bde484e6490978c6075debf3fe0446bf7b197a",
+      "date": "2026-12-01"
+    },
+    {
+      "asset": "starters/senator_9900max_en_christian_20261201.bin",
+      "name": "سيناتور 9900 Max إنجليزي مسيحي",
+      "size": 155000,
+      "sha256": "a75fe16b93732ecd5cf583bf434cef46e50fd35d383e8a8948baa7f6c3ddcf63",
+      "date": "2026-12-01"
     }
   ],
   "updated": "2026-12-04",
@@ -1165,5 +1193,6 @@
   ],
   "banned_phones": [
     "01033460509"
-  ]
+  ],
+  "files_whats_new": "ملفات سيناتور 9900 Max الجديدة: عربي إسلامي، عربي مسيحي، إنجليزي إسلامي، إنجليزي مسيحي"
 }
