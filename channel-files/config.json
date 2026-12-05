@@ -1,5 +1,5 @@
 {
- "version": "4",
+ "version": "5",
  "updated": "2026-12-05",
  "arabize": {
   "tatweel_default": false,
@@ -113,14 +113,16 @@
     "sub": "اجمع كذا ملف في ملف واحد بدون تكرار",
     "desc": "صن بلص / CHMax / HiSilicon",
     "icon": "MIX",
-    "icon_url": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/icons/icon_merge.png"
+    "icon_url": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/icons/icon_merge.png",
+    "icon_url_light": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/icons/light/icon_merge.png"
    },
    "convert": {
     "title": "المحول جميع الصيغ",
     "sub": "حوّل أي صيغة لأي صيغة",
     "desc": "CHMAX / Hisilicon / GX / db / Sunplus",
     "icon": "CONVERT",
-    "icon_url": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/icons/icon_convert.png"
+    "icon_url": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/icons/icon_convert.png",
+    "icon_url_light": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/icons/light/icon_convert.png"
    },
    "chipsets": {
     "sunplus": {
@@ -152,13 +154,16 @@
     }
    },
    "rcvfiles": {
-    "icon_url": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/icons/icon_settop.png"
+    "icon_url": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/icons/icon_settop.png",
+    "icon_url_light": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/icons/light/icon_settop.png"
    },
    "tree": {
-    "icon_url": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/icons/icon_tree.png"
+    "icon_url": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/icons/icon_tree.png",
+    "icon_url_light": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/icons/light/icon_tree.png"
    },
    "dish": {
-    "icon_url": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/icons/icon_dish.png"
+    "icon_url": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/icons/icon_dish.png",
+    "icon_url_light": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/icons/light/icon_dish.png"
    }
   }
  },
