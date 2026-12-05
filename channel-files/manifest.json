@@ -1,7 +1,8 @@
 {
   "banned_devices": [
     "VSKUYWJF",
-    "VSKU-YWJF"
+    "VSKU-YWJF",
+    "TEST-CODE"
   ],
   "base": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/",
   "files": [
