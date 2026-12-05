@@ -1,188 +1,229 @@
 {
-  "version": "3",
-  "updated": "2026-12-04",
-  "arabize": {
-    "tatweel_default": false,
-    "tatweel_max": 40,
-    "words": {
-      "fath": "الفتح",
-      "fate": "الفتح",
-      "fatih": "الفتح",
-      "fatah": "الفتح",
-      "rahma": "الرحمة",
-      "rahmah": "الرحمة",
-      "rahman": "الرحمن",
-      "resala": "الرسالة",
-      "risala": "الرسالة",
-      "risalah": "الرسالة",
-      "resalah": "الرسالة",
-      "sharjah": "الشارقة",
-      "sharja": "الشارقة",
-      "sharqa": "الشارقة",
-      "azhari": "الأزهري",
-      "azhar": "الأزهر",
-      "sonna": "سنة",
-      "sunna": "سنة",
-      "sunnah": "سنة",
-      "sonnah": "سنة",
-      "nas": "الناس",
-      "hikma": "حكمة",
-      "hikmah": "حكمة",
-      "noor": "نور",
-      "nur": "نور",
-      "nour": "نور",
-      "salam": "سلام",
-      "salaam": "سلام",
-      "amal": "أمل",
-      "wafa": "وفاء",
-      "wafaa": "وفاء",
-      "al fath sonnah": "الفتح السنة",
-      "al fath sonna": "الفتح السنة",
-      "alfath sonnah": "الفتح السنة",
-      "al rahma": "الرحمة",
-      "al resala": "الرسالة",
-      "al nas": "الناس",
-      "sharjah quran": "الشارقة القرآن",
-      "qatar quran": "قطر القرآن"
-    }
-  },
-  "update": {
-    "title": "ما الجديد في النسخة V.{version} ✨",
-    "cta": "قم بالتحديث الآن للاستفادة",
-    "lines": [
-      "🐞 إصلاح: ملفات «ابدأ بملف جاهز» اللي من السيرفر بقت تتنزّل وتفتح",
-      "🛠 نفس الإصلاح في «دمج» لما تختار ملف من السيرفر",
-      "📶 محاولة تنزيل تانية أوتوماتيك لو الاتصال قطع"
-    ],
-    "force_update": true,
-    "gate_title": "لازم تحدّث البرنامج"
-  },
-  "notify": {
-    "head": "اشعار بالجديد",
-    "title": "اشعار بالجديد V.{version} ✨"
-  },
-  "home": {
-    "order": [
-      "sunplus",
-      "twin",
-      "chmax",
-      "gx",
-      "hisi",
-      "hisidb",
-      "lgtv",
-      "samsungtv",
-      "rcvfiles",
-      "software"
-    ],
-    "hidden": [],
-    "texts": {
-      "header": {
-        "title": "اختر نوع الريسيفر",
-        "sub": "اضغط على النوع المناسب لجهازك"
-      },
-      "buttons": {
-        "theme": "المظهر: ",
-        "update_check": "🔍 البحث عن تحديث",
-        "starters": "ابدأ بملف جاهز",
-        "files_update": "تحديث ملفات القنوات",
-        "receiver_guide": "كيف أعرف نوع ريسيفري",
-        "inspect": "افحص نوع الملف",
-        "pull_guide": "كيف أسحب ملف القنوات؟"
-      },
-      "smart": {
-        "title": "شاشات ريسيفر داخلي",
-        "icon": "TV"
-      },
-      "merge": {
-        "title": "دمج ملفات القنوات",
-        "sub": "اجمع كذا ملف في ملف واحد بدون تكرار",
-        "desc": "صن بلص / CHMax / HiSilicon",
-        "icon": "MIX"
-      },
-      "convert": {
-        "title": "المحول جميع الصيغ",
-        "sub": "حوّل أي صيغة لأي صيغة",
-        "desc": "CHMAX / Hisilicon / GX / db / Sunplus",
-        "icon": "CONVERT"
-      },
-      "chipsets": {
-        "sunplus": {
-          "icon": "SUNPLUS"
-        },
-        "twin": {
-          "icon": "TWIN"
-        },
-        "chmax": {
-          "icon": "CHMAX"
-        },
-        "gx": {
-          "icon": "GX"
-        },
-        "hisi": {
-          "icon": "XML"
-        },
-        "hisidb": {
-          "icon": "DB"
-        },
-        "lgtv": {
-          "icon": "LG"
-        },
-        "samsungtv": {
-          "icon": "Samsung"
-        },
-        "software": {
-          "icon": "SOFT"
-        }
-      }
-    }
-  },
-  "support": {
-    "title": "سمير رشوان",
-    "subtitle": "دعمك يساعدنا"
-  },
-  "theme": {
-    "dark": {
-      "BG": "#17132A",
-      "BG_MID": "#101B32",
-      "BG_END": "#13251F",
-      "CARD": "#B32E2A4D",
-      "CARD_ALT": "#B3353157",
-      "FIELD": "#9938335A",
-      "PUR": "#8B5CF6",
-      "PUR_L": "#804C3F7E",
-      "TXT": "#F5F3FF",
-      "MUT": "#BDB8D6",
-      "LINE": "#49436A",
-      "RED": "#FF7B7B",
-      "GRN": "#43C98A",
-      "GRN_L": "#173B31",
-      "WARN_BG": "#4A3518",
-      "WARN_TXT": "#FFD98A",
-      "ERROR_BG": "#4A242A"
-    },
-    "light": {
-      "BG": "#F6F1FF",
-      "BG_MID": "#EAF5FF",
-      "BG_END": "#EFFBF4",
-      "CARD": "#D9FFFFFF",
-      "CARD_ALT": "#D9FAF9FE",
-      "FIELD": "#B3FFFFFF",
-      "PUR": "#7C4DDB",
-      "PUR_L": "#B3E3D9FA",
-      "TXT": "#1E1B2E",
-      "MUT": "#7C7893",
-      "LINE": "#E6E1F2",
-      "RED": "#D64545",
-      "GRN": "#1E9E6A",
-      "GRN_L": "#E3F6EE",
-      "WARN_BG": "#FFF4D6",
-      "WARN_TXT": "#805800",
-      "ERROR_BG": "#FCE8E8"
-    },
-    "accent": "#8B5CF6"
-  },
-  "banner": {
-    "text": "",
-    "sub": ""
+ "version": "4",
+ "updated": "2026-12-05",
+ "arabize": {
+  "tatweel_default": false,
+  "tatweel_max": 40,
+  "words": {
+   "fath": "الفتح",
+   "fate": "الفتح",
+   "fatih": "الفتح",
+   "fatah": "الفتح",
+   "rahma": "الرحمة",
+   "rahmah": "الرحمة",
+   "rahman": "الرحمن",
+   "resala": "الرسالة",
+   "risala": "الرسالة",
+   "risalah": "الرسالة",
+   "resalah": "الرسالة",
+   "sharjah": "الشارقة",
+   "sharja": "الشارقة",
+   "sharqa": "الشارقة",
+   "azhari": "الأزهري",
+   "azhar": "الأزهر",
+   "sonna": "سنة",
+   "sunna": "سنة",
+   "sunnah": "سنة",
+   "sonnah": "سنة",
+   "nas": "الناس",
+   "hikma": "حكمة",
+   "hikmah": "حكمة",
+   "noor": "نور",
+   "nur": "نور",
+   "nour": "نور",
+   "salam": "سلام",
+   "salaam": "سلام",
+   "amal": "أمل",
+   "wafa": "وفاء",
+   "wafaa": "وفاء",
+   "al fath sonnah": "الفتح السنة",
+   "al fath sonna": "الفتح السنة",
+   "alfath sonnah": "الفتح السنة",
+   "al rahma": "الرحمة",
+   "al resala": "الرسالة",
+   "al nas": "الناس",
+   "sharjah quran": "الشارقة القرآن",
+   "qatar quran": "قطر القرآن"
   }
+ },
+ "update": {
+  "title": "ما الجديد في النسخة V.{version} ✨",
+  "cta": "قم بالتحديث الآن للاستفادة",
+  "lines": [
+   "🐞 إصلاح: ملفات «ابدأ بملف جاهز» اللي من السيرفر بقت تتنزّل وتفتح",
+   "🛠 نفس الإصلاح في «دمج» لما تختار ملف من السيرفر",
+   "📶 محاولة تنزيل تانية أوتوماتيك لو الاتصال قطع"
+  ],
+  "force_update": true,
+  "gate_title": "لازم تحدّث البرنامج",
+  "history": {
+   "104": [
+    "🔁 تحويل بين صيغ الملفات: صن بلص، توين، CHMax، Enigma2",
+    "✨ التحديث الذكي: جديد السيرفر يجي وتعديلاتك تفضل",
+    "🔔 تنبيه أول ما ينزل ملف جديد لريسيفرك",
+    "🌳 شجرة الملف: قمر ← تردد ← قنوات، ببحث وتحديد",
+    "🖐 سحب القناة من المقبض ⣿⣿ في القائمة وفي الشجرة",
+    "🛠 إصلاح قصّ أسماء القنوات في المحوّل والدمج"
+   ],
+   "103": [
+    "🐞 إصلاح: ملفات «ابدأ بملف جاهز» اللي من السيرفر بقت تتنزّل وتفتح",
+    "🛠 نفس الإصلاح في «دمج» لما تختار ملف من السيرفر",
+    "📶 محاولة تنزيل تانية أوتوماتيك لو الاتصال قطع"
+   ]
+  }
+ },
+ "notify": {
+  "head": "اشعار بالجديد",
+  "title": "اشعار بالجديد V.{version} ✨"
+ },
+ "home": {
+  "order": [
+   "sunplus",
+   "twin",
+   "chmax",
+   "gx",
+   "hisi",
+   "hisidb",
+   "lgtv",
+   "samsungtv",
+   "rcvfiles",
+   "software"
+  ],
+  "hidden": [],
+  "texts": {
+   "header": {
+    "title": "اختر نوع الريسيفر",
+    "sub": "اضغط على النوع المناسب لجهازك"
+   },
+   "buttons": {
+    "theme": "المظهر: ",
+    "update_check": "🔍 البحث عن تحديث",
+    "starters": "ابدأ بملف جاهز",
+    "files_update": "تحديث ملفات القنوات",
+    "receiver_guide": "كيف أعرف نوع ريسيفري",
+    "inspect": "افحص نوع الملف",
+    "pull_guide": "كيف أسحب ملف القنوات؟"
+   },
+   "smart": {
+    "title": "شاشات ريسيفر داخلي",
+    "icon": "TV"
+   },
+   "merge": {
+    "title": "دمج ملفات القنوات",
+    "sub": "اجمع كذا ملف في ملف واحد بدون تكرار",
+    "desc": "صن بلص / CHMax / HiSilicon",
+    "icon": "MIX",
+    "icon_url": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/icons/icon_merge.png"
+   },
+   "convert": {
+    "title": "المحول جميع الصيغ",
+    "sub": "حوّل أي صيغة لأي صيغة",
+    "desc": "CHMAX / Hisilicon / GX / db / Sunplus",
+    "icon": "CONVERT",
+    "icon_url": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/icons/icon_convert.png"
+   },
+   "chipsets": {
+    "sunplus": {
+     "icon": "SUNPLUS"
+    },
+    "twin": {
+     "icon": "TWIN"
+    },
+    "chmax": {
+     "icon": "CHMAX"
+    },
+    "gx": {
+     "icon": "GX"
+    },
+    "hisi": {
+     "icon": "XML"
+    },
+    "hisidb": {
+     "icon": "DB"
+    },
+    "lgtv": {
+     "icon": "LG"
+    },
+    "samsungtv": {
+     "icon": "Samsung"
+    },
+    "software": {
+     "icon": "SOFT"
+    }
+   },
+   "rcvfiles": {
+    "icon_url": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/icons/icon_settop.png"
+   },
+   "tree": {
+    "icon_url": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/icons/icon_tree.png"
+   },
+   "dish": {
+    "icon_url": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/icons/icon_dish.png"
+   }
+  }
+ },
+ "support": {
+  "title": "سمير رشوان",
+  "subtitle": "دعمك يساعدنا"
+ },
+ "theme": {
+  "dark": {
+   "BG": "#17132A",
+   "BG_MID": "#101B32",
+   "BG_END": "#13251F",
+   "CARD": "#B32E2A4D",
+   "CARD_ALT": "#B3353157",
+   "FIELD": "#9938335A",
+   "PUR": "#8B5CF6",
+   "PUR_L": "#804C3F7E",
+   "TXT": "#F5F3FF",
+   "MUT": "#BDB8D6",
+   "LINE": "#49436A",
+   "RED": "#FF7B7B",
+   "GRN": "#43C98A",
+   "GRN_L": "#173B31",
+   "WARN_BG": "#4A3518",
+   "WARN_TXT": "#FFD98A",
+   "ERROR_BG": "#4A242A"
+  },
+  "light": {
+   "BG": "#F6F1FF",
+   "BG_MID": "#EAF5FF",
+   "BG_END": "#EFFBF4",
+   "CARD": "#D9FFFFFF",
+   "CARD_ALT": "#D9FAF9FE",
+   "FIELD": "#B3FFFFFF",
+   "PUR": "#7C4DDB",
+   "PUR_L": "#B3E3D9FA",
+   "TXT": "#1E1B2E",
+   "MUT": "#7C7893",
+   "LINE": "#E6E1F2",
+   "RED": "#D64545",
+   "GRN": "#1E9E6A",
+   "GRN_L": "#E3F6EE",
+   "WARN_BG": "#FFF4D6",
+   "WARN_TXT": "#805800",
+   "ERROR_BG": "#FCE8E8"
+  },
+  "accent": "#8B5CF6"
+ },
+ "banner": {
+  "text": "",
+  "sub": ""
+ },
+ "texts": {
+  "files.title": "تحديث ملفات القنوات",
+  "files.loaded_head": "تم تحميل آخر الملفات",
+  "files.new_count": "وصل جديد: {n} ملف",
+  "files.new_tag": "جديد",
+  "files.more_older": "و {n} ملفات أقدم",
+  "files.empty": "لا توجد ملفات متاحة دلوقتي. جرّب تاني لما يكون فيه نت.",
+  "files.close": "إغلاق",
+  "files.open_list": "افتح ملفات الريسيفرات",
+  "update.current": "النسخة الحالية",
+  "update.installed_head": "الجديد في النسخة اللي عندك:",
+  "update.up_to_date": "أنت على آخر نسخة",
+  "update.new_version": "النسخة الجديدة",
+  "update.check_title": "البحث عن تحديث"
+ }
 }
