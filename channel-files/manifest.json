@@ -1,5 +1,5 @@
 {
-  "banned_devices": ["RG2H-LT3Q"],
+  "banned_devices": [],
   "base": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/",
   "files": [
     {
