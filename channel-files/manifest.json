@@ -866,13 +866,13 @@
       "date": "2026-05-15"
     }
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "min_version": 103,
   "licensing_enabled": true,
   "trial_days": 15,
-  "apk_version": 137,
-  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v137/SunplusEditor-v137.apk",
-  "apk_sha256": "2b37e5364cb4481ad0cc4e56bc06bd4800f754ae63757ab0dffc2f143703862e",
+  "apk_version": 144,
+  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v144/SunplusEditor-v144.apk",
+  "apk_sha256": "d88eb203e36d85114b01e7b05e2a4ea0cd41ff605550a7007742381b679cb709",
   "firmware": [
     {
       "group": "معالج 1506tv / 1506 hv",
@@ -1173,7 +1173,7 @@
       "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/191_TIGER_T5_-PRO_V2.47.bin"
     }
   ],
-  "whats_new": "✏️ V.137 — نسخة نضيفة من ملفات الأطراف التانية\n• اتشالوا 76 ملف قنوات كانوا مدمجين من مصادر تانية، والمكتبة بقت 99 ملف.\n• اتشالت قائمة الملفات اللي كانت بتتنزّل من السيرفر، وأي لينك لمنتدى أو مكتبة خارجية.\n• التطبيق بقى قائم بذاته، والحجم نزل من 17.4 لـ12.1 ميجا.",
+  "whats_new": "🆕 V.144 — كتابة القنوات والريموت جوه السوفت\n• تحط قائمة القنوات اللي عندك جوه صورة سوفت كاملة، والناتج ملف جديد والأصل ما بيتلمسش.\n• تحط ملف ريموت SET جوه السوفت، ولو التوقيع مش واضح أو متكرر بيرفض يكتب.\n• إصلاح قراءة بعض ملفات السوفت اللي كانت بترفض تفتح.\n• حلقة ألوان متحركة على عناصر الرئيسية، وإصلاح ترويسة الشاشة.\n• الكتابة والريموت لسه متجرّبوش على ريسيفر حقيقي.",
   "donation": {
     "title": "سمير رشوان",
     "subtitle": "دعمك يساعدنا",
