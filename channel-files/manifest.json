@@ -866,13 +866,13 @@
       "date": "2026-05-15"
     }
   ],
-  "updated": "2026-12-09",
-  "min_version": 103,
+  "updated": "2026-12-10",
+  "min_version": 148,
   "licensing_enabled": true,
   "trial_days": 15,
-  "apk_version": 144,
-  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v144/SunplusEditor-v144.apk",
-  "apk_sha256": "d88eb203e36d85114b01e7b05e2a4ea0cd41ff605550a7007742381b679cb709",
+  "apk_version": 148,
+  "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v148/SunplusEditor-v148.apk",
+  "apk_sha256": "3cf5f3f06f0eca2d8f78b6627e927bc43491acd7ea826a55095b8b29eb08caff",
   "firmware": [
     {
       "group": "معالج 1506tv / 1506 hv",
@@ -1173,7 +1173,7 @@
       "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/191_TIGER_T5_-PRO_V2.47.bin"
     }
   ],
-  "whats_new": "🚀 V.144 — قنواتك والريموت جوه السوفت\n💾 بتحط قائمة قنواتك جوه صورة سوفت كاملة، والناتج ملف جديد والأصل ما بيتلمسش.\n🎛️ بتحط ملف ريموت SET جوه السوفت، ولو التوقيع مش واضح أو متكرر بيرفض يكتب.\n📂 سوفتات كانت بترفض تفتح بقت تفتح.\n🎨 حلقة ألوان على كل عناصر الرئيسية، وإصلاح ترويسة الشاشة.\n⚠️ الكتابة والريموت لسه متجرّبوش على ريسيفر حقيقي ولا على ملف .SET حقيقي.",
+  "whats_new": "🚀 V.148 — قسم TCL جوه البرنامج\n📺 تحت سامسونج: 13 موديل TCL، وكل نسخة بزر تحميل واحد ووصف تحته.\n⬇️ التحميل جوه البرنامج، مفيش خروج للمتصفح.\n⏮️ ومعاه الجديد اللي في V.144: قنواتك والريموت جوه السوفت.\n🔄 التحديث إجباري عشان تكمّل.",
   "donation": {
     "title": "سمير رشوان",
     "subtitle": "دعمك يساعدنا",
