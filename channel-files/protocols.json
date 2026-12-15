@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "version": 1,
+  "updated": "2026-12-15",
+  "update": {
+    "url": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/protocols.json",
+    "check_hours": 24
+  },
+  "families": [
+    {
+      "id": "enigma2",
+      "name": "Enigma2",
+      "sub": "دريم بوكس و Vu+ و Zgemma وأي صورة فيها OpenWebif",
+      "verified": true,
+      "verify_note": "",
+      "auth": "optional",
+      "port": 80,
+      "stream_port": 8001,
+      "key_note": "على صور DreamOS المفتاحين 402 و403 بيغيّروا الباقة مش القناة، و play/pause = 207 و stop = 128.",
+      "keys": {
+        "up": 103,
+        "down": 108,
+        "left": 105,
+        "right": 106,
+        "ok": 352,
+        "menu": 139,
+        "back": 174,
+        "info": 358,
+        "vol_up": 115,
+        "vol_down": 114,
+        "mute": 113,
+        "ch_up": 402,
+        "ch_down": 403,
+        "recall": 412,
+        "power": 116,
+        "red": 398,
+        "green": 399,
+        "yellow": 400,
+        "blue": 401,
+        "tv": 377,
+        "radio": 385,
+        "text": 388,
+        "play": 207,
+        "pause": 119,
+        "stop": 128,
+        "d0": 11,
+        "d1": 2,
+        "d2": 3,
+        "d3": 4,
+        "d4": 5,
+        "d5": 6,
+        "d6": 7,
+        "d7": 8,
+        "d8": 9,
+        "d9": 10
+      },
+      "ops": {
+        "probe": {
+          "method": "GET",
+          "path": "/web/about",
+          "present": "xml:e2about/e2model"
+        },
+        "identify": {
+          "method": "GET",
+          "path": "/web/about",
+          "fields": {
+            "model": "xml:e2about/e2model",
+            "firmware": "xml:e2about/e2imgrelease"
+          }
+        },
+        "status": {
+          "method": "GET",
+          "path": "/web/getcurrent",
+          "fields": {
+            "channel": "xml:e2currentserviceinformation/e2service/e2servicename",
+            "channel_id": "xml:e2currentserviceinformation/e2service/e2servicereference",
+            "now": "xml:e2currentserviceinformation/e2eventlist/e2event/e2eventname",
+            "product": "xml:e2currentserviceinformation/e2service/e2providername"
+          }
+        },
+        "key": {
+          "method": "GET",
+          "path": "/web/remotecontrol",
+          "query": "command={key}",
+          "ok": "xml:e2remotecontrol/e2result"
+        },
+        "channels": {
+          "method": "GET",
+          "path": "/web/getallservices",
+          "list": "xml:e2servicelistrecursive/e2bouquet/e2servicelist/e2service",
+          "fields": {
+            "id": "xml:e2servicereference",
+            "name": "xml:e2servicename"
+          }
+        },
+        "zap": {
+          "method": "GET",
+          "path": "/web/zap",
+          "query": "sRef={id}",
+          "ok": "xml:e2simplexmlresult/e2state"
+        },
+        "stream": {
+          "url": "http://{host}:{stream_port}/{id}"
+        }
+      }
+    },
+    {
+      "id": "gscreen",
+      "name": "GT Media / GScreen",
+      "sub": "GT Media Combo وسيناتور هالك وأجهزة أندرويد بنفس البروتوكول",
+      "verified": true,
+      "verify_note": "شكل الرسائل والأرقام مقروء من كود RX Remote 1.12. أرقام الطلبات: connect وzap وstream وstop مقروءة، ومفتاح الأزرار مستنتج.",
+      "auth": "none",
+      "port": 80,
+      "key_note": "الأزرار أرقام الرسيفر نفسه: 1..11 للاتجاهات والألوان، 12..21 للأرقام، 23 كتم، 35/36 صوت.",
+      "request_ids": {
+        "connect": "998",
+        "key": "82",
+        "zap": "1000",
+        "stream": "1009",
+        "stop_stream": "1012"
+      },
+      "keys": {
+        "up": 1,
+        "down": 2,
+        "left": 3,
+        "right": 4,
+        "ok": 5,
+        "menu": 6,
+        "back": 7,
+        "red": 8,
+        "green": 9,
+        "yellow": 10,
+        "blue": 11,
+        "d0": 12,
+        "d1": 13,
+        "d2": 14,
+        "d3": 15,
+        "d4": 16,
+        "d5": 17,
+        "d6": 18,
+        "d7": 19,
+        "d8": 20,
+        "d9": 21,
+        "mute": 23,
+        "vol_up": 35,
+        "vol_down": 36,
+        "home": 82
+      },
+      "ops": {
+        "probe": {
+          "method": "POST",
+          "path": "/",
+          "verified": false,
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Command request=\"{rid.connect}\"><data>GT Remote</data><uuid>{uuid}</uuid></Command>",
+          "present": "xml:ProductName",
+          "note": "الفحص بيبعت طلب اتصال لكل جهاز، فمقفول لحد ما يتجرّب على جهاز حقيقي."
+        },
+        "connect": {
+          "method": "POST",
+          "path": "/",
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Command request=\"{rid.connect}\"><data>GT Remote</data><uuid>{uuid}</uuid></Command>",
+          "fields": {
+            "product": "xml:ProductName"
+          }
+        },
+        "key": {
+          "method": "POST",
+          "path": "/",
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Command request=\"{rid.key}\"><KeyValue>{key}</KeyValue></Command>"
+        },
+        "zap": {
+          "method": "POST",
+          "path": "/",
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Command request=\"{rid.zap}\"><ProgramId>{id}</ProgramId></Command>"
+        },
+        "stream": {
+          "method": "POST",
+          "path": "/",
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Command request=\"{rid.stream}\"><ProgramId>{id}</ProgramId><iResolutionRatio>1</iResolutionRatio><iBitrate>2</iBitrate></Command>",
+          "fields": {
+            "url": "xml:url"
+          }
+        },
+        "stop_stream": {
+          "method": "POST",
+          "path": "/",
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Command request=\"{rid.stop_stream}\"></Command>"
+        },
+        "channels": {
+          "method": "POST",
+          "path": "/",
+          "verified": false,
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Command request=\"{rid.connect}\"><FromIndex>{from}</FromIndex><ToIndex>{to}</ToIndex></Command>",
+          "list": "xml:Program",
+          "fields": {
+            "id": "xml:ProgramId",
+            "name": "xml:ProgramName",
+            "group": "xml:FavorGroupID",
+            "favorite": "xml:FavMark",
+            "locked": "xml:LockMark",
+            "hd": "xml:IsProgramHD"
+          },
+          "paging": {
+            "size": 200,
+            "from": 1,
+            "to": 200
+          },
+          "note": "شكل رد قائمة القنوات (اسم العنصر الحاوي) مش مؤكد من الكود، ومحتاج جهاز أو تسجيل."
+        }
+      }
+    },
+    {
+      "id": "sunplus",
+      "name": "صن بلص",
+      "sub": "سيناتور 3030 وما شابهها",
+      "verified": false,
+      "verify_note": "مفيش بروتوكول شبكة معروف لصن بلص لحد الآن. محتاج تسجيل من الرسيفر نفسه، والتطبيق بيقول كده بدل ما يدّعي إنه شغال.",
+      "auth": "unknown",
+      "port": 0,
+      "keys": {},
+      "ops": {}
+    },
+    {
+      "id": "gx",
+      "name": "GX",
+      "sub": "أجهزة GX6605 وما شابهها",
+      "verified": false,
+      "verify_note": "مفيش بروتوكول شبكة معروف لـ GX لحد الآن. محتاج تسجيل من الرسيفر.",
+      "auth": "unknown",
+      "port": 0,
+      "keys": {},
+      "ops": {}
+    }
+  ]
+}
