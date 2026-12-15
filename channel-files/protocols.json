@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": 1,
+  "version": 2,
   "updated": "2026-12-15",
   "update": {
     "url": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/protocols.json",
@@ -219,7 +219,8 @@
       "auth": "unknown",
       "port": 0,
       "keys": {},
-      "ops": {}
+      "ops": {},
+      "badge": "قريباً"
     },
     {
       "id": "gx",
@@ -230,7 +231,8 @@
       "auth": "unknown",
       "port": 0,
       "keys": {},
-      "ops": {}
+      "ops": {},
+      "badge": "قريباً"
     }
   ]
 }
