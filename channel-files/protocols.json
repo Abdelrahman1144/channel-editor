@@ -1,6 +1,7 @@
 {
   "schema": 1,
-  "version": 2,
+  "badge_unverified": "قريباً",
+  "version": 3,
   "updated": "2026-12-15",
   "update": {
     "url": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/protocols.json",
@@ -8,8 +9,19 @@
   },
   "families": [
     {
+      "id": "sunplus",
+      "name": "صن بلص",
+      "sub": "سيناتور 3030 وما شابهها",
+      "verified": false,
+      "verify_note": "مفيش بروتوكول شبكة معروف لصن بلص لحد الآن. محتاج تسجيل من الرسيفر نفسه، والتطبيق بيقول كده بدل ما يدّعي إنه شغال.",
+      "auth": "unknown",
+      "port": 0,
+      "keys": {},
+      "ops": {}
+    },
+    {
       "id": "enigma2",
-      "name": "Enigma2",
+      "name": "إنيمجا 2",
       "sub": "دريم بوكس و Vu+ و Zgemma وأي صورة فيها OpenWebif",
       "verified": true,
       "verify_note": "",
@@ -106,7 +118,7 @@
     },
     {
       "id": "gscreen",
-      "name": "GT Media / GScreen",
+      "name": "جي تي ميديا",
       "sub": "GT Media Combo وسيناتور هالك وأجهزة أندرويد بنفس البروتوكول",
       "verified": true,
       "verify_note": "شكل الرسائل والأرقام مقروء من كود RX Remote 1.12. أرقام الطلبات: connect وzap وstream وstop مقروءة، ومفتاح الأزرار مستنتج.",
@@ -211,28 +223,16 @@
       }
     },
     {
-      "id": "sunplus",
-      "name": "صن بلص",
-      "sub": "سيناتور 3030 وما شابهها",
-      "verified": false,
-      "verify_note": "مفيش بروتوكول شبكة معروف لصن بلص لحد الآن. محتاج تسجيل من الرسيفر نفسه، والتطبيق بيقول كده بدل ما يدّعي إنه شغال.",
-      "auth": "unknown",
-      "port": 0,
-      "keys": {},
-      "ops": {},
-      "badge": "قريباً"
-    },
-    {
       "id": "gx",
-      "name": "GX",
+      "name": "جي إكس",
       "sub": "أجهزة GX6605 وما شابهها",
       "verified": false,
       "verify_note": "مفيش بروتوكول شبكة معروف لـ GX لحد الآن. محتاج تسجيل من الرسيفر.",
       "auth": "unknown",
       "port": 0,
       "keys": {},
-      "ops": {},
-      "badge": "قريباً"
+      "ops": {}
     }
-  ]
+  ],
+  "badge_ready": "جاهز"
 }
