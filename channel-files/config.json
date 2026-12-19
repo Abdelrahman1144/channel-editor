@@ -1,6 +1,6 @@
 {
-  "version": 15,
-  "updated": "2026-12-16",
+  "version": 16,
+  "updated": "2026-12-20",
   "arabize": {
     "tatweel_default": false,
     "tatweel_max": 40,
@@ -156,5 +156,8 @@
     "ask_price_msg": "عايز أعرف أسعار المحلات",
     "pay_instapay": "InstaPay",
     "pay_vodafone": "Vodafone Cash"
+  },
+  "files": {
+    "index_url": "https://raw.githubusercontent.com/Abdelrahman1144/sunplus-channel-files/main/index-v2.json"
   }
 }
