@@ -1,0 +1,97 @@
+{
+ "generated_at": "2026-12-20",
+ "base": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/logo-lib/",
+ "images": [
+  {
+   "name": "STARNET",
+   "file": "starnet.jpg",
+   "width": 1280,
+   "height": 720,
+   "size": 22623
+  },
+  {
+   "name": "Discovery X7",
+   "file": "discoveryx7.jpg",
+   "width": 1280,
+   "height": 720,
+   "size": 21786
+  },
+  {
+   "name": "Discovery X6",
+   "file": "discoveryx6.jpg",
+   "width": 1280,
+   "height": 720,
+   "size": 20917
+  },
+  {
+   "name": "black",
+   "file": "black.jpg",
+   "width": 1280,
+   "height": 720,
+   "size": 5621
+  },
+  {
+   "name": "night",
+   "file": "night.jpg",
+   "width": 1280,
+   "height": 720,
+   "size": 7623
+  },
+  {
+   "name": "deep blue",
+   "file": "deep_blue.jpg",
+   "width": 1280,
+   "height": 720,
+   "size": 10010
+  },
+  {
+   "name": "bands blue",
+   "file": "bands_blue.jpg",
+   "width": 1280,
+   "height": 720,
+   "size": 8109
+  },
+  {
+   "name": "blocks",
+   "file": "blocks.jpg",
+   "width": 1280,
+   "height": 720,
+   "size": 5912
+  },
+  {
+   "name": "bands sunset",
+   "file": "bands_sunset.jpg",
+   "width": 1280,
+   "height": 720,
+   "size": 7380
+  },
+  {
+   "name": "frame green",
+   "file": "frame_green.jpg",
+   "width": 1280,
+   "height": 720,
+   "size": 9559
+  },
+  {
+   "name": "bands green",
+   "file": "bands_green.jpg",
+   "width": 1280,
+   "height": 720,
+   "size": 7417
+  },
+  {
+   "name": "frames",
+   "file": "frames.jpg",
+   "width": 1280,
+   "height": 720,
+   "size": 11504
+  },
+  {
+   "name": "grid",
+   "file": "grid.jpg",
+   "width": 1280,
+   "height": 720,
+   "size": 11815
+  }
+ ]
+}
