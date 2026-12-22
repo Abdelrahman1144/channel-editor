@@ -835,12 +835,12 @@
   }
  ],
  "updated": "2026-12-22",
- "min_version": 246,
+ "min_version": 247,
  "licensing_enabled": true,
  "trial_days": 15,
- "apk_version": 246,
- "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v246/SunplusEditor-v246.apk",
- "apk_sha256": "76e496d8336cb08aec6377052e1a41b6a3865f7ad19982fa2e73eca5dad53266",
+ "apk_version": 247,
+ "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v247/SunplusEditor-v247.apk",
+ "apk_sha256": "12170ce3098886efa6741224680e51070de78fc698f20902ee9f36356d12b59b",
  "firmware": [
   {
    "group": "معالج 1506tv / 1506 hv",
@@ -1141,7 +1141,7 @@
    "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/191_TIGER_T5_-PRO_V2.47.bin"
   }
  ],
- "whats_new": "🇪🇬 تحويل جديد: من أي صيغة (chl / db15 / xml) لملف مالتي ستريم db15S للكومبو T2\n🇪🇬 أسماء القنوات العربية بتنزل كاملة في ملف المالتي ستريم\n🇪🇬 مكتبة لوجوهات القنوات بقت تتحدّث أونلاين من غير تحديث التطبيق\n🇪🇬 المحاولات رجعت تلقائيًا للأجهزة اللي خلّصت\n\n🇬🇧 New: convert chl / db15 / xml to Multistream db15S (Combo T2)\n🇬🇧 Full Arabic channel names in the Multistream file\n🇬🇧 Channel logo library now updates online, no app update needed\n🇬🇧 Trial attempts restored automatically for devices that ran out",
+ "whats_new": "🇪🇬 تحويل HiSilicon XML بقى بنفس حقول ملفات ستارنت ألترا الأصلية — الريسيفر بيقبل الملف بدل «0 قنوات»\n🇪🇬 ملف المالتي ستريم db15S للكومبو T2\n🇪🇬 المحاولات رجعت تلقائيًا للأجهزة اللي خلّصت\n🇪🇬 مكتبة لوجوهات القنوات بتتحدّث أونلاين\n\n🇬🇧 HiSilicon XML now matches the original StarNet Ultra field set, so receivers import it instead of showing 0 channels\n🇬🇧 Multistream db15S file for Combo T2\n🇬🇧 Trial attempts restored automatically for devices that ran out\n🇬🇧 Channel logo library updates online",
  "donation": {
   "title": "سمير رشوان",
   "subtitle": "دعمك يساعدنا",
