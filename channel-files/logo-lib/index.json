@@ -3,27 +3,6 @@
  "base": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/logo-lib/",
  "images": [
   {
-   "name": "STARNET",
-   "file": "starnet.jpg",
-   "width": 1280,
-   "height": 720,
-   "size": 22623
-  },
-  {
-   "name": "Discovery X7",
-   "file": "discoveryx7.jpg",
-   "width": 1280,
-   "height": 720,
-   "size": 21786
-  },
-  {
-   "name": "Discovery X6",
-   "file": "discoveryx6.jpg",
-   "width": 1280,
-   "height": 720,
-   "size": 20917
-  },
-  {
    "name": "black",
    "file": "black.jpg",
    "width": 1280,
