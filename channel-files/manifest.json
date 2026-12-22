@@ -838,9 +838,9 @@
  "min_version": 250,
  "licensing_enabled": true,
  "trial_days": 15,
- "apk_version": 250,
- "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v250/SunplusEditor-v250.apk",
- "apk_sha256": "3862fffbe737c06d4d257621b0a9e52edad206db41822f6fd50ac7b0c104964e",
+ "apk_version": 254,
+ "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v254/SunplusEditor-v254.apk",
+ "apk_sha256": "5864202ffd4eeff38391db55c88ea254318dd33facba89c157d39a4280a16cdb",
  "firmware": [
   {
    "group": "معالج 1506tv / 1506 hv",
@@ -1141,7 +1141,7 @@
    "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/191_TIGER_T5_-PRO_V2.47.bin"
   }
  ],
- "whats_new": "🇪🇬 صيغتين جديدتين للمالتي ستريم: جيل 2 (120) وجيل 2 (92) جنب الصيغة القديمة\n🇪🇬 تحويل من chl / db15 / xml لأي صيغة مالتي ستريم\n🇪🇬 مكتبة لوجوهات القنوات بتتحدث أونلاين من غير تحديث التطبيق\n🇪🇬 أسماء القنوات العربية كاملة في ملف المالتي ستريم\n🇪🇬 المحاولات رجعت للأجهزة اللي خلّصت\n\n🇬🇧 Two new multistream formats — Gen 2 (120) and Gen 2 (92) — alongside the original one\n🇬🇧 Convert from chl / db15 / xml to any multistream format\n🇬🇧 Channel logo library updates online without an app update\n🇬🇧 Full Arabic channel names in multistream files\n🇬🇧 Trial attempts restored for devices that ran out",
+ "whats_new": "🇪🇬 دعم ملفات قنوات SPIDER T666 — بيفتحها ويعدّل عليها ويحفظها بنفس صيغتها\n🇪🇬 حوّل أي ملف عندك (chl · db15 · xml · db15S) لصيغة SPIDER T666 بضغطة\n🇪🇬 التحويل بيحفظ التردد وstream_id وnetwork_id وca_type زي ما هما بالظبط\n🇪🇬 الصوت التاني والترجمة (sub) وكل صفحاتها بتتحفظ في التحويل\n🇪🇬 إعداد DiSEqC بيتنقل من الملف الأصلي زي ما هو\n\n🇬🇧 SPIDER T666 channel files — open, edit and save in the same format\n🇬🇧 Convert any of your files (chl · db15 · xml · db15S) to SPIDER T666 in one tap\n🇬🇧 Conversion keeps the transponder, stream_id, network_id and ca_type exactly as they are\n🇬🇧 Second audio track and subtitles (all pages) are kept through conversion\n🇬🇧 DiSEqC settings carry over from the source file",
  "donation": {
   "title": "سمير رشوان",
   "subtitle": "دعمك يساعدنا",
