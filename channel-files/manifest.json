@@ -835,12 +835,12 @@
   }
  ],
  "updated": "2026-12-22",
- "min_version": 247,
+ "min_version": 250,
  "licensing_enabled": true,
  "trial_days": 15,
- "apk_version": 247,
- "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v247/SunplusEditor-v247.apk",
- "apk_sha256": "12170ce3098886efa6741224680e51070de78fc698f20902ee9f36356d12b59b",
+ "apk_version": 250,
+ "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v250/SunplusEditor-v250.apk",
+ "apk_sha256": "3862fffbe737c06d4d257621b0a9e52edad206db41822f6fd50ac7b0c104964e",
  "firmware": [
   {
    "group": "معالج 1506tv / 1506 hv",
@@ -1141,7 +1141,7 @@
    "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/191_TIGER_T5_-PRO_V2.47.bin"
   }
  ],
- "whats_new": "🇪🇬 تحويل HiSilicon XML بقى بنفس حقول ملفات ستارنت ألترا الأصلية — الريسيفر بيقبل الملف بدل «0 قنوات»\n🇪🇬 ملف المالتي ستريم db15S للكومبو T2\n🇪🇬 المحاولات رجعت تلقائيًا للأجهزة اللي خلّصت\n🇪🇬 مكتبة لوجوهات القنوات بتتحدّث أونلاين\n\n🇬🇧 HiSilicon XML now matches the original StarNet Ultra field set, so receivers import it instead of showing 0 channels\n🇬🇧 Multistream db15S file for Combo T2\n🇬🇧 Trial attempts restored automatically for devices that ran out\n🇬🇧 Channel logo library updates online",
+ "whats_new": "🇪🇬 صيغتين جديدتين للمالتي ستريم: جيل 2 (120) وجيل 2 (92) جنب الصيغة القديمة\n🇪🇬 تحويل من chl / db15 / xml لأي صيغة مالتي ستريم\n🇪🇬 مكتبة لوجوهات القنوات بتتحدث أونلاين من غير تحديث التطبيق\n🇪🇬 أسماء القنوات العربية كاملة في ملف المالتي ستريم\n🇪🇬 المحاولات رجعت للأجهزة اللي خلّصت\n\n🇬🇧 Two new multistream formats — Gen 2 (120) and Gen 2 (92) — alongside the original one\n🇬🇧 Convert from chl / db15 / xml to any multistream format\n🇬🇧 Channel logo library updates online without an app update\n🇬🇧 Full Arabic channel names in multistream files\n🇬🇧 Trial attempts restored for devices that ran out",
  "donation": {
   "title": "سمير رشوان",
   "subtitle": "دعمك يساعدنا",
