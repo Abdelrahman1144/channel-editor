@@ -1153,15 +1153,16 @@
     "name": "سمير رشوان",
     "phone": "01060299837"
   },
-  "revoked_devices": [
-    {
-      "id": "K3ZABZPW",
-      "at": 1796318977381
-    }
-  ],
+  "revoked_devices": [],
   "revoke_all_at": 0,
   "exempt_phones": [
     "01029045206"
+  ],
+  "exempt_devices": [
+    "K3ZA-BZPW",
+    "PHON-TEST",
+    "PEND-TEST",
+    "PEND-TES2"
   ],
   "banned_phones": [
     "01033460509"
