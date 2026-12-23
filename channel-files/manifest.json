@@ -834,13 +834,13 @@
    "sha256": "5b6e328b38fe1ba5341df58a2ceb64bfe66d4797971ec158defeaa83246bcc15"
   }
  ],
- "updated": "2026-12-22",
- "min_version": 250,
+ "updated": "2026-12-23",
+ "min_version": 258,
  "licensing_enabled": true,
  "trial_days": 15,
- "apk_version": 254,
- "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v254/SunplusEditor-v254.apk",
- "apk_sha256": "5864202ffd4eeff38391db55c88ea254318dd33facba89c157d39a4280a16cdb",
+ "apk_version": 258,
+ "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v258/SunplusEditor-v258.apk",
+ "apk_sha256": "5655480e1d21891d518c66a80dc9234a69cfb28cbccc4519d844dd4aecd5af80",
  "firmware": [
   {
    "group": "معالج 1506tv / 1506 hv",
@@ -1141,7 +1141,7 @@
    "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/191_TIGER_T5_-PRO_V2.47.bin"
   }
  ],
- "whats_new": "🇪🇬 دعم ملفات قنوات SPIDER T666 — بيفتحها ويعدّل عليها ويحفظها بنفس صيغتها\n🇪🇬 حوّل أي ملف عندك (chl · db15 · xml · db15S) لصيغة SPIDER T666 بضغطة\n🇪🇬 التحويل بيحفظ التردد وstream_id وnetwork_id وca_type زي ما هما بالظبط\n🇪🇬 الصوت التاني والترجمة (sub) وكل صفحاتها بتتحفظ في التحويل\n🇪🇬 إعداد DiSEqC بيتنقل من الملف الأصلي زي ما هو\n\n🇬🇧 SPIDER T666 channel files — open, edit and save in the same format\n🇬🇧 Convert any of your files (chl · db15 · xml · db15S) to SPIDER T666 in one tap\n🇬🇧 Conversion keeps the transponder, stream_id, network_id and ca_type exactly as they are\n🇬🇧 Second audio track and subtitles (all pages) are kept through conversion\n🇬🇧 DiSEqC settings carry over from the source file",
+ "whats_new": "🇪🇬 شاشة المحرر بقت تفتح على قنواتك على طول — الشريط العلوي بقى صغير والقايمة واخدة الشاشة\n🇪🇬 أسماء القنوات بقت تبان كاملة على كل مقاسات الشاشات — مفيش اسم بيتقطع حرف حرف\n🇪🇬 صفوف القنوات بقت بارتفاع واحد مرتب، فبتشوف قنوات أكتر من أول فتحة\n🇪🇬 شارة رقم القناة بقت بتظهر كاملة (001 / 0939) بدل ما تتقص\n🇪🇬 تقرير «تشخيص» بقى فيه قياسات الشاشة ومسار التحديث — أي حاجة بتتشخص من غير تخمين\n\n🇬🇧 The editor opens straight on your channels — slim top bar and a full-height list\n🇬🇧 Channel names show in full on every screen size instead of breaking letter by letter\n🇬🇧 Every channel row has the same tidy height, so more channels fit on screen\n🇬🇧 The channel number badge shows in full (001 / 0939) instead of being cut\n🇬🇧 The diagnostics report now includes screen measurements and the update path",
  "donation": {
   "title": "سمير رشوان",
   "subtitle": "دعمك يساعدنا",
