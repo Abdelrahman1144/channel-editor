@@ -834,13 +834,13 @@
    "sha256": "5b6e328b38fe1ba5341df58a2ceb64bfe66d4797971ec158defeaa83246bcc15"
   }
  ],
- "updated": "2026-12-24",
- "min_version": 260,
+ "updated": "2026-12-25",
+ "min_version": 261,
  "licensing_enabled": true,
  "trial_days": 15,
- "apk_version": 260,
- "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v260/SunplusEditor-v260.apk",
- "apk_sha256": "223cf313352714f66d5d2b6eec2c2a844dc6c4775a437e70e20f6d77c005ad0f",
+ "apk_version": 261,
+ "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v261/SunplusEditor-v261.apk",
+ "apk_sha256": "54172436e7ab37de45202ff0eb1b2d1758723ee5f864e4b2cf6a1ef99387fbfc",
  "firmware": [
   {
    "group": "معالج 1506tv / 1506 hv",
@@ -1141,7 +1141,7 @@
    "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/191_TIGER_T5_-PRO_V2.47.bin"
   }
  ],
- "whats_new": "🇪🇬 ملفات معالج مونتاج بقت مدعومة: افتحها وشوف كل أسماء القنوات\n🇪🇬 غيّر اسم القناة جوه مساحة الاسم، انقلها لمكان تاني، أو احذفها\n🇪🇬 الملف الأصلي ما بيتغيّر، والحفظ بيروح لملف جديد\n\n🇬🇧 Montage receiver files now open with all their channel names\n🇬🇧 Rename a channel inside its name space, move it, or delete it\n🇬🇧 The original file is never touched; every save goes to a new file",
+ "whats_new": "🇪🇬 كارت جديد في الرئيسية: «فلاشات دامب» — كل فلاشة بمقاسها وموديل رسيفرها\n🇪🇬 التحميل جوه التطبيق: شريط تقدّم، والحفظ في التنزيلات باسم الملف الصح\n🇪🇬 كل ملف بيتأكد بالبصمة قبل ما يتحفظ، والقايمة بتتحدّث أونلاين من غير تحديث جديد\n\n🇬🇧 A new \"Flash dumps\" card on the home screen, every dump listed by receiver and flash size\n🇬🇧 Downloads run inside the app: a progress bar, saved to Downloads with the right file name\n🇬🇧 Every file is verified by its checksum, and the list updates online without a new release",
  "donation": {
   "title": "سمير رشوان",
   "subtitle": "دعمك يساعدنا",
