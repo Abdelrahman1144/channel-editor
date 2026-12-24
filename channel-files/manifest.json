@@ -834,13 +834,13 @@
    "sha256": "5b6e328b38fe1ba5341df58a2ceb64bfe66d4797971ec158defeaa83246bcc15"
   }
  ],
- "updated": "2026-12-23",
- "min_version": 258,
+ "updated": "2026-12-24",
+ "min_version": 259,
  "licensing_enabled": true,
  "trial_days": 15,
- "apk_version": 258,
- "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v258/SunplusEditor-v258.apk",
- "apk_sha256": "5655480e1d21891d518c66a80dc9234a69cfb28cbccc4519d844dd4aecd5af80",
+ "apk_version": 259,
+ "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v259/SunplusEditor-v259.apk",
+ "apk_sha256": "284336b661b2e75fa497be4550a962fe12679e0696a34594ef786a514027c5fb",
  "firmware": [
   {
    "group": "معالج 1506tv / 1506 hv",
@@ -1141,7 +1141,7 @@
    "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/191_TIGER_T5_-PRO_V2.47.bin"
   }
  ],
- "whats_new": "🇪🇬 شاشة المحرر بقت تفتح على قنواتك على طول — الشريط العلوي بقى صغير والقايمة واخدة الشاشة\n🇪🇬 أسماء القنوات بقت تبان كاملة على كل مقاسات الشاشات — مفيش اسم بيتقطع حرف حرف\n🇪🇬 صفوف القنوات بقت بارتفاع واحد مرتب، فبتشوف قنوات أكتر من أول فتحة\n🇪🇬 شارة رقم القناة بقت بتظهر كاملة (001 / 0939) بدل ما تتقص\n🇪🇬 تقرير «تشخيص» بقى فيه قياسات الشاشة ومسار التحديث — أي حاجة بتتشخص من غير تخمين\n\n🇬🇧 The editor opens straight on your channels — slim top bar and a full-height list\n🇬🇧 Channel names show in full on every screen size instead of breaking letter by letter\n🇬🇧 Every channel row has the same tidy height, so more channels fit on screen\n🇬🇧 The channel number badge shows in full (001 / 0939) instead of being cut\n🇬🇧 The diagnostics report now includes screen measurements and the update path",
+ "whats_new": "🇪🇬 شعار الإقلاع بقى شاشة من ٣ خطوات: ملف السوفت، الصورة، والحفظ\n🇪🇬 بتشوف الشعار الحالي والشعار الجديد جنب بعض قبل الحفظ\n🇪🇬 الملف المعدّل بيتحفظ بتشيكسومات القسم مظبوطة، جاهز للتحميل على الريسيفر\n🇪🇬 تعديل PID للقناة: فيديو وصوت وPCR، بمعاينة قبل الحفظ وتحقق بعده\n🇪🇬 افتح نسخة فلاش كاملة واستخرج منها القنوات تعدّل عليها\n\n🇬🇧 Boot logo in three steps: firmware, picture, save\n🇬🇧 See the current and the new logo side by side before saving\n🇬🇧 The saved file carries correct section checksums, ready to flash\n🇬🇧 Edit a channel's PID: video, audio and PCR, with preview and verification\n🇬🇧 Open a full flash dump and pull its channels into a normal file",
  "donation": {
   "title": "سمير رشوان",
   "subtitle": "دعمك يساعدنا",
