@@ -835,12 +835,12 @@
   }
  ],
  "updated": "2026-12-24",
- "min_version": 259,
+ "min_version": 260,
  "licensing_enabled": true,
  "trial_days": 15,
- "apk_version": 259,
- "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v259/SunplusEditor-v259.apk",
- "apk_sha256": "284336b661b2e75fa497be4550a962fe12679e0696a34594ef786a514027c5fb",
+ "apk_version": 260,
+ "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v260/SunplusEditor-v260.apk",
+ "apk_sha256": "223cf313352714f66d5d2b6eec2c2a844dc6c4775a437e70e20f6d77c005ad0f",
  "firmware": [
   {
    "group": "معالج 1506tv / 1506 hv",
@@ -1141,7 +1141,7 @@
    "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/191_TIGER_T5_-PRO_V2.47.bin"
   }
  ],
- "whats_new": "🇪🇬 شعار الإقلاع بقى شاشة من ٣ خطوات: ملف السوفت، الصورة، والحفظ\n🇪🇬 بتشوف الشعار الحالي والشعار الجديد جنب بعض قبل الحفظ\n🇪🇬 الملف المعدّل بيتحفظ بتشيكسومات القسم مظبوطة، جاهز للتحميل على الريسيفر\n🇪🇬 تعديل PID للقناة: فيديو وصوت وPCR، بمعاينة قبل الحفظ وتحقق بعده\n🇪🇬 افتح نسخة فلاش كاملة واستخرج منها القنوات تعدّل عليها\n\n🇬🇧 Boot logo in three steps: firmware, picture, save\n🇬🇧 See the current and the new logo side by side before saving\n🇬🇧 The saved file carries correct section checksums, ready to flash\n🇬🇧 Edit a channel's PID: video, audio and PCR, with preview and verification\n🇬🇧 Open a full flash dump and pull its channels into a normal file",
+ "whats_new": "🇪🇬 ملفات معالج مونتاج بقت مدعومة: افتحها وشوف كل أسماء القنوات\n🇪🇬 غيّر اسم القناة جوه مساحة الاسم، انقلها لمكان تاني، أو احذفها\n🇪🇬 الملف الأصلي ما بيتغيّر، والحفظ بيروح لملف جديد\n\n🇬🇧 Montage receiver files now open with all their channel names\n🇬🇧 Rename a channel inside its name space, move it, or delete it\n🇬🇧 The original file is never touched; every save goes to a new file",
  "donation": {
   "title": "سمير رشوان",
   "subtitle": "دعمك يساعدنا",
