@@ -1,0 +1,309 @@
+{
+ "version": 1,
+ "updated": "2026-12-24",
+ "title": "فلاشات دامب",
+ "note": "فلاشات كاملة لإنقاذ الرسيفرات الواقفة. التحميل من روابط خارجية مباشرة.",
+ "count": 30,
+ "items": [
+  {
+   "name": "1506C_DDR2_AV2018_V1.1 — Gaintec sat 100100 — 4 ميجا",
+   "receiver": "Gaintec sat 100100",
+   "flash": "4 ميجا",
+   "size": "4.0 MB",
+   "bytes": 4194304,
+   "desc": "Gaintec sat 100100 — 4 ميجا — بوردة 1506C_DDR2_AV2018_V1.1",
+   "url": "https://tinyurl.com/28ngbopg",
+   "sha256": "f692ae134169844f0e0517e99130a7e179350ed757609aa5b4c5254227c25222"
+  },
+  {
+   "name": "GX6605S-V1.2 — Symphony الأسود — 8 ميجا",
+   "receiver": "Symphony الأسود",
+   "flash": "8 ميجا",
+   "size": "8.0 MB",
+   "bytes": 8388608,
+   "desc": "Symphony الأسود — 8 ميجا — بوردة GX6605S-V1.2",
+   "url": "https://tinyurl.com/2dn3qemm",
+   "sha256": "c3545d7ae24300a14140f1681bf8144de7861b78f366a96205789e0dda5f502c"
+  },
+  {
+   "name": "HD 1062.02 — FORTEC STAR 2010 PLUS — 4 ميجا",
+   "receiver": "FORTEC STAR 2010 PLUS",
+   "flash": "4 ميجا",
+   "size": "4.0 MB",
+   "bytes": 4194304,
+   "desc": "FORTEC STAR 2010 PLUS — 4 ميجا — بوردة HD 1062.02",
+   "url": "https://tinyurl.com/22c9kjxt",
+   "sha256": "02f2b31d2ea7d2f8441278c64be8e813264dbded0d4675273ce8c7e2ce017ba6"
+  },
+  {
+   "name": "HSB364-6605-01 — STRONG 999 GX — 4 ميجا",
+   "receiver": "STRONG 999 GX",
+   "flash": "4 ميجا",
+   "size": "4.0 MB",
+   "bytes": 4194304,
+   "desc": "STRONG 999 GX — 4 ميجا — بوردة HSB364-6605-01",
+   "url": "https://tinyurl.com/2cbhgvs8",
+   "sha256": "38f8df929cf0beb6a23dccec72d766365fe33afa6f6d778c804fd4001e2dfe2a"
+  },
+  {
+   "name": "HSP061S0-A — KING STAR 999 V5 — 8 ميجا",
+   "receiver": "KING STAR 999 V5",
+   "flash": "8 ميجا",
+   "size": "8.0 MB",
+   "bytes": 8388608,
+   "desc": "KING STAR 999 V5 — 8 ميجا — بوردة HSP061S0-A",
+   "url": "https://tinyurl.com/2bh33hy7",
+   "sha256": "8d7f24498de1c20b48aa84cf0303267a3ab9ad72a43f548dc2069629e0e8d38d"
+  },
+  {
+   "name": "HSP06H1S2-D — TOPMAX الأسود — 4 ميجا",
+   "receiver": "TOPMAX الأسود",
+   "flash": "4 ميجا",
+   "size": "4.0 MB",
+   "bytes": 4194304,
+   "desc": "TOPMAX الأسود — 4 ميجا — بوردة HSP06H1S2-D",
+   "url": "https://tinyurl.com/27pkpgbj",
+   "sha256": "29019cd48d90acaaa969ffddd19f459c9b005a37e9e15de5f3a6e3ad3d02b677"
+  },
+  {
+   "name": "HSP07L1S0-D20211112 — FAMILY BOX F2 — 8 ميجا",
+   "receiver": "FAMILY BOX F2",
+   "flash": "8 ميجا",
+   "size": "8.0 MB",
+   "bytes": 8388608,
+   "desc": "FAMILY BOX F2 — 8 ميجا — بوردة HSP07L1S0-D20211112",
+   "url": "https://tinyurl.com/22qxaqed",
+   "sha256": "f7705903de6a87a0d3409c56d1216b557dee6ea1ebf244a0631bb6754f0b5ce0"
+  },
+  {
+   "name": "HSP07L1S2-C — KINGSTAR 9900 PRO V5 — ACAS — 8 ميجا",
+   "receiver": "KINGSTAR 9900 PRO V5 — ACAS",
+   "flash": "8 ميجا",
+   "size": "6.8 MB",
+   "bytes": 7114752,
+   "desc": "KINGSTAR 9900 PRO V5 — ACAS — 8 ميجا — بوردة HSP07L1S2-C",
+   "url": "https://tinyurl.com/2cp8768p",
+   "sha256": "ec2d6aaab566a49fa769eacf115a481701d47e314d63191c6019f8077db1a397"
+  },
+  {
+   "name": "HSP07L1S2-C — KINGSTAR 9900 PRO V5 — GSHARE — 8 ميجا",
+   "receiver": "KINGSTAR 9900 PRO V5 — GSHARE",
+   "flash": "8 ميجا",
+   "size": "6.8 MB",
+   "bytes": 7127040,
+   "desc": "KINGSTAR 9900 PRO V5 — GSHARE — 8 ميجا — بوردة HSP07L1S2-C",
+   "url": "https://tinyurl.com/23keo88e",
+   "sha256": "4efbdbd379c431c3e042b01e6ab930dd002ebee8cdfa0d745e9ae505f7581bdd"
+  },
+  {
+   "name": "K-AVL1506HV-RDA5815M-MINI-TM-DB-EC-V1.0 — Truman TM-SKG23 V2176HX — 4 ميجا",
+   "receiver": "Truman TM-SKG23 V2176HX",
+   "flash": "4 ميجا",
+   "size": "4.0 MB",
+   "bytes": 4149248,
+   "desc": "Truman TM-SKG23 V2176HX — 4 ميجا — بوردة K-AVL1506HV-RDA5815M-MINI-TM-DB-EC-V1.0",
+   "url": "https://tinyurl.com/2djmkl2q",
+   "sha256": "aed41de5e51520a3772612708608a461192b0448e6a5c7930ca06c395b6aa4f9"
+  },
+  {
+   "name": "MB3502UX-V2.0 — Z sat ZS-9060 — 8 ميجا",
+   "receiver": "Z sat ZS-9060",
+   "flash": "8 ميجا",
+   "size": "8.0 MB",
+   "bytes": 8388608,
+   "desc": "Z sat ZS-9060 — 8 ميجا — بوردة MB3502UX-V2.0",
+   "url": "https://tinyurl.com/22j4w67l",
+   "sha256": "12ddaa7b7e7b6c6f3e77d800138c2d14d26fadc509de4215ba48f4d32d1b9a3c"
+  },
+  {
+   "name": "MB3505L-V1.3 — SUPER LIFE SL-6308 — 4 ميجا",
+   "receiver": "SUPER LIFE SL-6308",
+   "flash": "4 ميجا",
+   "size": "4.0 MB",
+   "bytes": 4194304,
+   "desc": "SUPER LIFE SL-6308 — 4 ميجا — بوردة MB3505L-V1.3",
+   "url": "https://tinyurl.com/25ttjwgp",
+   "sha256": "03f36430c285ad8a821ee06931ce89835545764b5146a6fd40151b22297e40ae"
+  },
+  {
+   "name": "MP1-1506TV-F-WJX_V1.0 — KING STAR VIVO — 4 ميجا",
+   "receiver": "KING STAR VIVO",
+   "flash": "4 ميجا",
+   "size": "3.6 MB",
+   "bytes": 3743744,
+   "desc": "KING STAR VIVO — 4 ميجا — بوردة MP1-1506TV-F-WJX_V1.0",
+   "url": "https://tinyurl.com/23djclym",
+   "sha256": "98ba319369dd5fce6b61c4625d73786bf8ab56d45d55bf1180e12598bbca7a5f"
+  },
+  {
+   "name": "MP1_AVL1506T_DSZ_V1.1.PCB — TIGER AG 1000 MINI X2 — 4 ميجا",
+   "receiver": "TIGER AG 1000 MINI X2",
+   "flash": "4 ميجا",
+   "size": "4.0 MB",
+   "bytes": 4194304,
+   "desc": "TIGER AG 1000 MINI X2 — 4 ميجا — بوردة MP1_AVL1506T_DSZ_V1.1.PCB",
+   "url": "https://tinyurl.com/22wsmdl5",
+   "sha256": "3602681ed021564d3aaf2447aae51dcf9487462cda3ae1f8d6fb7c1129582e37"
+  },
+  {
+   "name": "MP3502KX-V1.2 — SPY 2021U HD MINI — 8 ميجا",
+   "receiver": "SPY 2021U HD MINI",
+   "flash": "8 ميجا",
+   "size": "8.0 MB",
+   "bytes": 8388608,
+   "desc": "SPY 2021U HD MINI — 8 ميجا — بوردة MP3502KX-V1.2",
+   "url": "https://tinyurl.com/2cw3zqfh",
+   "sha256": "d4bcf4a3d36a9db6ba8c5831da62af3eb16030d3eb311d7c2617591e624b8164"
+  },
+  {
+   "name": "فلاش كامل — Avit S2-3900 MTS HD — بوردة غير معروف — 16 ميجا",
+   "receiver": "Avit S2-3900 MTS HD",
+   "flash": "16 ميجا",
+   "size": "16.0 MB",
+   "bytes": 16777216,
+   "desc": "Avit S2-3900 MTS HD — 16 ميجا",
+   "url": "https://tinyurl.com/2c4m5blg",
+   "sha256": "01f8acb4a37aa2424b71d1c8ec94c4d5187063f99b6912b3ba6e8e15281d9008"
+  },
+  {
+   "name": "فلاش كامل — ELECTRONICS EL 2103 HD — بوردة غير معروف — 4 ميجا",
+   "receiver": "ELECTRONICS EL 2103 HD",
+   "flash": "4 ميجا",
+   "size": "4.0 MB",
+   "bytes": 4194304,
+   "desc": "ELECTRONICS EL 2103 HD — 4 ميجا",
+   "url": "https://tinyurl.com/2dqhw89z",
+   "sha256": "45ab90e339edd7ebcb0be4820c1e69eaa93d862af82335497d74978e3264c15e"
+  },
+  {
+   "name": "فلاش كامل — EUROSKY ES-3021 — MX25L3205 — بوردة غير معروف — 4 ميجا",
+   "receiver": "EUROSKY ES-3021",
+   "flash": "4 ميجا",
+   "size": "4.0 MB",
+   "bytes": 4194304,
+   "desc": "EUROSKY ES-3021 — 4 ميجا — بوردة MX25L3205",
+   "url": "https://tinyurl.com/2agezo45",
+   "sha256": "e25e549ed430cb8ba660d49c8014c3d834e4fca6353ded2bc646503ab4b6dbcd"
+  },
+  {
+   "name": "فلاش كامل — EUROSKY ES-3021 — MX25L3206E — بوردة غير معروف — 4 ميجا",
+   "receiver": "EUROSKY ES-3021",
+   "flash": "4 ميجا",
+   "size": "4.0 MB",
+   "bytes": 4194304,
+   "desc": "EUROSKY ES-3021 — 4 ميجا — بوردة MX25L3206E",
+   "url": "https://tinyurl.com/29mx59a4",
+   "sha256": "411bdaf7bf294a0d4bb99f27afbf0b7471636bf050a24c01e4c7a4cca3393a91"
+  },
+  {
+   "name": "فلاش كامل — HT1063-78336-01(B) — Neosat 440 T2 — 4 ميجا",
+   "receiver": "Neosat 440 T2",
+   "flash": "4 ميجا",
+   "size": "4.0 MB",
+   "bytes": 4194304,
+   "desc": "Neosat 440 T2 — 4 ميجا — بوردة HT1063-78336-01(B)",
+   "url": "https://tinyurl.com/2xuuczna",
+   "sha256": "93a010e88828c433f22d4aab217a9f1cc23da4b06ef7cb2be2b20da1c5924b46"
+  },
+  {
+   "name": "فلاش كامل — MSA7T00-R836-T2-120 — HOBBIT MINI+ — 4 ميجا",
+   "receiver": "HOBBIT MINI+",
+   "flash": "4 ميجا",
+   "size": "4.0 MB",
+   "bytes": 4194304,
+   "desc": "HOBBIT MINI+ — 4 ميجا — بوردة MSA7T00-R836-T2-120",
+   "url": "https://tinyurl.com/2cjy2s5o",
+   "sha256": "02b10972484084a3dfa33cf3d7c5f40b69639ed23dc8822c343f6ee090357a65"
+  },
+  {
+   "name": "فلاش كامل — N-Sat N550 DVB T2 Pro — بوردة غير معروف — 4 ميجا",
+   "receiver": "N-Sat N550 DVB T2 Pro",
+   "flash": "4 ميجا",
+   "size": "4.0 MB",
+   "bytes": 4194304,
+   "desc": "N-Sat N550 DVB T2 Pro — 4 ميجا",
+   "url": "https://tinyurl.com/2ypbqxhb",
+   "sha256": "4336b10146b8bca30ce2785b8906fa738bbefb4634354daea2f9f197a9acb684"
+  },
+  {
+   "name": "فلاش كامل — Trimax TR-2012 HD PLUS — بوردة غير معروف — 8 ميجا",
+   "receiver": "Trimax TR-2012 HD PLUS",
+   "flash": "8 ميجا",
+   "size": "8.0 MB",
+   "bytes": 8388608,
+   "desc": "Trimax TR-2012 HD PLUS — 8 ميجا",
+   "url": "https://tinyurl.com/23e7ju5d",
+   "sha256": "007d6c52173e891fddac536246cc1f18d56decab18e7896a50dc31636a9dfce3"
+  },
+  {
+   "name": "فلاشة ATA الأسود - 1506HV - بتاريخ 10-12-2026",
+   "receiver": "ATA Black 1506HV",
+   "flash": "",
+   "size": "4.0 MB",
+   "bytes": 4149248,
+   "desc": "ATA Black 1506HV",
+   "url": "https://tinyurl.com/2ddfg9wp",
+   "sha256": "ee268c5f49048f71746b8c8c77edba1cf64c23035338975a0fb42511d5ea3976"
+  },
+  {
+   "name": "فلاشة ستار سات SR-2000HD EXTREME (GD25Q128)",
+   "receiver": "StarSat SR-2000HD EXTREME",
+   "flash": "16 ميجا",
+   "size": "12.3 MB",
+   "bytes": 12887340,
+   "desc": "StarSat SR-2000HD EXTREME — 16 ميجا",
+   "url": "https://tinyurl.com/22curs4k",
+   "sha256": "650429436b5f1f9cc793ee46bbb91a5c07da11eefeb43ed2ada34269338859ec"
+  },
+  {
+   "name": "فلاشة ستار سات SR-2000HD EXTREME 16MB (W25Q128)",
+   "receiver": "StarSat SR-2000HD EXTREME 16MB",
+   "flash": "16 ميجا",
+   "size": "12.3 MB",
+   "bytes": 12928415,
+   "desc": "StarSat SR-2000HD EXTREME 16MB — 16 ميجا",
+   "url": "https://tinyurl.com/286wmwsr",
+   "sha256": "65e52b43d89c44311b2c398623983e292ff3cd49978c0474478042ed4aa09ea9"
+  },
+  {
+   "name": "فلاشة فيجن كيرالاسات GX6605S (دامب كامل)",
+   "receiver": "Vision Keralasat GX6605S",
+   "flash": "4 ميجا",
+   "size": "4.0 MB",
+   "bytes": 4194304,
+   "desc": "Vision Keralasat GX6605S — 4 ميجا",
+   "url": "https://tinyurl.com/2y4po5u2",
+   "sha256": "02db7a8950a1860d370d26c5adc9819155106ae3f06863488f2ff1e5a676f4be"
+  },
+  {
+   "name": "فلاشة ميدياستار MS-7500 فيرارى (دامب كامل)",
+   "receiver": "MediaStar MS-7500 Ferrari",
+   "flash": "8 ميجا",
+   "size": "4.2 MB",
+   "bytes": 4370327,
+   "desc": "MediaStar MS-7500 Ferrari — 8 ميجا",
+   "url": "https://tinyurl.com/2cptefcg",
+   "sha256": "927bdb39d75389afaa930450c0e7ff84504e8ab6695ded6b25928d19e609347d"
+  },
+  {
+   "name": "فلاشة ميدياستار MS-Mini770 (دامب كامل)",
+   "receiver": "MediaStar MS-Mini770",
+   "flash": "4 ميجا",
+   "size": "2.9 MB",
+   "bytes": 3018346,
+   "desc": "MediaStar MS-Mini770 — 4 ميجا",
+   "url": "https://tinyurl.com/28knd79b",
+   "sha256": "c99c950fa10524bcb4d82d292046dcab2a1e70971dc55c1a9806fbc85548bd8e"
+  },
+  {
+   "name": "فلاشة هيلوبوكس 6 (دامب كامل)",
+   "receiver": "Hellobox 6",
+   "flash": "4 ميجا",
+   "size": "3.4 MB",
+   "bytes": 3524816,
+   "desc": "Hellobox 6 — 4 ميجا",
+   "url": "https://tinyurl.com/2a9j73ud",
+   "sha256": "12f1bf4f109c0f7489ede7186d43d3dc66a6ac728f80cc86022fbd0f10f6b967"
+  }
+ ]
+}
