@@ -834,13 +834,13 @@
    "sha256": "5b6e328b38fe1ba5341df58a2ceb64bfe66d4797971ec158defeaa83246bcc15"
   }
  ],
- "updated": "2026-12-27",
- "min_version": 948,
+ "updated": "2026-12-28",
+ "min_version": 958,
  "licensing_enabled": true,
  "trial_days": 15,
- "apk_version": 948,
- "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v948/SunplusEditor-v948.apk",
- "apk_sha256": "699b276424ee8e41e50ab5c772769af26c6a255349fb4a910098f872546af01f",
+ "apk_version": 958,
+ "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v958/SunplusEditor-v958.apk",
+ "apk_sha256": "9ad3796f06cda2cfe0ae3fc3a235bb96ff38e7b1cb890caa3fdd861042ffbc12",
  "firmware": [
   {
    "group": "معالج 1506tv / 1506 hv",
@@ -1141,7 +1141,7 @@
    "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/191_TIGER_T5_-PRO_V2.47.bin"
   }
  ],
- "whats_new": "🚀 تحديث محرر القنوات v948\n\n🎨 شكل جديد\n• وضع فاتح وداكن كامل بخلفية جديدة\n• أيقونة جديدة للبرنامج\n• كارت الحساب بقى زجاجي بحافة ملوّنة متحركة، فيه اسمك وصورتك ورقم تلفونك، وبيقلب بضغطة أو بزرار «قلب» تحته، وضهره فيه زر «تواصل مع الدعم»\n\n📡 استيراد الترددات\n• استيراد ترددات الأقمار من النت أو من ملف lamedb، مع شاشة معاينة تختار منها اللي يتطبق\n\n🗂️ ملفات وقنوات\n• إضافة قناة يدوي وتعديل التردد والـPID\n• فتح نسخة فلاش كاملة واستخراج القنوات منها\n• مكتبة فلاش دامب جوه البرنامج\n• دعم NADCO NC66R شيب 1506F\n• أسماء القنوات العربية بترميزاتها المختلفة بقت تظهر صح\n• زرار يضيف HD للأسماء، مع تراجع وإعادة\n\n📱 على أي جهاز\n• المحتوى بقى ينزل تحت شريط الحالة والكاميرا المثقوبة صح على أي هاتف\n• أحجام بتتظبط لوحدها على الشاشات الصغيرة\n\nاكتشف بنفسك\n\n🚀 Sunplus Editor v948\n\n🎨 New look\n• Full light and dark themes with a new background\n• A new app icon\n• The account card is now glass with an animated colored edge: your name, photo and phone, flips with a tap or the «Flip» button under it, and the back has a «Contact support» button\n\n📡 Transponder import\n• Import satellite transponders from the internet or a lamedb file, with a preview screen where you pick what to apply\n\n🗂️ Files and channels\n• Add a channel by hand and edit frequency and PID\n• Open a full flash dump and extract its channels\n• Flash dumps library inside the app\n• NADCO NC66R (1506F) support\n• Arabic channel names now show correctly in their different encodings\n• A button that adds HD to names, with undo and redo\n\n📱 On any device\n• Content now sits correctly under the status bar and the punch-hole camera on any phone\n• Sizes adjust themselves on small screens\n\nDiscover it yourself",
+ "whats_new": "🚀 تحديث محرر القنوات v958\n\n🎨 كارت الحساب\n• تعدّل اسمك من الكارت: دوسة على الاسم (جنبه ✎)\n• تعدّل رقم موبايلك من الكارت: دوسة على الرقم (جنبه ✎)\n• تغيّر صورتك من الكارت: «✎ صورة» تحت الصورة\n• صورتك بقت تبان في لوحة المتابعة عند المطوّر\n\n✨ الإضاءة\n• «الإضاءة» بقت شغالة افتراضيًا، وتقدر تقفلها من الشيب اللي فوق\n\nاكتشف بنفسك\n\n🚀 Sunplus Editor v958\n\n🎨 Account card\n• Edit your name from the card: tap the name (the ✎ next to it)\n• Edit your phone number from the card: tap the number (the ✎ next to it)\n• Change your photo from the card: «✎ صورة» under the photo\n• Your photo now shows in the developer's follow-up panel\n\n✨ Glow\n• «الإضاءة» is now on by default, and you can switch it off from the chip at the top\n\nDiscover it yourself",
  "donation": {
   "title": "سمير رشوان",
   "subtitle": "دعمك يساعدنا",
