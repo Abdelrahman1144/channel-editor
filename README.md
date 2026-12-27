@@ -202,10 +202,7 @@ https://github.com/Abdelrahman1144/channel-editor/releases/latest
 
 Windows 64-bit app with an Arabic interface. Supports Sunplus, CHMax, LG (.TLL) and Samsung files, and always saves to a new file.
 
-<p align="center"><a href="https://github.com/Abdelrahman1144/channel-editor/releases/download/windows-v3-beta/ChannelEditor-windows-beta.exe"><img src="docs/windows/win-download.png" alt="Download for Windows"></a></p>
-
-- 📥 تحميل مباشر / Direct download: https://github.com/Abdelrahman1144/channel-editor/releases/download/windows-v3-beta/ChannelEditor-windows-beta.exe
-- 📝 ملاحظات النسخة / Release notes: https://github.com/Abdelrahman1144/channel-editor/releases/tag/windows-v3-beta
+<p align="center"><b>📩 نسخة ويندوز متاحة بالطلب / Windows build available on request</b></p>
 
 <p align="center"><img src="docs/windows/win-features.png" alt="Windows version at a glance"></p>
 
