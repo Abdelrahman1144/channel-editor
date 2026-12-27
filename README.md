@@ -1,27 +1,93 @@
 <div align="center">
 
-<img src="docs/icon.png" width="96" height="96" alt="Channel Editor icon">
+<img src="docs/icon.png" width="108" height="108" alt="محرر القنوات — Sunplus Editor">
 
-![channel-editor](docs/banner.png)
+<img src="docs/banner.png" alt="محرر القنوات — Sunplus Editor">
 
-An Android app with a simple Arabic interface to edit receiver and TV channel files. Every save creates a new file, the original is never changed.
+تطبيق Android بواجهة عربية لتعديل ملفات القنوات والريسيفرات. الحفظ دايماً في ملف جديد، والملف الأصلي ما بيتغيّرش.
 
-تطبيق Android بواجهة عربية بسيطة لتعديل ملفات القنوات. الحفظ دايماً في ملف جديد، والملف الأصلي ما بيتغيّرش.
+An Android app with an Arabic interface to edit TV channel and receiver files. Every save creates a new file, the original is never changed.
 
-![release](https://img.shields.io/github/v/release/Abdelrahman1144/channel-editor?color=2563eb&label=release) ![downloads](https://img.shields.io/github/downloads/Abdelrahman1144/channel-editor/total?color=16a34a&label=downloads) ![platform](https://img.shields.io/badge/platform-Android-3ddc84?logo=android&logoColor=white) ![stars](https://img.shields.io/github/stars/Abdelrahman1144/channel-editor?style=flat&color=eab308) ![min Android](https://img.shields.io/badge/min%20Android-6.0%2B-0d9488) ![file types](https://img.shields.io/badge/file%20types-7-7c3aed) ![ready files](https://img.shields.io/badge/ready%20files-99%20%2B%2039-e11d48)
+![version](https://img.shields.io/badge/version-948-8B5CF6?style=flat-square)
+![forced update](https://img.shields.io/badge/update-forced-7C3AED?style=flat-square)
+![platform](https://img.shields.io/badge/platform-Android-3DDC84?style=flat-square&logo=android&logoColor=white)
+![min Android](https://img.shields.io/badge/min%20Android-7.0%2B-0D9488?style=flat-square)
+![downloads](https://img.shields.io/github/downloads/Abdelrahman1144/channel-editor/total?style=flat-square&color=16A34A&label=downloads)
+![stars](https://img.shields.io/github/stars/Abdelrahman1144/channel-editor?style=flat-square&color=EAB308)
 
-[📥 Download](#-التحميل--download) · [📸 Screenshots](#-لقطات-الشاشة--screenshots) · [✨ Features](#-المزايا-الكاملة-بالعربية) · [🇬🇧 English](#-full-features-in-english) · [💻 Windows](#-نسخة-ويندوز-beta--windows-version-beta) · [🧩 Build](#-البناء-من-المصدر--build-from-source)
+<a href="https://is.gd/hQlwAR"><img src="docs/btn-download.png" width="320" alt="تحميل النسخة الجديدة — Download v948"></a>
+
+[📥 التحميل](#-التحميل--download) · [🆕 الجديد في v948](#-الجديد-في-v948--whats-new-in-v948) · [🖼️ الصور](#-لقطات-الشاشة--screenshots) · [✨ المميزات](#-المزايا-الكاملة-بالعربية) · [❓ الأسئلة الشائعة](#-الأسئلة-الشائعة--faq) · [🇬🇧 English](#-full-features-in-english) · [🧩 البناء](#-البناء-من-المصدر--build-from-source)
 
 </div>
 
-## 📊 Overview / نظرة عامة
+## 📊 نظرة عامة / Overview
 
-![overview](docs/overview.png)
+تطبيق Android عربي لتعديل ملفات القنوات والريسيفرات: صن بلص db15 وTwin وCHMax وGX وHiSilicon وشاشات LG وSamsung، مع مكتبة ملفات جاهزة، واستيراد ترددات الأقمار، وتحديث أونلاين.
 
+An Arabic Android app for editing TV channel and receiver files: Sunplus db15, Twin, CHMax, GX, HiSilicon, LG and Samsung screens, plus a ready-file library, satellite transponder import, and online updates.
 
-تطبيق Android بواجهة عربية بسيطة لتعديل ملفات القنوات: صن بلص db15 وTwin وCHMax وGX وHiSilicon وشاشات LG وSamsung.
+| | |
+|---|---|
+| **آخر إصدار / Latest release** | **v948** — [صفحة الإصدار](https://github.com/Abdelrahman1144/channel-editor/releases/latest) |
+| **التحميل السريع / Quick download** | [is.gd/hQlwAR](https://is.gd/hQlwAR) |
+| **التحديث / Update** | إجباري — النسخ الأقدم من 948 بتتوقف لحد ما تتحدّث · Forced — anything below 948 is blocked until updated |
+| **الأجهزة / Devices** | Android 7.0+ (API 24) |
 
-آخر إصدار منشور: **v137** (12.1 ميجا) — [صفحة الإصدار](https://github.com/Abdelrahman1144/channel-editor/releases/latest).
+## 🆕 الجديد في v948 / What's new in v948
+
+<table>
+  <tr>
+    <td align="center" valign="top"><a href="docs/promo/1-hero.jpg"><img src="docs/promo/1-hero.jpg" width="260" alt="الشكل الجديد"></a><br><sub><b>الشكل الجديد</b><br>New look</sub></td>
+    <td align="center" valign="top"><a href="docs/promo/2-card.jpg"><img src="docs/promo/2-card.jpg" width="260" alt="كارت الحساب"></a><br><sub><b>كارت الحساب</b><br>Account card</sub></td>
+    <td align="center" valign="top"><a href="docs/promo/3-themes.jpg"><img src="docs/promo/3-themes.jpg" width="260" alt="فاتح وداكن"></a><br><sub><b>فاتح وداكن</b><br>Light and dark</sub></td>
+    <td align="center" valign="top"><a href="docs/promo/4-whatsnew.jpg"><img src="docs/promo/4-whatsnew.jpg" width="260" alt="الجديد في v948"></a><br><sub><b>الجديد في v948</b><br>What's new</sub></td>
+  </tr>
+</table>
+
+🎨 شكل جديد
+- وضع فاتح وداكن كامل بخلفية جديدة
+- أيقونة جديدة للبرنامج
+- كارت الحساب بقى زجاجي بحافة ملوّنة متحركة، فيه اسمك وصورتك ورقم تلفونك، وبيقلب بضغطة أو بزرار «قلب» تحته، وضهره فيه زر «تواصل مع الدعم»
+
+📡 استيراد الترددات
+- استيراد ترددات الأقمار من النت أو من ملف lamedb، مع شاشة معاينة تختار منها اللي يتطبق
+
+🗂️ ملفات وقنوات
+- إضافة قناة يدوي وتعديل التردد والـPID
+- فتح نسخة فلاش كاملة واستخراج القنوات منها
+- مكتبة فلاش دامب جوه البرنامج
+- دعم NADCO NC66R شيب 1506F
+- أسماء القنوات العربية بترميزاتها المختلفة بقت تظهر صح
+- زرار يضيف HD للأسماء، مع تراجع وإعادة
+
+📱 على أي جهاز
+- المحتوى بقى ينزل تحت شريط الحالة والكاميرا المثقوبة صح على أي هاتف
+- أحجام بتتظبط لوحدها على الشاشات الصغيرة
+
+اكتشف بنفسك
+
+🎨 New look
+- Full light and dark themes with a new background
+- A new app icon
+- The account card is now glass with an animated colored edge: your name, photo and phone, flips with a tap or the «Flip» button under it, and the back has a «Contact support» button
+
+📡 Transponder import
+- Import satellite transponders from the internet or a lamedb file, with a preview screen where you pick what to apply
+
+🗂️ Files and channels
+- Add a channel by hand and edit frequency and PID
+- Open a full flash dump and extract its channels
+- Flash dumps library inside the app
+- NADCO NC66R (1506F) support
+- Arabic channel names now show correctly in their different encodings
+- A button that adds HD to names, with undo and redo
+
+📱 On any device
+- Content now sits correctly under the status bar and the punch-hole camera on any phone
+- Sizes adjust themselves on small screens
+
+Discover it yourself
 
 ## 📸 لقطات الشاشة / Screenshots
 
@@ -192,7 +258,21 @@ Screenshots of the app as it appears on a phone, grouped by screen. Tap any imag
 
 ## 📥 التحميل / Download
 
-https://github.com/Abdelrahman1144/channel-editor/releases/latest
+<a href="https://is.gd/hQlwAR"><b>⬇️ is.gd/hQlwAR</b></a> — لينك مختصر بيوّدي على آخر نسخة / short link to the latest build
+
+| | |
+|---|---|
+| **الملف / File** | `SunplusEditor-v948.apk` |
+| **الحجم / Size** | 14,837,943 بايت (14.15 ميجا) |
+| **الإصدار / Version** | 948 (versionCode 948) |
+| **SHA-256** | `699b276424ee8e41e50ab5c772769af26c6a255349fb4a910098f872546af01f` |
+| **التوقيع / Signer** | `CN=SunEdit` |
+| **صفحة الإصدار / Release page** | https://github.com/Abdelrahman1144/channel-editor/releases/latest |
+
+التحديث إجباري: أي نسخة أقدم من 948 مش هتشتغل غير بعد التحديث.
+The update is forced: any build below 948 stays blocked until it is updated.
+
+نسخة ويندوز / Windows version: بالطلب من داخل التطبيق (زر «تواصل مع الدعم») — available on request from inside the app.
 
 ### 💻 نسخة ويندوز (Beta) / Windows version (Beta)
 
@@ -210,9 +290,9 @@ Windows 64-bit app with an Arabic interface. Supports Sunplus, CHMax, LG (.TLL) 
 
 #### 🖼️ واجهة البرنامج / App interface
 
-واجهة البرنامج كما تظهر عند التشغيل، مأخوذة من ملف الواجهة الموجود داخل ملف exe وعرضها في المتصفح. لم يتم تشغيل البرنامج نفسه على ويندوز لأخذ هذه الصور، ورقم الهاتف مغمّش.
+واجهة البرنامج كما تظهر عند التشغيل، مأخوذة من ملف الواجهة الموجود داخل ملف exe وعرضها في المتصفح. لم يتم تشغيل البرنامج نفسه على ويندوز لأخذ هذه الصور.
 
-The program's own interface, taken from the interface file embedded in the .exe and rendered in a browser. The program itself was not run on Windows for these images, and the phone number is blurred.
+The program's own interface, taken from the interface file embedded in the .exe and rendered in a browser. The program itself was not run on Windows for these images.
 
 <p align="center"><img src="docs/windows/win-ui-home.png" width="560" alt="Windows home screen"> <img src="docs/windows/win-ui-about.png" width="560" alt="Windows support and about cards"></p>
 
@@ -458,7 +538,7 @@ Device software
 
 ## 🔒 التوافق والخصوصية / Compatibility and privacy
 
-- الحد الأدنى Android 6.0 (API 23)، والإصدار المستهدف Android 16 (API 36).
+- الحد الأدنى Android 7.0 (API 24)، والإصدار المستهدف Android 16 (API 36).
 - ملفات «ملفاتي» تبقى في التخزين الخاص بالتطبيق على الهاتف.
 - التطبيق لا يرفع ملفات القنوات إلى خادم.
 
@@ -496,11 +576,48 @@ Build with `./build.sh` — the version comes from the `VERSION` file.
 
 Note: `apk_sha256` is recorded for reference; the app does not verify it yet.
 
-## 👨‍💻 المطور / Developer
+## ❓ الأسئلة الشائعة / FAQ
 
-عبدالرحمن عبدالونيس
+**هل التحديث إجباري؟**
+أيوه. أي نسخة أقدم من 948 بتتوقف لحد ما تحدّث من لينك التحميل فوق.
 
-للإبلاغ عن مشكلة أو طلب ميزة، استخدم زر «إرسال تقرير للمطور» داخل التطبيق.
-To report a problem or request a feature, use the “Send report to developer” button inside the app.
+**Is the update forced?**
+Yes. Any build below 948 is blocked until you update from the download link above.
 
-© جميع الحقوق محفوظة.
+**هل التعديل بيغيّر الملف الأصلي؟**
+لأ. كل حفظ بيعمل ملف جديد، والملف الأصلي بيفضل زي ما هو.
+
+**Does editing change the original file?**
+No. Every save writes a new file and the original stays untouched.
+
+**إيه الأجهزة المدعومة؟**
+Android 7.0 وأحدث.
+
+**Which devices are supported?**
+Android 7.0 and newer.
+
+**التطبيق محتاج إنترنت؟**
+تعديل الملفات شغال من غير نت. النت مطلوب للتحديث ولمكتبة الملفات الجاهزة واستيراد الترددات.
+
+**Does the app need internet?**
+Editing files works offline. Internet is used for updates, the ready-file library, and transponder import.
+
+**إزاي أوصل للدعم؟**
+من داخل التطبيق: الرئيسية ← كارت الحساب ← زرار «تواصل مع الدعم». مفيش أرقام أو إيميلات هنا.
+
+**How do I reach support?**
+From inside the app: home → account card → «Contact support». No numbers or emails are listed here.
+
+**في نسخة ويندوز؟**
+أيوه، 64-bit، ومتاحة بالطلب من داخل التطبيق.
+
+**Is there a Windows version?**
+Yes, 64-bit, available on request from inside the app.
+
+## 👨‍💻 الدعم والمطور / Support and developer
+
+تطبيق **محرر القنوات / Sunplus Editor**. للإبلاغ عن مشكلة أو طلب ميزة، استخدم زر «إرسال تقرير للمطور» جوه التطبيق أو زرار «تواصل مع الدعم» في كارت الحساب.
+
+**Sunplus Editor.** To report a problem or request a feature, use the “Send report to developer” button inside the app or the “Contact support” button on the account card.
+
+© جميع الحقوق محفوظة / All rights reserved.
