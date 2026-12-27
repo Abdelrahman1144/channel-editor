@@ -8,16 +8,16 @@
 
 An Android app with an Arabic interface to edit TV channel and receiver files. Every save creates a new file, the original is never changed.
 
-![version](https://img.shields.io/badge/version-948-8B5CF6?style=flat-square)
+![version](https://img.shields.io/badge/version-958-8B5CF6?style=flat-square)
 ![forced update](https://img.shields.io/badge/update-forced-7C3AED?style=flat-square)
 ![platform](https://img.shields.io/badge/platform-Android-3DDC84?style=flat-square&logo=android&logoColor=white)
 ![min Android](https://img.shields.io/badge/min%20Android-7.0%2B-0D9488?style=flat-square)
 ![downloads](https://img.shields.io/github/downloads/Abdelrahman1144/channel-editor/total?style=flat-square&color=16A34A&label=downloads)
 ![stars](https://img.shields.io/github/stars/Abdelrahman1144/channel-editor?style=flat-square&color=EAB308)
 
-<a href="https://is.gd/hQlwAR"><img src="docs/btn-download.png" width="320" alt="تحميل النسخة الجديدة — Download v948"></a>
+<a href="https://is.gd/6A9FBU"><img src="docs/btn-download.png" width="320" alt="تحميل النسخة الجديدة — Download v958"></a>
 
-[📥 التحميل](#-التحميل--download) · [🆕 الجديد في v948](#-الجديد-في-v948--whats-new-in-v948) · [🖼️ الصور](#-لقطات-الشاشة--screenshots) · [✨ المميزات](#-المزايا-الكاملة-بالعربية) · [❓ الأسئلة الشائعة](#-الأسئلة-الشائعة--faq) · [🇬🇧 English](#-full-features-in-english) · [🧩 البناء](#-البناء-من-المصدر--build-from-source)
+[📥 التحميل](#-التحميل--download) · [🆕 الجديد في v958](#-الجديد-في-v958--whats-new-in-v958) · [🖼️ الصور](#-لقطات-الشاشة--screenshots) · [✨ المميزات](#-المزايا-الكاملة-بالعربية) · [❓ الأسئلة الشائعة](#-الأسئلة-الشائعة--faq) · [🇬🇧 English](#-full-features-in-english) · [🧩 البناء](#-البناء-من-المصدر--build-from-source)
 
 </div>
 
@@ -29,63 +29,41 @@ An Arabic Android app for editing TV channel and receiver files: Sunplus db15, T
 
 | | |
 |---|---|
-| **آخر إصدار / Latest release** | **v948** — [صفحة الإصدار](https://github.com/Abdelrahman1144/channel-editor/releases/latest) |
-| **التحميل السريع / Quick download** | [is.gd/hQlwAR](https://is.gd/hQlwAR) |
-| **التحديث / Update** | إجباري — النسخ الأقدم من 948 بتتوقف لحد ما تتحدّث · Forced — anything below 948 is blocked until updated |
+| **آخر إصدار / Latest release** | **v958** — [صفحة الإصدار](https://github.com/Abdelrahman1144/channel-editor/releases/latest) |
+| **التحميل السريع / Quick download** | [is.gd/6A9FBU](https://is.gd/6A9FBU) |
+| **التحديث / Update** | إجباري — النسخ الأقدم من 958 بتتوقف لحد ما تتحدّث · Forced — anything below 958 is blocked until updated |
 | **الأجهزة / Devices** | Android 7.0+ (API 24) |
 
-## 🆕 الجديد في v948 / What's new in v948
+## 🆕 الجديد في v958 / What's new in v958
 
 <table>
   <tr>
     <td align="center" valign="top"><a href="docs/promo/1-hero.jpg"><img src="docs/promo/1-hero.jpg" width="260" alt="الشكل الجديد"></a><br><sub><b>الشكل الجديد</b><br>New look</sub></td>
     <td align="center" valign="top"><a href="docs/promo/2-card.jpg"><img src="docs/promo/2-card.jpg" width="260" alt="كارت الحساب"></a><br><sub><b>كارت الحساب</b><br>Account card</sub></td>
     <td align="center" valign="top"><a href="docs/promo/3-themes.jpg"><img src="docs/promo/3-themes.jpg" width="260" alt="فاتح وداكن"></a><br><sub><b>فاتح وداكن</b><br>Light and dark</sub></td>
-    <td align="center" valign="top"><a href="docs/promo/4-whatsnew.jpg"><img src="docs/promo/4-whatsnew.jpg" width="260" alt="الجديد في v948"></a><br><sub><b>الجديد في v948</b><br>What's new</sub></td>
+    <td align="center" valign="top"><a href="docs/promo/4-whatsnew.jpg"><img src="docs/promo/4-whatsnew.jpg" width="260" alt="الجديد في v958"></a><br><sub><b>الجديد في v958</b><br>What's new</sub></td>
   </tr>
 </table>
 
-🎨 شكل جديد
-- وضع فاتح وداكن كامل بخلفية جديدة
-- أيقونة جديدة للبرنامج
-- كارت الحساب بقى زجاجي بحافة ملوّنة متحركة، فيه اسمك وصورتك ورقم تلفونك، وبيقلب بضغطة أو بزرار «قلب» تحته، وضهره فيه زر «تواصل مع الدعم»
+🎨 كارت الحساب
+- تعدّل اسمك من الكارت: دوسة على الاسم (جنبه ✎)
+- تعدّل رقم موبايلك من الكارت: دوسة على الرقم (جنبه ✎)
+- تغيّر صورتك من الكارت: «✎ صورة» تحت الصورة
+- صورتك بقت تبان في لوحة المتابعة عند المطوّر
 
-📡 استيراد الترددات
-- استيراد ترددات الأقمار من النت أو من ملف lamedb، مع شاشة معاينة تختار منها اللي يتطبق
-
-🗂️ ملفات وقنوات
-- إضافة قناة يدوي وتعديل التردد والـPID
-- فتح نسخة فلاش كاملة واستخراج القنوات منها
-- مكتبة فلاش دامب جوه البرنامج
-- دعم NADCO NC66R شيب 1506F
-- أسماء القنوات العربية بترميزاتها المختلفة بقت تظهر صح
-- زرار يضيف HD للأسماء، مع تراجع وإعادة
-
-📱 على أي جهاز
-- المحتوى بقى ينزل تحت شريط الحالة والكاميرا المثقوبة صح على أي هاتف
-- أحجام بتتظبط لوحدها على الشاشات الصغيرة
+✨ الإضاءة
+- «الإضاءة» بقت شغالة افتراضيًا، وتقدر تقفلها من الشيب اللي فوق
 
 اكتشف بنفسك
 
-🎨 New look
-- Full light and dark themes with a new background
-- A new app icon
-- The account card is now glass with an animated colored edge: your name, photo and phone, flips with a tap or the «Flip» button under it, and the back has a «Contact support» button
+🎨 Account card
+- Edit your name from the card: tap the name (the ✎ next to it)
+- Edit your phone number from the card: tap the number (the ✎ next to it)
+- Change your photo from the card: «✎ صورة» under the photo
+- Your photo now shows in the developer's follow-up panel
 
-📡 Transponder import
-- Import satellite transponders from the internet or a lamedb file, with a preview screen where you pick what to apply
-
-🗂️ Files and channels
-- Add a channel by hand and edit frequency and PID
-- Open a full flash dump and extract its channels
-- Flash dumps library inside the app
-- NADCO NC66R (1506F) support
-- Arabic channel names now show correctly in their different encodings
-- A button that adds HD to names, with undo and redo
-
-📱 On any device
-- Content now sits correctly under the status bar and the punch-hole camera on any phone
-- Sizes adjust themselves on small screens
+✨ Glow
+- «الإضاءة» is now on by default, and you can switch it off from the chip at the top
 
 Discover it yourself
 
@@ -258,19 +236,19 @@ Screenshots of the app as it appears on a phone, grouped by screen. Tap any imag
 
 ## 📥 التحميل / Download
 
-<a href="https://is.gd/hQlwAR"><b>⬇️ is.gd/hQlwAR</b></a> — لينك مختصر بيوّدي على آخر نسخة / short link to the latest build
+<a href="https://is.gd/6A9FBU"><b>⬇️ is.gd/6A9FBU</b></a> — لينك مختصر بيوّدي على آخر نسخة / short link to the latest build
 
 | | |
 |---|---|
-| **الملف / File** | `SunplusEditor-v948.apk` |
+| **الملف / File** | `SunplusEditor-v958.apk` |
 | **الحجم / Size** | 14,837,943 بايت (14.15 ميجا) |
-| **الإصدار / Version** | 948 (versionCode 948) |
-| **SHA-256** | `699b276424ee8e41e50ab5c772769af26c6a255349fb4a910098f872546af01f` |
+| **الإصدار / Version** | 958 (versionCode 958) |
+| **SHA-256** | `9ad3796f06cda2cfe0ae3fc3a235bb96ff38e7b1cb890caa3fdd861042ffbc12` |
 | **التوقيع / Signer** | `CN=SunEdit` |
 | **صفحة الإصدار / Release page** | https://github.com/Abdelrahman1144/channel-editor/releases/latest |
 
-التحديث إجباري: أي نسخة أقدم من 948 مش هتشتغل غير بعد التحديث.
-The update is forced: any build below 948 stays blocked until it is updated.
+التحديث إجباري: أي نسخة أقدم من 958 مش هتشتغل غير بعد التحديث.
+The update is forced: any build below 958 stays blocked until it is updated.
 
 نسخة ويندوز / Windows version: بالطلب من داخل التطبيق (زر «تواصل مع الدعم») — available on request from inside the app.
 
@@ -579,10 +557,10 @@ Note: `apk_sha256` is recorded for reference; the app does not verify it yet.
 ## ❓ الأسئلة الشائعة / FAQ
 
 **هل التحديث إجباري؟**
-أيوه. أي نسخة أقدم من 948 بتتوقف لحد ما تحدّث من لينك التحميل فوق.
+أيوه. أي نسخة أقدم من 958 بتتوقف لحد ما تحدّث من لينك التحميل فوق.
 
 **Is the update forced?**
-Yes. Any build below 948 is blocked until you update from the download link above.
+Yes. Any build below 958 is blocked until you update from the download link above.
 
 **هل التعديل بيغيّر الملف الأصلي؟**
 لأ. كل حفظ بيعمل ملف جديد، والملف الأصلي بيفضل زي ما هو.
