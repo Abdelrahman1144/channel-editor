@@ -834,13 +834,13 @@
    "sha256": "5b6e328b38fe1ba5341df58a2ceb64bfe66d4797971ec158defeaa83246bcc15"
   }
  ],
- "updated": "2026-12-25",
- "min_version": 261,
+ "updated": "2026-12-27",
+ "min_version": 948,
  "licensing_enabled": true,
  "trial_days": 15,
- "apk_version": 261,
- "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v261/SunplusEditor-v261.apk",
- "apk_sha256": "54172436e7ab37de45202ff0eb1b2d1758723ee5f864e4b2cf6a1ef99387fbfc",
+ "apk_version": 948,
+ "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v948/SunplusEditor-v948.apk",
+ "apk_sha256": "699b276424ee8e41e50ab5c772769af26c6a255349fb4a910098f872546af01f",
  "firmware": [
   {
    "group": "معالج 1506tv / 1506 hv",
@@ -1141,7 +1141,7 @@
    "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/191_TIGER_T5_-PRO_V2.47.bin"
   }
  ],
- "whats_new": "🇪🇬 كارت جديد في الرئيسية: «فلاشات دامب» — كل فلاشة بمقاسها وموديل رسيفرها\n🇪🇬 التحميل جوه التطبيق: شريط تقدّم، والحفظ في التنزيلات باسم الملف الصح\n🇪🇬 كل ملف بيتأكد بالبصمة قبل ما يتحفظ، والقايمة بتتحدّث أونلاين من غير تحديث جديد\n\n🇬🇧 A new \"Flash dumps\" card on the home screen, every dump listed by receiver and flash size\n🇬🇧 Downloads run inside the app: a progress bar, saved to Downloads with the right file name\n🇬🇧 Every file is verified by its checksum, and the list updates online without a new release",
+ "whats_new": "🚀 تحديث محرر القنوات v948\n\n🎨 شكل جديد\n• وضع فاتح وداكن كامل بخلفية جديدة\n• أيقونة جديدة للبرنامج\n• كارت الحساب بقى زجاجي بحافة ملوّنة متحركة، فيه اسمك وصورتك ورقم تلفونك، وبيقلب بضغطة أو بزرار «قلب» تحته، وضهره فيه زر «تواصل مع الدعم»\n\n📡 استيراد الترددات\n• استيراد ترددات الأقمار من النت أو من ملف lamedb، مع شاشة معاينة تختار منها اللي يتطبق\n\n🗂 ملفات وقنوات\n• إضافة قناة يدوي وتعديل التردد والـPID\n• فتح نسخة فلاش كاملة واستخراج القنوات منها\n• مكتبة فلاش دامب جوه البرنامج\n• دعم NADCO NC66R شيب 1506F\n• أسماء القنوات العربية بترميزاتها المختلفة بقت تظهر صح\n• زرار يضيف HD للأسماء، مع تراجع وإعادة\n\n📱 على أي جهاز\n• المحتوى بقى ينزل تحت شريط الحالة والكاميرا المثقوبة صح على أي هاتف\n• أحجام بتتظبط لوحدها على الشاشات الصغيرة\n\n🚀 Sunplus Editor v948\n\n🎨 New look\n• Full light and dark themes with a new background\n• A new app icon\n• The account card is now glass with an animated colored edge: your name, photo and phone, flips with a tap or the «Flip» button under it, and the back has a «Contact support» button\n\n📡 Transponder import\n• Import satellite transponders from the internet or a lamedb file, with a preview screen where you pick what to apply\n\n🗂 Files and channels\n• Add a channel by hand and edit frequency and PID\n• Open a full flash dump and extract its channels\n• Flash dumps library inside the app\n• NADCO NC66R (1506F) support\n• Arabic channel names now show correctly in their different encodings\n• A button that adds HD to names, with undo and redo\n\n📱 On any device\n• Content now sits correctly under the status bar and the punch-hole camera on any phone\n• Sizes adjust themselves on small screens",
  "donation": {
   "title": "سمير رشوان",
   "subtitle": "دعمك يساعدنا",
