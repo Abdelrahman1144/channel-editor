@@ -1,7 +1,8 @@
 {
   "banned_devices": [
     "VSKUYWJF",
-    "VSKU-YWJF"
+    "VSKU-YWJF",
+    "ZZZZ-0000"
   ],
   "base": "https://raw.githubusercontent.com/Abdelrahman1144/channel-editor/main/channel-files/",
   "files": [
@@ -1153,12 +1154,7 @@
     "name": "سمير رشوان",
     "phone": "01060299837"
   },
-  "revoked_devices": [
-    {
-      "id": "ZZZZ-0000",
-      "at": 1798460219635
-    }
-  ],
+  "revoked_devices": [],
   "revoke_all_at": 0,
   "exempt_phones": [
     "01029045206"
