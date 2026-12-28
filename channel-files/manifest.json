@@ -835,12 +835,12 @@
   }
  ],
  "updated": "2026-12-28",
- "min_version": 958,
+ "min_version": 964,
  "licensing_enabled": true,
  "trial_days": 15,
- "apk_version": 958,
- "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v958/SunplusEditor-v958.apk",
- "apk_sha256": "9ad3796f06cda2cfe0ae3fc3a235bb96ff38e7b1cb890caa3fdd861042ffbc12",
+ "apk_version": 964,
+ "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v964/SunplusEditor-v964.apk",
+ "apk_sha256": "b14b0c02d706c03d5082e55b94d0e3c975e9ab5dbbe7fb2bdf7a93aee3cf6d5c",
  "firmware": [
   {
    "group": "معالج 1506tv / 1506 hv",
@@ -1141,7 +1141,7 @@
    "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/191_TIGER_T5_-PRO_V2.47.bin"
   }
  ],
- "whats_new": "🚀 تحديث محرر القنوات v958\n\n🎨 كارت الحساب\n• تعدّل اسمك من الكارت: دوسة على الاسم (جنبه ✎)\n• تعدّل رقم موبايلك من الكارت: دوسة على الرقم (جنبه ✎)\n• تغيّر صورتك من الكارت: «✎ صورة» تحت الصورة\n• صورتك بقت تبان في لوحة المتابعة عند المطوّر\n\n✨ الإضاءة\n• «الإضاءة» بقت شغالة افتراضيًا، وتقدر تقفلها من الشيب اللي فوق\n\nاكتشف بنفسك\n\n🚀 Sunplus Editor v958\n\n🎨 Account card\n• Edit your name from the card: tap the name (the ✎ next to it)\n• Edit your phone number from the card: tap the number (the ✎ next to it)\n• Change your photo from the card: «✎ صورة» under the photo\n• Your photo now shows in the developer's follow-up panel\n\n✨ Glow\n• «الإضاءة» is now on by default, and you can switch it off from the chip at the top\n\nDiscover it yourself",
+ "whats_new": "🛰 نسخ قمر من ملف تاني\n\n• من «دمج ملفات القنوات» ← «نسخ قمر من ملف تاني»\n• تختار ملف القنوات المصدر، تحدد الأقمار اللي عايزها، وتشوف معاينة قبل التنفيذ\n• بيضيف الأقمار والترددات والقنوات — واللي موجود عندك بالفعل مش بيتكرر\n• فيه تراجع لو غيّرت رأيك\n\n💻 كارت نسخة ويندوز\n\n• كارت جديد في الرئيسية لنسخة الكمبيوتر — اللينك هيظهر فيه أول ما النسخة تبقى جاهزة\n\nاكتشف بنفسك\n\n🛰 Copy a satellite from another file\n\n• From «دمج ملفات القنوات» ← «نسخ قمر من ملف تاني»\n• Pick the source channel file, tick the satellites you want, preview, then apply\n• Adds the satellites, transponders and channels — anything you already have is skipped\n• Undo is there if you change your mind\n\n💻 Windows version card\n\n• A new card on the home screen for the PC version — the link appears there as soon as it is ready\n\nDiscover it yourself",
  "donation": {
   "title": "سمير رشوان",
   "subtitle": "دعمك يساعدنا",
