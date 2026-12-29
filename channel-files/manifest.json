@@ -1141,7 +1141,7 @@
    "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/191_TIGER_T5_-PRO_V2.47.bin"
   }
  ],
- "whats_new": "🎬 ملفات قنوات الشاشات — جديد\nقسم جديد جوه البرنامج لملفات قنوات الشاشات: إل جي، سامسونج، توشيبة وتورنيدو، وTCL.\n🔍 اختار موديلك\nبحث بالاسم أو بالكود، أو تبويب لكل ماركة.\n⬇️ نزّل وافتح\nملف واحد بالطلب، وبعد التحميل بيفتح على المحرر المناسب أوتوماتيك.\n\n🎬 TV Channel Files — New\nA new section for TV channel files: LG, Samsung, Toshiba/Tornado and TCL.\n🔍 Find your model\nSearch by name or code, or pick a brand tab.\n⬇️ Download and open\nOne file per request, and it opens in the right editor automatically.",
+ "whats_new": "🎬 ملفات قنوات الشاشات — جديد\nقسم جديد جوه البرنامج لملفات قنوات الشاشات، وبنبقى بندعم:\n• إل جي — ملفات TLL\n• سامسونج — ملفات Channel list بصيغة zip\n• توشيبة وتورنيدو وهايسنس ونيكاي — ملفات servicelist.db وchannel.db\n• TCL — ملفات القنوات\n🔍 اختار موديلك\nبحث بالاسم أو بالكود، أو تبويب لكل ماركة.\n⬇️ نزّل وافتح\nملف واحد بالطلب، وبعد التحميل بيفتح على المحرر المناسب أوتوماتيك.\n\n🎬 TV Channel Files — New\nA new section for TV channel files, now supporting:\n• LG — TLL files\n• Samsung — Channel list zip files\n• Toshiba, Tornado, Hisense and Nikai — servicelist.db and channel.db files\n• TCL — channel files\n🔍 Find your model\nSearch by name or code, or pick a brand tab.\n⬇️ Download and open\nOne file per request, and it opens in the right editor automatically.",
  "donation": {
   "title": "سمير رشوان",
   "subtitle": "دعمك يساعدنا",
