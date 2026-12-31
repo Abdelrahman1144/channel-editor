@@ -834,13 +834,13 @@
    "sha256": "5b6e328b38fe1ba5341df58a2ceb64bfe66d4797971ec158defeaa83246bcc15"
   }
  ],
- "updated": "2026-12-29",
- "min_version": 966,
+ "updated": "2026-12-31",
+ "min_version": 968,
  "licensing_enabled": true,
  "trial_days": 15,
- "apk_version": 966,
- "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v966/SunplusEditor-v966.apk",
- "apk_sha256": "8a595ff79a15af7e6f65ebe9af784338b71568f3ce39f10f31ca49ea66a2ede3",
+ "apk_version": 968,
+ "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v968/SunplusEditor-v968.apk",
+ "apk_sha256": "e004aa59dcd9437cefe317aeee09381c25be51fb4e220cfb39a9c4ed3f3ca4d1",
  "firmware": [
   {
    "group": "معالج 1506tv / 1506 hv",
@@ -1141,7 +1141,7 @@
    "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/191_TIGER_T5_-PRO_V2.47.bin"
   }
  ],
- "whats_new": "🎬 ملفات قنوات الشاشات — جديد\nقسم جديد جوه البرنامج لملفات قنوات الشاشات: إل جي، سامسونج، توشيبة وتورنيدو، وTCL.\nملفات إل جي وسامسونج وتوشيبة وتورنيدو بتتفتح وتتعدّل جوه البرنامج، وملفات TCL متاحة للتنزيل لحد ما نضيف قرايتها.\n📺 ملفات الرسيفرات\nمتاحة للتنزيل لكل الماركات: صن بلص، جي إكس، كيوماكس، سالك، سيناتور، علي، مونتاج، نوفاتك، وهيـوماكس.\n🔍 اختار موديلك\nبحث بالاسم أو بالكود، أو تبويب لكل ماركة.\n⬇️ نزّل وافتح\nملف واحد بالطلب، وبعد التحميل بيفتح على المحرر المناسب أوتوماتيك.\n\n🎬 TV Channel Files — New\nA new section for TV channel files: LG, Samsung, Toshiba/Tornado and TCL.\nLG, Samsung and Toshiba/Tornado files open and edit inside the app; TCL files are available to download until we add reading for them.\n📺 Receiver Files\nAvailable to download for every brand: Sunplus, GX, QMAX, Salk, Sinator, Ali, Montage, Novatek and Humax.\n🔍 Find your model\nSearch by name or code, or pick a brand tab.\n⬇️ Download and open\nOne file per request, and it opens in the right editor automatically.",
+ "whats_new": "🎬 ملفات قنوات الشاشات — جديد\nقسم جديد جوه البرنامج لملفات قنوات الشاشات: إل جي، سامسونج، توشيبة وتورنيدو، وTCL.\nملفات إل جي وسامسونج وتوشيبة وتورنيدو بتتفتح وتتعدّل جوه البرنامج، وملفات TCL بقت بتتفتح وتتعرض جوه البرنامج كمان.\n📺 ملفات الرسيفرات\nمتاحة للتنزيل لكل الماركات: صن بلص، جي إكس، كيوماكس، سالك، سيناتور، علي، مونتاج، نوفاتك، وهيـوماكس.\n🔍 اختار موديلك\nبحث بالاسم أو بالكود، أو تبويب لكل ماركة.\n⬇️ نزّل وافتح\nملف واحد بالطلب، وبعد التحميل بيفتح على المحرر المناسب أوتوماتيك — وأي ملف لسه مش مدعوم بيتكتب تحته «تنزيل فقط».\n\n🎬 TV Channel Files — New\nA new section for TV channel files: LG, Samsung, Toshiba/Tornado and TCL.\nLG, Samsung and Toshiba/Tornado files open and edit inside the app, and TCL files now open and read inside the app too.\n📺 Receiver Files\nAvailable to download for every brand: Sunplus, GX, QMAX, Salk, Sinator, Ali, Montage, Novatek and Humax.\n🔍 Find your model\nSearch by name or code, or pick a brand tab.\n⬇️ Download and open\nOne file per request, and it opens in the right editor automatically — any file the app cannot open yet is labelled download only.",
  "donation": {
   "title": "سمير رشوان",
   "subtitle": "دعمك يساعدنا",
