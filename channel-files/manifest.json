@@ -834,13 +834,13 @@
    "sha256": "5b6e328b38fe1ba5341df58a2ceb64bfe66d4797971ec158defeaa83246bcc15"
   }
  ],
- "updated": "2026-12-31",
- "min_version": 968,
+ "updated": "2027-01-01",
+ "min_version": 978,
  "licensing_enabled": true,
  "trial_days": 15,
- "apk_version": 968,
- "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v968/SunplusEditor-v968.apk",
- "apk_sha256": "e004aa59dcd9437cefe317aeee09381c25be51fb4e220cfb39a9c4ed3f3ca4d1",
+ "apk_version": 978,
+ "apk_url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/v978/SunplusEditor-v978.apk",
+ "apk_sha256": "2c948059de4cdc129a512e9af4f551a6a35b0cb0dbdd12f13f9b40cce0584043",
  "firmware": [
   {
    "group": "معالج 1506tv / 1506 hv",
@@ -1141,7 +1141,7 @@
    "url": "https://github.com/Abdelrahman1144/channel-editor/releases/download/firmware/191_TIGER_T5_-PRO_V2.47.bin"
   }
  ],
- "whats_new": "🎬 ملفات قنوات الشاشات — جديد\nقسم جديد جوه البرنامج لملفات قنوات الشاشات: إل جي، سامسونج، توشيبة وتورنيدو، وTCL.\nملفات إل جي وسامسونج وتوشيبة وتورنيدو بتتفتح وتتعدّل جوه البرنامج، وملفات TCL بقت بتتفتح وتتعرض جوه البرنامج كمان.\n📺 ملفات الرسيفرات\nمتاحة للتنزيل لكل الماركات: صن بلص، جي إكس، كيوماكس، سالك، سيناتور، علي، مونتاج، نوفاتك، وهيـوماكس.\n🔍 اختار موديلك\nبحث بالاسم أو بالكود، أو تبويب لكل ماركة.\n⬇️ نزّل وافتح\nملف واحد بالطلب، وبعد التحميل بيفتح على المحرر المناسب أوتوماتيك — وأي ملف لسه مش مدعوم بيتكتب تحته «تنزيل فقط».\n\n🎬 TV Channel Files — New\nA new section for TV channel files: LG, Samsung, Toshiba/Tornado and TCL.\nLG, Samsung and Toshiba/Tornado files open and edit inside the app, and TCL files now open and read inside the app too.\n📺 Receiver Files\nAvailable to download for every brand: Sunplus, GX, QMAX, Salk, Sinator, Ali, Montage, Novatek and Humax.\n🔍 Find your model\nSearch by name or code, or pick a brand tab.\n⬇️ Download and open\nOne file per request, and it opens in the right editor automatically — any file the app cannot open yet is labelled download only.",
+ "whats_new": "🔤 أسماء القنوات بالعربي\n• كل قناة بقت تظهر باسمها العربي تحت الاسم الأصلي، والملف نفسه ما بيتغيّرش\n• زر «تعريب» بيعرض لك الأسماء الأول: عربي + لاتيني، أو عربي فقط، أو قناة قناة\n• ملفات إل جي العربية بقت تظهر بأسماء قنواتها — كانت بتفتح بأسماء فاضية\n\n🔎 بحث بيلاقي بأي طريقة تكتب بيها\n• عربي في ملف إنجليزي، وإنجليزي في ملف عربي\n• أي حرف أو رقم لوحده بيرجّع كل القنوات اللي فيه — mbc3 · ٣ · م\n• التطويل والتشكيل والمسافات وحالة الحروف مش بتفرق\n\n📺 مجموعتين جداد في ملفات الشاشات\n• شاشات إل جي وwebOS: 285 ملف\n• ريسيفرات علي HD: 108 ملف جوه المكتبة\n\nاكتشف بنفسك\n\n🔤 Channel names in Arabic\n• Every channel now shows its Arabic name under the original one, and the file itself is left alone\n• «تعريب» previews the names first: Arabic + Latin, Arabic only, or one channel at a time\n• Arabic LG files now show their channel names — they used to open with empty names\n\n🔎 Search finds it however you type it\n• Arabic in an English file, English in an Arabic file\n• Any single letter or digit returns every channel that contains it — mbc3 · ٣ · م\n• Tatweel, diacritics, spaces and letter case make no difference\n\n📺 Two new collections in the TV files section\n• LG and webOS screens: 285 files\n• Ali HD receivers: 108 files in the library\n\nDiscover it yourself",
  "donation": {
   "title": "سمير رشوان",
   "subtitle": "دعمك يساعدنا",
